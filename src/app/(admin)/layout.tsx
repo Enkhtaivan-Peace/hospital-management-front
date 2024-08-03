@@ -57,10 +57,7 @@ export default function AdminLayout({
   } = theme.useToken();
 
   useEffect(() => {
-    if (!isLg) {
-      setCollapsed(true);
-    }
-    console.log("isLg:", isLg);
+    setCollapsed(!isLg);
   }, [browserWindow]);
   return (
     <Layout>
