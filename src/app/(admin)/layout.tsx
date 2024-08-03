@@ -1,7 +1,7 @@
 "use client";
-import { breakpoints } from "@/common/constants";
 import useWindow from "@/common/window/useWindow";
 import {
+  HomeOutlined,
   AppstoreOutlined,
   BarChartOutlined,
   CloudOutlined,
@@ -15,6 +15,8 @@ import {
 } from "@ant-design/icons";
 import { Button, Layout, Menu, MenuProps, theme } from "antd";
 import { Footer } from "antd/es/layout/layout";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const { Header, Sider, Content } = Layout;
 import React, { useEffect, useState } from "react";
@@ -52,6 +54,7 @@ export default function AdminLayout({
 }>) {
   const { isLg, browserWindow } = useWindow();
   const [collapsed, setCollapsed] = useState(false);
+  const { push } = useRouter();
   const {
     token: { colorBgContainer, borderRadiusLG },
   } = theme.useToken();
@@ -70,12 +73,27 @@ export default function AdminLayout({
         collapsedWidth={isLg ? "80" : 0}
       >
         <div className="demo-logo-vertical" />
-        <Menu
-          theme="dark"
-          mode="inline"
-          defaultSelectedKeys={["1"]}
-          items={items}
-        />
+        <Menu theme="dark" mode="inline" defaultSelectedKeys={["1"]}>
+          <Menu.Item key="sub1" icon={<HomeOutlined />} title="Нүүр хуудас">
+            <Link href={"/admin"}>Нүүр хуудас</Link>
+          </Menu.Item>
+          <Menu.SubMenu key="sub2" icon={<TeamOutlined />} title="Үйлчлүүлэгч">
+            <Menu.Item key="1">
+              <Link href="/admin/patients">Энгийн</Link>
+            </Menu.Item>
+            <Menu.Item key="2">
+              <Link href="/admin/patients">Хяналтад орсон</Link>
+            </Menu.Item>
+          </Menu.SubMenu>
+          <Menu.SubMenu key="sub3" icon={<AppstoreOutlined />} title="Онош">
+            <Menu.Item key="3">
+              <Link href="/admin/patients">Энгийн</Link>
+            </Menu.Item>
+            <Menu.Item key="4">
+              <Link href="/admin/patients">Хяналтад орсон</Link>
+            </Menu.Item>
+          </Menu.SubMenu>
+        </Menu>
       </Sider>
       <Layout
         style={{
