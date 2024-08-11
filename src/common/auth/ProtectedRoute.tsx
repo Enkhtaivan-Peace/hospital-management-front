@@ -1,9 +1,11 @@
+"use client";
 import { useSession } from "next-auth/react";
 import Link from "next/link";
 import React from "react";
-
+import { useRouter } from "next/navigation";
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { data: session, status: sessionStatus } = useSession();
+
   if (sessionStatus === "loading") {
     return (
       <div className="container mx-auto">
@@ -17,7 +19,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
     return (
       <div className="container mx-auto ">
         <div className="flex flex-col w-full mt-20 text-center">
-          <p className=" ">Нэвтэрнэ үү!</p>
+          <p className="text-danger">Нэвтэрнэ үү!</p>
           <Link
             href="/login"
             className=" text-rose-500 underline underline-offset-4"
@@ -28,6 +30,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
       </div>
     );
   }
+
   return <>{children}</>;
 }
 

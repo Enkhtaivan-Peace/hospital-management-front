@@ -14,7 +14,8 @@ const nextConfig = {
         ],
     },
     env: {
-        NEXT_BACKEND_URL: process.env.NEXT_BACKEND_URL
+        NEXT_BACKEND_URL: process.env.NEXT_BACKEND_URL,
+        NEXT_AUTH_SECRET: process.env.NEXTAUTH_SECRET
     }
 };
 

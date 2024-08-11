@@ -1,12 +1,10 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import type { FormProps, NotificationArgsProps } from "antd";
 import { Button, Card, Col, Form, Input, notification, Row } from "antd";
-import { PoweroffOutlined } from "@ant-design/icons";
 import Title from "antd/es/typography/Title";
 import useBreakpoint from "antd/lib/grid/hooks/useBreakpoint";
 import { signIn, useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
 
 type FieldType = {
   email?: string; // Change 'username' to 'email'
@@ -16,8 +14,6 @@ type FieldType = {
 type NotificationPlacement = NotificationArgsProps["placement"];
 
 function LoginPage() {
-  const router = useRouter();
-  const { data: session, status: sessionStatus } = useSession();
   const [form] = Form.useForm();
   const [api, contextHolder] = notification.useNotification();
   const [loading, setLoading] = useState<boolean>();
@@ -35,12 +31,6 @@ function LoginPage() {
       { name: "password", errors: [] },
     ]);
   };
-
-  useEffect(() => {
-    if (sessionStatus === "authenticated") {
-      router.replace("/admin");
-    }
-  }, [sessionStatus, router]);
 
   const onFinish: FormProps<FieldType>["onFinish"] = async (values) => {
     setLoading(true);

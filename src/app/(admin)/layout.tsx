@@ -1,21 +1,15 @@
 "use client";
 import ProtectedRoute from "@/common/auth/ProtectedRoute";
 import useWindow from "@/common/window/useWindow";
-import {
-  HomeOutlined,
-  AppstoreOutlined,
-  TeamOutlined,
-  MenuUnfoldOutlined,
-  MenuFoldOutlined,
-} from "@ant-design/icons";
-import { Button, Layout, Menu, MenuProps, theme, Avatar, Dropdown } from "antd";
+import { MenuUnfoldOutlined, MenuFoldOutlined } from "@ant-design/icons";
+import { Button, Layout, MenuProps, theme, Avatar, Dropdown } from "antd";
 import { Footer } from "antd/es/layout/layout";
 import { signOut, useSession } from "next-auth/react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 const { Header, Sider, Content } = Layout;
 import React, { useEffect, useState } from "react";
+import Aside from "./admin/layouts/Aside";
 
 const siderStyle: React.CSSProperties = {
   overflow: "auto",
@@ -80,32 +74,7 @@ export default function AdminLayout({
           breakpoint="lg"
           collapsedWidth={isLg ? "80" : 0}
         >
-          <div className="demo-logo-vertical" />
-          <Menu theme="dark" mode="inline" defaultSelectedKeys={["1"]}>
-            <Menu.Item key="sub1" icon={<HomeOutlined />} title="Нүүр хуудас">
-              <Link href={"/admin"}>Нүүр хуудас</Link>
-            </Menu.Item>
-            <Menu.SubMenu
-              key="sub2"
-              icon={<TeamOutlined />}
-              title="Үйлчлүүлэгч"
-            >
-              <Menu.Item key="1">
-                <Link href="/admin/patients">Жагсаалт</Link>
-              </Menu.Item>
-              <Menu.Item key="2">
-                <Link href="/admin/patients/history">Түүх</Link>
-              </Menu.Item>
-            </Menu.SubMenu>
-            <Menu.SubMenu key="sub3" icon={<AppstoreOutlined />} title="Онош">
-              <Menu.Item key="3">
-                <Link href="/admin/diagnose">Жагсаалт</Link>
-              </Menu.Item>
-              <Menu.Item key="4">
-                <Link href="/admin/diagnose/history">Түүх</Link>
-              </Menu.Item>
-            </Menu.SubMenu>
-          </Menu>
+          <Aside />
         </Sider>
         <Layout
           style={{
