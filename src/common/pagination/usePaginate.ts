@@ -3,7 +3,7 @@ import React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 function usePaginate(props: TPaginate) {
-  const { total, pageCount, start, end, limit, nextPage, prevPage } = props;
+  const { pageCount, start, end, limit, nextPage, prevPage } = props;
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();

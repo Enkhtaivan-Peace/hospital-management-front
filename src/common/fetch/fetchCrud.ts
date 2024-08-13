@@ -1,8 +1,10 @@
 import { getNextAuthToken } from "../auth/token";
+import { signOut } from "next-auth/react";
 
 type ApiError<T> = {
   success: boolean;
   message: string;
+  statusCode?: number;
   data?: T;
 };
 
@@ -30,8 +32,10 @@ class Fetch {
   ): Promise<TRes<T> | TError<T>> {
     if (!response.ok) {
       const errorData: TError<T> = await response.json();
-      console.log(errorData.message || "ямар нэгэн алдаа гарлаа");
-      // throw new Error(errorData.message || 'ямар нэгэн алдаа гарлаа')
+      console.error(errorData.message || "ямар нэгэн алдаа гарлаа");
+      if (errorData.statusCode === 401) {
+        signOut();
+      }
       return errorData;
     }
     const responseData: TRes<T> = await response.json();

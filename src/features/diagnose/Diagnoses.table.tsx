@@ -3,60 +3,56 @@ import React, { useEffect, useState } from "react";
 import { Table, Spin, Alert } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { diagnoseService } from "./diagnose.service";
-import { useSearchParams } from "next/navigation";
-import usePaginate from "@/common/pagination/usePaginate";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 function DiagnosesTable() {
-  const [currentPage, setCurrentPage] = useState<number>(1); // State for current page
-  const [pageSize, setPageSize] = useState<number>(1);
+  const router = useRouter();
+  const pathname = usePathname();
   const searchPrms = useSearchParams();
   const search = searchPrms.get("search");
-  const page = searchPrms?.get("page") || "1";
-  const limit = searchPrms?.get("limit") || "10";
+  const page = Number(searchPrms.get("page")) || 1; // Use Number to ensure it's a number
+  const limit = Number(searchPrms.get("limit")) || 1; // Use a default limit
 
   const urlParams = {
     search,
     page,
     limit,
   };
-  const [searchParams, setSearchParams] = useState<TSearchParams>(urlParams);
-  useEffect(() => {
-    setSearchParams(urlParams);
-  }, [searchPrms]);
 
-  // САНАМЖ:
-  // заавал setState - ээр дамжсан утгыг  cache key - рүү дамжуулж хадгалах хэрэгтэй
   const {
     data: diagnosesRes,
     isLoading,
     isError,
     error,
   } = useQuery({
-    queryKey: ["diagnoses", { page: searchParams }, currentPage, pageSize],
+    queryKey: ["diagnoses", { search, page, limit }],
     queryFn: async () => {
       const res = await diagnoseService.fetchDiagnoses({
-        search: searchParams.search,
-        page: currentPage,
-        limit: pageSize,
+        search: urlParams.search,
+        page: urlParams.page,
+        limit: urlParams.limit,
       });
       return res;
     },
   });
 
+  // Handle loading state
   if (isLoading) {
     return <Spin tip="Loading..." />;
   }
 
+  // Handle error state
   if (isError) {
     return <Alert message="Error" description={String(error)} type="error" />;
   }
 
+  // If there's data
   if (diagnosesRes?.data) {
-    console.log(diagnosesRes);
     const modifiedData = diagnosesRes.data.map((item, index) => ({
       ...item,
-      id: index + 1, // Assign a new ID based on the index
+      id: index + 1 + (page - 1) * limit, // Adjust ID based on pagination
     }));
+
     const columns = [
       {
         title: "ID",
@@ -85,20 +81,27 @@ function DiagnosesTable() {
       },
     ];
 
+    const createPageURL = (newPage: number) => {
+      if (page === newPage) return; // Prevent URL change if the page is the same
+      const params = new URLSearchParams(searchPrms);
+      params.set("page", newPage.toString());
+      params.set("limit", limit.toString()); // Keep the same limit
+      const url = `${pathname}?${params.toString()}`;
+      router.push(url); // Use router to change the URL
+    };
+
     return (
       <Table
         columns={columns}
         dataSource={modifiedData}
         rowKey="id"
         pagination={{
-          current: currentPage,
-          pageSize: diagnosesRes.paginate?.limit,
-          total: diagnosesRes.paginate?.pageCount,
-          onChange: (page, size) => {
-            setCurrentPage(page); // Update current page
-            if (size) {
-              setPageSize(size); // Update page size if changed
-            }
+          current: page,
+          pageSize: limit,
+          total: diagnosesRes.paginate?.total || 0, // Use total from pagination response
+          onChange: (newPage, newSize) => {
+            // console.log(`newPage: ${newPage} - newSize: ${newSize}`);
+            createPageURL(newPage); // Update the URL with the new page
           },
         }}
       />
