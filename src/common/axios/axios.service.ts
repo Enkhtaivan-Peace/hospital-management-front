@@ -22,7 +22,7 @@ export interface IRes<T> {
 
 export type TNoobRes<T> = { result: T } | IError;
 
-export async function getData<T>(restUrl: string): Promise<TNoobRes<T>> {
+export async function getData<T>(restUrl: string): Promise<IRes<T>> {
   try {
     const response: AxiosResponse<any> = await axios({
       method: "get",
@@ -43,7 +43,7 @@ export async function postData<T>(
   restUrl: string,
   data: unknown,
   isFormData: boolean = false
-): Promise<TNoobRes<T>> {
+): Promise<IRes<T>> {
   try {
     const response: AxiosResponse<T> = await axios({
       method: "post",
@@ -65,7 +65,7 @@ export async function putData<T>(
   restUrl: string,
   editedModel: T,
   isFormData: boolean = false
-): Promise<TNoobRes<T>> {
+): Promise<IRes<T>> {
   try {
     const response = await axios({
       method: "put",
@@ -87,7 +87,7 @@ export async function patchData<T>(
   restUrl: string,
   data: T,
   isFormData: boolean = false
-): Promise<TNoobRes<T>> {
+): Promise<IRes<T>> {
   try {
     const response = await axios({
       method: "patch",
@@ -105,7 +105,7 @@ export async function patchData<T>(
   }
 }
 
-export async function deleteData<T>(restUrl: string): Promise<TNoobRes<T>> {
+export async function deleteData<T>(restUrl: string): Promise<IRes<T>> {
   try {
     const response = await axios({
       method: "delete",

@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import {
   Button,
   Cascader,
@@ -11,6 +11,8 @@ import {
   Select,
   TreeSelect,
 } from "antd";
+import { diagnoseService } from "@/features/diagnose/diagnose.service";
+import axios from "@/common/axios/http";
 const { RangePicker } = DatePicker;
 const formItemLayout = {
   labelCol: {
