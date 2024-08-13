@@ -18,7 +18,6 @@ export const authOptions: any = {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials: any): Promise<any> {
-        console.log("orj bn uu");
         // await connect();
         try {
           const res = await authService.login(credentials);
@@ -43,7 +42,6 @@ export const authOptions: any = {
   ],
   callbacks: {
     async signIn({ user, account }: { user: string; account: Account }) {
-      console.log("dddd");
       if (account?.provider == "credentials") {
         return true;
       }

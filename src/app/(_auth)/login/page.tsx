@@ -1,22 +1,31 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import type { FormProps, NotificationArgsProps } from "antd";
 import { Button, Card, Col, Form, Input, notification, Row } from "antd";
 import Title from "antd/es/typography/Title";
 import useBreakpoint from "antd/lib/grid/hooks/useBreakpoint";
 import { signIn, useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 type FieldType = {
-  email?: string; // Change 'username' to 'email'
+  email?: string;
   password?: string;
   remember?: boolean;
 };
 type NotificationPlacement = NotificationArgsProps["placement"];
 
 function LoginPage() {
+  const router = useRouter();
   const [form] = Form.useForm();
   const [api, contextHolder] = notification.useNotification();
   const [loading, setLoading] = useState<boolean>();
+  const { data: session, status } = useSession();
+
+  useEffect(() => {
+    if (status === "authenticated") {
+      router.push("/admin");
+    }
+  }, []);
   const openNotification = (placement: NotificationPlacement) => {
     api.error({
       message: `Нэвтрэх үеийн алдаа!`,
@@ -42,7 +51,9 @@ function LoginPage() {
         email,
         password,
       });
-      console.log(res);
+      if (res?.status === 200) {
+        router.push("/admin");
+      }
       if (res?.status === 401) {
         openNotification("bottomRight");
         form.setFields([
@@ -92,7 +103,7 @@ function LoginPage() {
             >
               <Form.Item<FieldType>
                 label="Имэйл"
-                name="email" // Change the name to 'email'
+                name="email"
                 rules={[
                   { required: true, message: "Имэйл оруулна уу!" },
                   {

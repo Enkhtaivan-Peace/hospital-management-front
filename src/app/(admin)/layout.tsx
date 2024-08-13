@@ -1,7 +1,11 @@
 "use client";
 import ProtectedRoute from "@/common/auth/ProtectedRoute";
 import useWindow from "@/common/window/useWindow";
-import { MenuUnfoldOutlined, MenuFoldOutlined } from "@ant-design/icons";
+import {
+  MenuUnfoldOutlined,
+  MenuFoldOutlined,
+  UserOutlined,
+} from "@ant-design/icons";
 import { Button, Layout, MenuProps, theme, Avatar, Dropdown } from "antd";
 import { Footer } from "antd/es/layout/layout";
 import { signOut, useSession } from "next-auth/react";
@@ -44,7 +48,7 @@ export default function AdminLayout({
     {
       key: "1",
       label: (
-        <Button type="text" onClick={() => router.push("/admin/profile")}>
+        <Button type="text" block onClick={() => router.push("/admin/profile")}>
           Профайл
         </Button>
       ),
@@ -54,6 +58,7 @@ export default function AdminLayout({
       label: (
         <Button
           type="text"
+          block
           onClick={() => {
             signOut();
           }}
@@ -101,11 +106,13 @@ export default function AdminLayout({
               />
               {sessionStatus === "authenticated" && (
                 <Dropdown
-                  menu={{ items: dropDownItems }} // Correctly use 'items' here
+                  menu={{ items: dropDownItems }}
                   placement="bottomRight"
                   arrow={{ pointAtCenter: true }}
                 >
-                  <Avatar className=" cursor-pointer" />
+                  <Avatar className=" cursor-pointer">
+                    <UserOutlined />
+                  </Avatar>
                 </Dropdown>
               )}
             </div>
@@ -122,8 +129,8 @@ export default function AdminLayout({
             {children}
           </Content>
           <Footer style={{ textAlign: "center" }}>
-            Оточ одь эмнэлэг © {new Date().getFullYear()} Систем хөгжүүлэгч
-            С.Энхтайван
+            Оточ одь эмнэлэг © {new Date().getFullYear()} <br />
+            Систем хөгжүүлэгч С.Энхтайван
           </Footer>
         </Layout>
       </Layout>
