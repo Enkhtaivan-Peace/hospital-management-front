@@ -20,7 +20,7 @@ function Aside() {
   return (
     <>
       <div className="demo-logo-vertical" />
-      <Menu theme="dark" mode="inline" defaultSelectedKeys={["1"]}>
+      <Menu theme="dark" mode="inline" defaultSelectedKeys={["0"]}>
         <Menu.Item key="sub1" icon={<HomeOutlined />} title="Нүүр хуудас">
           <Link href={"/admin"}>Нүүр хуудас</Link>
         </Menu.Item>

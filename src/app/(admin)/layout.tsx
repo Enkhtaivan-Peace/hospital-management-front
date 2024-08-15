@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 const { Header, Sider, Content } = Layout;
 import React, { useEffect, useState } from "react";
 import Aside from "./admin/layouts/Aside";
+import DynamicBreadCrumb from "@/common/breadcrumb/DynamicBreadCrumb";
 
 const siderStyle: React.CSSProperties = {
   overflow: "auto",
@@ -94,16 +95,21 @@ export default function AdminLayout({
         >
           <Header style={{ padding: 0, background: colorBgContainer }}>
             <div className="flex justify-between items-center pr-4 md:pr-10">
-              <Button
-                type="text"
-                icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-                onClick={() => setCollapsed(!collapsed)}
-                style={{
-                  fontSize: "16px",
-                  width: 64,
-                  height: 64,
-                }}
-              />
+              <div className="flex items-center gap-5">
+                <Button
+                  type="text"
+                  icon={
+                    collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />
+                  }
+                  onClick={() => setCollapsed(!collapsed)}
+                  style={{
+                    fontSize: "16px",
+                    width: 64,
+                    height: 64,
+                  }}
+                />
+                <DynamicBreadCrumb />
+              </div>
               {sessionStatus === "authenticated" && (
                 <Dropdown
                   menu={{ items: dropDownItems }}

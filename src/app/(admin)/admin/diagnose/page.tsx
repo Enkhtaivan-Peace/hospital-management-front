@@ -1,8 +1,7 @@
 "use client";
-import { diagnoseService } from "@/features/diagnose/diagnose.service";
+import DynamicBreadCrumb from "@/common/breadcrumb/DynamicBreadCrumb";
 import DiagnosesTable from "@/features/diagnose/Diagnoses.table";
-import React, { useEffect } from "react";
-
+import React from "react";
 function DiagnosePage() {
   return (
     <div>

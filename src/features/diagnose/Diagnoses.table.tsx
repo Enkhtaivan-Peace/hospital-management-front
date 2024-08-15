@@ -1,17 +1,18 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { Table, Spin, Alert } from "antd";
+import React from "react";
+import { Table, Spin, Alert, Button, Popconfirm, Pagination, Flex } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { diagnoseService } from "./diagnose.service";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import dayjs from "dayjs";
 
 function DiagnosesTable() {
   const router = useRouter();
   const pathname = usePathname();
   const searchPrms = useSearchParams();
   const search = searchPrms.get("search");
-  const page = Number(searchPrms.get("page")) || 1; // Use Number to ensure it's a number
-  const limit = Number(searchPrms.get("limit")) || 1; // Use a default limit
+  const page = Number(searchPrms.get("page")) || 1;
+  const limit = Number(searchPrms.get("limit")) || 3; // Default limit of 10
 
   const urlParams = {
     search,
@@ -36,6 +37,23 @@ function DiagnosesTable() {
     },
   });
 
+  const handleEdit = (record: any) => {
+    console.log("Edit record:", record);
+    router.push("/admin/diagnose/" + record.id);
+  };
+
+  const handleDelete = (id: number) => {
+    console.log("Delete record with ID:", id);
+  };
+
+  const createPageURL = (newPage: number, newSize: number) => {
+    const params = new URLSearchParams(searchPrms);
+    params.set("page", newPage.toString());
+    params.set("limit", newSize.toString());
+    const url = `${pathname}?${params.toString()}`;
+    router.push(url);
+  };
+
   // Handle loading state
   if (isLoading) {
     return <Spin tip="Loading..." />;
@@ -50,61 +68,81 @@ function DiagnosesTable() {
   if (diagnosesRes?.data) {
     const modifiedData = diagnosesRes.data.map((item, index) => ({
       ...item,
-      id: index + 1 + (page - 1) * limit, // Adjust ID based on pagination
+      id: index + 1 + (page - 1) * limit,
     }));
 
     const columns = [
       {
-        title: "ID",
+        title: "№",
         dataIndex: "id",
         key: "id",
       },
       {
-        title: "Name",
+        title: "Нэр",
         dataIndex: "name",
         key: "name",
       },
       {
-        title: "Description",
+        title: "Тайлбар",
         dataIndex: "description",
         key: "description",
+        render: (text: string) =>
+          text.length > 20 ? `${text.substring(0, 20)}...` : text,
       },
       {
-        title: "Created At",
+        title: "Үүсгэсэн огноо",
         dataIndex: "createdAt",
         key: "createdAt",
+        render: (date: string) => dayjs(date).format("YYYY-MM-DD"),
       },
       {
-        title: "Updated At",
+        title: "Өөрчлөлт оруулсан огноо",
         dataIndex: "updatedAt",
         key: "updatedAt",
+        render: (date: string) => dayjs(date).format("YYYY-MM-DD"),
+      },
+      {
+        title: "Үйлдлүүд",
+        key: "actions",
+        render: (_: any, record: any) => (
+          <span>
+            <Button type="link" onClick={() => handleEdit(record)}>
+              дэлгэрэнгүй
+            </Button>
+            <Popconfirm
+              title="Are you sure delete this item?"
+              onConfirm={() => handleDelete(record.id)}
+              okText="Yes"
+              cancelText="No"
+            >
+              <Button type="link" danger>
+                устгах
+              </Button>
+            </Popconfirm>
+          </span>
+        ),
       },
     ];
 
-    const createPageURL = (newPage: number) => {
-      if (page === newPage) return; // Prevent URL change if the page is the same
-      const params = new URLSearchParams(searchPrms);
-      params.set("page", newPage.toString());
-      params.set("limit", limit.toString()); // Keep the same limit
-      const url = `${pathname}?${params.toString()}`;
-      router.push(url); // Use router to change the URL
-    };
-
     return (
-      <Table
-        columns={columns}
-        dataSource={modifiedData}
-        rowKey="id"
-        pagination={{
-          current: page,
-          pageSize: limit,
-          total: diagnosesRes.paginate?.total || 0, // Use total from pagination response
-          onChange: (newPage, newSize) => {
-            // console.log(`newPage: ${newPage} - newSize: ${newSize}`);
-            createPageURL(newPage); // Update the URL with the new page
-          },
-        }}
-      />
+      <>
+        <Table
+          columns={columns}
+          dataSource={modifiedData}
+          rowKey="id"
+          pagination={false} // Disable built-in pagination
+        />
+        <Flex justify="flex-end" align="center" style={{ paddingTop: "20px" }}>
+          <Pagination
+            current={page}
+            pageSize={limit}
+            total={diagnosesRes.paginate?.total || 0}
+            onChange={createPageURL} // Pass page and size to createPageURL
+            showSizeChanger
+            pageSizeOptions={["1", "2", "3"]}
+          />
+        </Flex>
+      </>
     );
   }
 
