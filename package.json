@@ -35,6 +35,7 @@
     "react": "^18",
     "react-dom": "^18",
     "react-hook-form": "^7.52.2",
+    "react-quill": "^2.0.0",
     "sharp": "^0.33.4",
     "styled-components": "^6.1.12",
     "tailwind-merge": "^2.4.0",

@@ -35,4 +35,12 @@ export const diagnoseService = {
     });
     return res;
   },
+
+  createDiagnose: async (payload: any) => {
+    const res = await fetchApi.post<IDiagnose>({
+      url: "/diagnoses",
+      data: payload,
+    });
+    return res;
+  },
 };

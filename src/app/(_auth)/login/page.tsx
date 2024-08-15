@@ -12,7 +12,7 @@ type FieldType = {
   password?: string;
   remember?: boolean;
 };
-type NotificationPlacement = NotificationArgsProps["placement"];
+export type NotificationPlacement = NotificationArgsProps["placement"];
 
 function LoginPage() {
   const router = useRouter();

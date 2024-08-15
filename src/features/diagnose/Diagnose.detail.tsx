@@ -1,11 +1,9 @@
 import React from "react";
 import HandleQueryState from "@/common/cache/HandleQueryState";
-import { Card, Space, Button } from "antd";
-const { Title, Paragraph } = Typography;
+import { Card, Space, Button, Table, Flex } from "antd";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { diagnoseService } from "@/features/diagnose/diagnose.service";
-import { Typography } from "antd";
 import dayjs from "dayjs";
 
 export interface IDiagnoseDetailProps {
@@ -32,36 +30,76 @@ function DiagnoseDetail({
     },
   });
 
-  console.log(data);
+  const columns = [
+    {
+      title: "Талбар",
+      dataIndex: "label",
+      key: "label",
+      width: "15%",
+    },
+    {
+      title: "Мэдээлэл",
+      dataIndex: "value",
+      key: "value",
+      render: (text: string) => (
+        <div dangerouslySetInnerHTML={{ __html: text }} />
+      ),
+    },
+  ];
+
+  const dataSource = [
+    {
+      key: "1",
+      label: "Нэр",
+      value: data?.data?.name || "",
+    },
+    {
+      key: "2",
+      label: "Тайлбар",
+      value: data?.data?.description || "",
+    },
+    {
+      key: "3",
+      label: "Үүсгэсэн огноо",
+      value: dayjs(data?.data?.createdAt).format("YYYY-MM-DD"),
+    },
+    {
+      key: "4",
+      label: "Өөрчлөлт хийсэн огноо",
+      value: dayjs(data?.data?.updatedAt).format("YYYY-MM-DD"),
+    },
+  ];
+
   return (
     <HandleQueryState isLoading={isLoading} isError={isError} error={error}>
       <Card
-        title={`'${data?.data?.name.toUpperCase()}' оношийн дэлгэрэнгүй`}
+        title={`Оношийн дэлгэрэнгүй`}
         extra={
-          <Button type="primary" onClick={() => router.back()}>
-            буцах
-          </Button>
+          <Flex gap={"small"}>
+            <Button danger type="primary" onClick={() => {}}>
+              устгах
+            </Button>
+            <Button type="primary" onClick={() => {}}>
+              засах
+            </Button>
+            <Button type="default" onClick={() => router.back()}>
+              буцах
+            </Button>
+          </Flex>
         }
       >
-        {data && (
-          <Space direction="vertical" size="middle" style={{ display: "flex" }}>
-            <Paragraph>
-              <strong>Нэр:</strong> {data?.data?.name}
-            </Paragraph>
-            <Paragraph>
-              <strong>Тайлбар:</strong> {data?.data?.description}
-            </Paragraph>
-            <Paragraph>
-              <strong>Үүсгэсэн огноо:</strong>{" "}
-              {dayjs(data?.data?.createdAt).format("YYYY-MM-DD")}
-            </Paragraph>
-            <Paragraph>
-              <strong>Өөрчлөлт хийсэн огноо:</strong>{" "}
-              {dayjs(data?.data?.updatedAt).format("YYYY-MM-DD")}
-            </Paragraph>
-          </Space>
-        )}
-        <Space direction="vertical" size="middle" style={{ display: "flex" }}>
+        <Table
+          columns={columns}
+          dataSource={dataSource}
+          pagination={false}
+          showHeader={false}
+          bordered
+        />
+        <Space
+          direction="vertical"
+          size="middle"
+          style={{ display: "flex", marginTop: "16px" }}
+        >
           <Button
             type="primary"
             onClick={() => {

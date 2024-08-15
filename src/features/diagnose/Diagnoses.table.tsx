@@ -76,8 +76,10 @@ function DiagnosesTable() {
         title: "Тайлбар",
         dataIndex: "description",
         key: "description",
-        render: (text: string) =>
-          text.length > 20 ? `${text.substring(0, 20)}...` : text,
+        render: (text: string) => {
+          const dta = text.length > 20 ? `${text.substring(0, 20)}...` : text;
+          return <div dangerouslySetInnerHTML={{ __html: dta }} />;
+        },
       },
       {
         title: "Үүсгэсэн огноо",
@@ -99,7 +101,7 @@ function DiagnosesTable() {
             <Button type="link" onClick={() => handleEdit(record)}>
               дэлгэрэнгүй
             </Button>
-            <Popconfirm
+            {/* <Popconfirm
               title="Are you sure delete this item?"
               onConfirm={() => handleDelete(record.id)}
               okText="Yes"
@@ -108,7 +110,7 @@ function DiagnosesTable() {
               <Button type="link" danger>
                 устгах
               </Button>
-            </Popconfirm>
+            </Popconfirm> */}
           </span>
         ),
       },
