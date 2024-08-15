@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { diagnoseService } from "./diagnose.service";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import dayjs from "dayjs";
+import HandleQueryState from "@/common/cache/HandleQueryState";
 
 function DiagnosesTable() {
   const router = useRouter();
@@ -12,7 +13,7 @@ function DiagnosesTable() {
   const searchPrms = useSearchParams();
   const search = searchPrms.get("search");
   const page = Number(searchPrms.get("page")) || 1;
-  const limit = Number(searchPrms.get("limit")) || 3; // Default limit of 10
+  const limit = Number(searchPrms.get("limit")) || 3;
 
   const urlParams = {
     search,
@@ -54,28 +55,17 @@ function DiagnosesTable() {
     router.push(url);
   };
 
-  // Handle loading state
-  if (isLoading) {
-    return <Spin tip="Loading..." />;
-  }
-
-  // Handle error state
-  if (isError) {
-    return <Alert message="Error" description={String(error)} type="error" />;
-  }
-
-  // If there's data
   if (diagnosesRes?.data) {
     const modifiedData = diagnosesRes.data.map((item, index) => ({
       ...item,
-      id: index + 1 + (page - 1) * limit,
+      rowId: index + 1 + (page - 1) * limit,
     }));
 
     const columns = [
       {
         title: "№",
-        dataIndex: "id",
-        key: "id",
+        dataIndex: "rowId",
+        key: "rowId",
       },
       {
         title: "Нэр",
@@ -125,12 +115,12 @@ function DiagnosesTable() {
     ];
 
     return (
-      <>
+      <HandleQueryState isLoading={isLoading} isError={isError} error={error}>
         <Table
           columns={columns}
           dataSource={modifiedData}
-          rowKey="id"
-          pagination={false} // Disable built-in pagination
+          rowKey="rowId"
+          pagination={false}
         />
         <Flex justify="flex-end" align="center" style={{ paddingTop: "20px" }}>
           <Pagination
@@ -142,7 +132,7 @@ function DiagnosesTable() {
             pageSizeOptions={["1", "2", "3"]}
           />
         </Flex>
-      </>
+      </HandleQueryState>
     );
   }
 

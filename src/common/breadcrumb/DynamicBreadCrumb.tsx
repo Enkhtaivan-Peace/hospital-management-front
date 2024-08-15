@@ -17,7 +17,7 @@ function DynamicBreadCrumb() {
       console.log(href);
       if (!isFirst && !isLast) {
         return (
-          <Breadcrumb.Item>
+          <Breadcrumb.Item key={item + " " + idx}>
             <Link href={`${href}`}>{item}</Link>
           </Breadcrumb.Item>
         );
@@ -28,7 +28,7 @@ function DynamicBreadCrumb() {
     return t;
   };
   return (
-    <Breadcrumb style={{ margin: "16px 0" }}>
+    <Breadcrumb key={"base-breadcrumb"} style={{ margin: "16px 0" }}>
       <Breadcrumb.Item>
         <HomeOutlined />
       </Breadcrumb.Item>

@@ -1,13 +1,16 @@
-import { getData } from "@/common/axios/axios.service";
 import { generateQuery } from "@/common/fetch/queryGenerator";
-import { IDiagnose } from "./_type";
+import { IDiagnose, IDiagnoseDetailPatientsRes } from "./_type";
 import { fetchApi } from "@/common/fetch/fetchCrud";
-import { getSession } from "next-auth/react";
-import { getNextAuthToken } from "@/common/auth/token";
 
 export const diagnoseService = {
+  fetchDiagnoseById: async (payload: { id: number }) => {
+    const { id } = payload;
+    const res = await fetchApi.get<IDiagnose>({
+      url: "/diagnoses/" + id,
+    });
+    return res;
+  },
   fetchDiagnoses: async (payload: TListReq) => {
-    // const token = await getNextAuthToken();
     const thePayload = {
       ...payload,
       fieldName: "name",
@@ -21,5 +24,15 @@ export const diagnoseService = {
     } else {
       return { success: false, message: "Failed to fetch diagnoses." };
     }
+  },
+  fetchDiagnosePatients: async (payload: TListReq & { diagnoseId: number }) => {
+    const thePayload = {
+      ...payload,
+    };
+    const queryParams = generateQuery(thePayload);
+    const res = await fetchApi.get<any>({
+      url: "/patientDiagnose/diagnoseDetail" + queryParams,
+    });
+    return res;
   },
 };
