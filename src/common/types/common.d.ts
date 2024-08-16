@@ -86,4 +86,5 @@ declare type TSearchParams = {
 declare type TListReq = Pick<TSearchParams, "search"> & {
   page?: number;
   limit?: number;
+  sort?: "desc" | "asc";
 };

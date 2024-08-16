@@ -7,14 +7,11 @@ import { Alert, Button, Flex, Pagination, Popconfirm, Table } from "antd";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import dayjs from "dayjs";
 import { IDiagnoseDetailPatientsRes, IPatient } from "./_type";
+import { usePagination } from "@/common/pagination/usePaginate";
 
 function DiagnoseDetailPatients({ id }: { id: number }) {
   const router = useRouter();
-  const pathname = usePathname();
-  const searchPrms = useSearchParams();
-  const search = searchPrms.get("search");
-  const page = Number(searchPrms.get("page")) || 1;
-  const limit = Number(searchPrms.get("limit")) || 3;
+  const { page, limit, createPageURL } = usePagination();
 
   const handleEdit = (record: any) => {
     console.log("Edit record:", record);
@@ -23,14 +20,6 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
 
   const handleDelete = (id: number) => {
     console.log("Delete record with ID:", id);
-  };
-
-  const createPageURL = (newPage: number, newSize: number) => {
-    const params = new URLSearchParams(searchPrms);
-    params.set("page", newPage.toString());
-    params.set("limit", newSize.toString());
-    const url = `${pathname}?${params.toString()}`;
-    router.push(url);
   };
 
   const {
@@ -128,12 +117,21 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
     ];
 
     return (
-      <HandleQueryState isLoading={isLoading} isError={isError} error={error}>
+      <HandleQueryState
+        data={patientsData.data?.patients}
+        msg={patientsData.message}
+        isLoading={isLoading}
+        isError={isError}
+        error={error}
+      >
         <Table
           columns={columns}
           dataSource={modifiedData}
           rowKey="rowId"
           pagination={false}
+          locale={{
+            emptyText: "Өгөгдөл байхгүй!",
+          }}
         />
         <Flex justify="flex-end" align="center" style={{ paddingTop: "20px" }}>
           <Pagination

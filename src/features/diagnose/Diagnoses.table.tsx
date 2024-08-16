@@ -1,33 +1,38 @@
 "use client";
-import React from "react";
-import { Table, Spin, Alert, Button, Popconfirm, Pagination, Flex } from "antd";
+import React, { useState } from "react";
+import {
+  Table,
+  Spin,
+  Alert,
+  Button,
+  Popconfirm,
+  Pagination,
+  Flex,
+  Space,
+  Input,
+} from "antd";
 import { useQuery } from "@tanstack/react-query";
 import { diagnoseService } from "./diagnose.service";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import dayjs from "dayjs";
 import HandleQueryState from "@/common/cache/HandleQueryState";
-
+import { usePagination } from "@/common/pagination/usePaginate";
+import { SearchOutlined } from "@ant-design/icons";
+import useSearch from "@/common/search/useSearch";
 function DiagnosesTable() {
   const router = useRouter();
-  const pathname = usePathname();
-  const searchPrms = useSearchParams();
-  const search = searchPrms.get("search");
-  const page = Number(searchPrms.get("page")) || 1;
-  const limit = Number(searchPrms.get("limit")) || 3;
-
-  const urlParams = {
-    search,
-    page,
-    limit,
-  };
-
+  const { search, page, limit, urlParams, createPageURL } = usePagination();
+  const { handleSearch, searchTerm, deleteParam } = useSearch();
+  const [doSearch, setDoSearch] = useState<boolean>(false);
+  const [searchResetLoading, setSearchResetLoading] = useState<boolean>(false);
+  const [searchResultText, setSearchResultText] = useState<string | null>(null);
   const {
     data: diagnosesRes,
     isLoading,
     isError,
     error,
   } = useQuery({
-    queryKey: ["diagnoses", { search, page, limit }],
+    queryKey: ["diagnoses", { page, limit, doSearch }],
     queryFn: async () => {
       const res = await diagnoseService.fetchDiagnoses({
         search: urlParams.search,
@@ -47,12 +52,23 @@ function DiagnosesTable() {
     console.log("Delete record with ID:", id);
   };
 
-  const createPageURL = (newPage: number, newSize: number) => {
-    const params = new URLSearchParams(searchPrms);
-    params.set("page", newPage.toString());
-    params.set("limit", newSize.toString());
-    const url = `${pathname}?${params.toString()}`;
-    router.push(url);
+  const doSearchFunc = () => {
+    setDoSearch((prev) => !prev);
+    setSearchResultText(searchTerm ?? "");
+  };
+
+  const handleResetSearch = async () => {
+    setSearchResetLoading(true);
+    await deleteParam("search");
+    setTimeout(() => {
+      setDoSearch((prev) => !prev);
+    }, 500);
+    setTimeout(() => {
+      setSearchResetLoading(false);
+    }, 600);
+    setTimeout(() => {
+      setSearchResultText(null);
+    }, 700);
   };
 
   if (diagnosesRes?.data) {
@@ -117,19 +133,56 @@ function DiagnosesTable() {
     ];
 
     return (
-      <HandleQueryState isLoading={isLoading} isError={isError} error={error}>
+      <HandleQueryState
+        data={diagnosesRes.data}
+        msg={diagnosesRes?.message}
+        isLoading={isLoading}
+        isError={isError}
+        error={error}
+      >
+        <Flex gap={10}>
+          <Input
+            placeholder="Хайх онош..."
+            onChange={(e) => handleSearch(e.target.value)}
+            style={{ width: 200 }}
+          />
+          <Button
+            type="primary"
+            icon={<SearchOutlined />}
+            onClick={doSearchFunc}
+          >
+            Хайх
+          </Button>
+        </Flex>
+        {searchResultText && (
+          <Flex gap={10} align="center">
+            <p>"{searchResultText.toUpperCase()}" хайлтад тохирох илэрцүүд:</p>
+            <Button
+              type="dashed"
+              size="small"
+              danger
+              onClick={handleResetSearch}
+              loading={searchResetLoading}
+            >
+              хайлтыг болиулах
+            </Button>
+          </Flex>
+        )}
         <Table
           columns={columns}
           dataSource={modifiedData}
           rowKey="rowId"
           pagination={false}
+          locale={{
+            emptyText: "Өгөгдөл байхгүй!",
+          }}
         />
         <Flex justify="flex-end" align="center" style={{ paddingTop: "20px" }}>
           <Pagination
             current={page}
             pageSize={limit}
             total={diagnosesRes.paginate?.total || 0}
-            onChange={createPageURL} // Pass page and size to createPageURL
+            onChange={createPageURL}
             showSizeChanger
             pageSizeOptions={["1", "2", "3"]}
           />

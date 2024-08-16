@@ -1,10 +1,11 @@
 import React from "react";
 import HandleQueryState from "@/common/cache/HandleQueryState";
-import { Card, Space, Button, Table, Flex } from "antd";
+import { Card, Space, Button, Table, Flex, Popconfirm } from "antd";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { diagnoseService } from "@/features/diagnose/diagnose.service";
 import dayjs from "dayjs";
+import { EditOutlined, DeleteOutlined, UndoOutlined } from "@ant-design/icons";
 
 export interface IDiagnoseDetailProps {
   id: number;
@@ -70,19 +71,48 @@ function DiagnoseDetail({
     },
   ];
 
+  const handleDelete = (id: number) => {
+    console.log("Delete record with ID:", id);
+  };
   return (
-    <HandleQueryState isLoading={isLoading} isError={isError} error={error}>
+    <HandleQueryState
+      data={data?.data}
+      msg={data?.message}
+      isLoading={isLoading}
+      isError={isError}
+      error={error}
+    >
       <Card
         title={`Оношийн дэлгэрэнгүй`}
         extra={
           <Flex gap={"small"}>
-            <Button danger type="primary" onClick={() => {}}>
-              устгах
-            </Button>
-            <Button type="primary" onClick={() => {}}>
+            <Popconfirm
+              title="Are you sure delete this item?"
+              onConfirm={() => handleDelete(id)}
+              okText="Yes"
+              cancelText="No"
+            >
+              <Button
+                danger
+                type="primary"
+                onClick={() => {}}
+                icon={<DeleteOutlined />}
+              >
+                устгах
+              </Button>
+            </Popconfirm>
+            <Button
+              type="primary"
+              onClick={() => router.push(`/admin/diagnose/${id}/edit`)}
+              icon={<EditOutlined />}
+            >
               засах
             </Button>
-            <Button type="default" onClick={() => router.back()}>
+            <Button
+              type="default"
+              onClick={() => router.back()}
+              icon={<UndoOutlined />}
+            >
               буцах
             </Button>
           </Flex>
@@ -94,6 +124,9 @@ function DiagnoseDetail({
           pagination={false}
           showHeader={false}
           bordered
+          locale={{
+            emptyText: "Өгөгдөл байхгүй!",
+          }}
         />
         <Space
           direction="vertical"
