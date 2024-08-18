@@ -12,7 +12,7 @@ export interface IPaginate {
 }
 export interface IRes<T> {
   success: boolean;
-  result?: T;
+  data?: T;
   reason?: string;
   error?: unknown;
   message?: string;
@@ -55,7 +55,7 @@ export async function postData<T>(
         "Access-Control-Allow-Credentials": true,
       },
     });
-    return { success: true, result: response.data };
+    return { success: true, data: response.data };
   } catch (e: unknown) {
     return httpErrorHandler<T>(e);
   }

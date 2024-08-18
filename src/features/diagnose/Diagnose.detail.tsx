@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import HandleQueryState from "@/common/cache/HandleQueryState";
 import { Card, Space, Button, Table, Flex, Popconfirm } from "antd";
 import { useRouter } from "next/navigation";
@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { diagnoseService } from "@/features/diagnose/diagnose.service";
 import dayjs from "dayjs";
 import { EditOutlined, DeleteOutlined, UndoOutlined } from "@ant-design/icons";
+import DiagnoseDeleteModal from "./DiagnoseDelete.Modal";
 
 export interface IDiagnoseDetailProps {
   id: number;
@@ -21,6 +22,10 @@ function DiagnoseDetail({
   setIsShowDiagnoseDetailPatients,
 }: IDiagnoseDetailProps) {
   const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const showModal = () => {
+    setOpen(true);
+  };
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["diagnoseDetail", { id }],
     queryFn: async () => {
@@ -86,21 +91,15 @@ function DiagnoseDetail({
         title={`Оношийн дэлгэрэнгүй`}
         extra={
           <Flex gap={"small"}>
-            <Popconfirm
-              title="Are you sure delete this item?"
-              onConfirm={() => handleDelete(id)}
-              okText="Yes"
-              cancelText="No"
+            <Button
+              danger
+              type="primary"
+              onClick={showModal}
+              icon={<DeleteOutlined />}
             >
-              <Button
-                danger
-                type="primary"
-                onClick={() => {}}
-                icon={<DeleteOutlined />}
-              >
-                устгах
-              </Button>
-            </Popconfirm>
+              устгах
+            </Button>
+
             <Button
               type="primary"
               onClick={() => router.push(`/admin/diagnose/${id}/edit`)}
@@ -145,6 +144,7 @@ function DiagnoseDetail({
           </Button>
         </Space>
       </Card>
+      <DiagnoseDeleteModal open={open} setOpen={setOpen} />
     </HandleQueryState>
   );
 }

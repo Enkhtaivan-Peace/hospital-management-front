@@ -43,4 +43,11 @@ export const diagnoseService = {
     });
     return res;
   },
+  editDiagnose: async (payload: { id: number; data: any }) => {
+    const res = await fetchApi.put<IDiagnose>({
+      url: "/diagnoses/" + payload.id,
+      data: payload.data,
+    });
+    return res;
+  },
 };
