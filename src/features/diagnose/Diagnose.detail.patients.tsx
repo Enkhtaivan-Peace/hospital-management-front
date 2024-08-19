@@ -1,17 +1,69 @@
 import { useQuery } from "@tanstack/react-query";
-import React from "react";
+import React, { useRef, useState } from "react";
 import { diagnoseService } from "./diagnose.service";
 import { IDiagnoseDetailProps } from "./Diagnose.detail";
 import HandleQueryState from "@/common/cache/HandleQueryState";
-import { Alert, Button, Flex, Pagination, Popconfirm, Table } from "antd";
+import {
+  Alert,
+  Button,
+  Flex,
+  Input,
+  InputRef,
+  Pagination,
+  Popconfirm,
+  Space,
+  Table,
+  TableColumnsType,
+  TableColumnType,
+  TableProps,
+} from "antd";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import dayjs from "dayjs";
-import { IDiagnoseDetailPatientsRes, IPatient } from "./_type";
+import { IDiagnose, IDiagnoseDetailPatientsRes, IPatient } from "./_type";
 import { usePagination } from "@/common/pagination/usePaginate";
+import { SearchOutlined } from "@ant-design/icons";
+import { FilterDropdownProps } from "antd/es/table/interface";
+import Highlighter from "react-highlight-words";
+import useSearch from "@/common/search/useSearch";
+import SearchResultText from "@/common/search/SearchResultText";
+
+type TData = {
+  key: React.Key;
+} & IPatient;
+
+type DataIndex = keyof TData;
 
 function DiagnoseDetailPatients({ id }: { id: number }) {
   const router = useRouter();
   const { page, limit, createPageURL } = usePagination();
+  const {
+    searchTerm,
+    doSearch,
+    setDoSearch,
+    searchResultText,
+    setSearchResultText,
+    doSearchFunc,
+  } = useSearch();
+
+  const [searchText, setSearchText] = useState("");
+  const [searchedColumn, setSearchedColumn] = useState("");
+  const searchInput = useRef<InputRef>(null);
+
+  const handleSearch = (
+    selectedKeys: string[],
+    confirm: FilterDropdownProps["confirm"],
+    dataIndex: DataIndex
+  ) => {
+    confirm();
+    setSearchText(selectedKeys[0]);
+    setSearchedColumn(dataIndex);
+    setSearchResultText(selectedKeys[0]);
+  };
+
+  const handleReset = (clearFilters: () => void) => {
+    clearFilters();
+    setSearchText("");
+  };
 
   const handleEdit = (record: any) => {
     console.log("Edit record:", record);
@@ -22,18 +74,106 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
     console.log("Delete record with ID:", id);
   };
 
+  const getColumnSearchProps = (
+    dataIndex: DataIndex
+  ): TableColumnType<TData> => ({
+    filterDropdown: ({
+      setSelectedKeys,
+      selectedKeys,
+      confirm,
+      clearFilters,
+      close,
+    }) => (
+      <div style={{ padding: 8 }} onKeyDown={(e) => e.stopPropagation()}>
+        <Input
+          ref={searchInput}
+          placeholder={`${dataIndex} шүүх`}
+          value={selectedKeys[0]}
+          onChange={(e) =>
+            setSelectedKeys(e.target.value ? [e.target.value] : [])
+          }
+          onPressEnter={() =>
+            handleSearch(selectedKeys as string[], confirm, dataIndex)
+          }
+          style={{ marginBottom: 8, display: "block" }}
+        />
+        <Space>
+          <Button
+            type="primary"
+            onClick={() =>
+              handleSearch(selectedKeys as string[], confirm, dataIndex)
+            }
+            icon={<SearchOutlined />}
+            size="small"
+            style={{ width: 90 }}
+          >
+            шүүлт хий
+          </Button>
+          <Button
+            onClick={() => clearFilters && handleReset(clearFilters)}
+            size="small"
+            style={{ width: 90 }}
+          >
+            цэвэрлэх
+          </Button>
+          <Button
+            type="link"
+            size="small"
+            onClick={() => {
+              close();
+            }}
+          >
+            хаах
+          </Button>
+        </Space>
+      </div>
+    ),
+    filterIcon: (filtered: boolean) => (
+      <SearchOutlined style={{ color: filtered ? "#1677ff" : undefined }} />
+    ),
+    // onFilter: (value, record: any) => {
+    //   return record[dataIndex]
+    //     .toString()
+    //     .toLowerCase()
+    //     .includes((value as string).toLowerCase());
+    // },
+    onFilterDropdownOpenChange: (visible) => {
+      if (visible) {
+        setTimeout(() => searchInput.current?.select(), 100);
+      }
+    },
+    render: (text) =>
+      searchedColumn === dataIndex ? (
+        <Highlighter
+          highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
+          searchWords={[searchText]}
+          autoEscape
+          textToHighlight={text ? text.toString() : ""}
+        />
+      ) : (
+        text
+      ),
+  });
+
   const {
     data: patientsData,
     isLoading,
     isError,
     error,
   } = useQuery({
-    queryKey: ["diagnoseDetailPatients", { id, page, limit }],
+    queryKey: [
+      "diagnoseDetailPatients",
+      { id, page, limit, searchedColumn, searchText, doSearch },
+    ],
     queryFn: async () => {
       const res = await diagnoseService.fetchDiagnosePatients({
         diagnoseId: id,
         page,
         limit,
+        filter: {
+          type: searchedColumn as keyof IPatient,
+          val: searchText,
+        },
       });
       return res;
     },
@@ -47,7 +187,7 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
       })
     );
 
-    const columns = [
+    const columns: TableColumnsType<TData> = [
       {
         title: "№",
         dataIndex: "rowId",
@@ -57,11 +197,13 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
         title: "Нэр",
         dataIndex: "name",
         key: "name",
+        ...getColumnSearchProps("name"),
       },
       {
         title: "Регистерийн дугаар",
         dataIndex: "registerNumber",
         key: "registerNumber",
+        ...getColumnSearchProps("registerNumber"),
       },
       {
         title: "Хаяг",
@@ -87,12 +229,6 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
         key: "createdAt",
         render: (date: string) => dayjs(date).format("YYYY-MM-DD"),
       },
-      //   {
-      //     title: "Өөрчлөлт оруулсан огноо",
-      //     dataIndex: "updatedAt",
-      //     key: "updatedAt",
-      //     render: (date: string) => dayjs(date).format("YYYY-MM-DD"),
-      //   },
       {
         title: "Үйлдлүүд",
         key: "actions",
@@ -124,6 +260,17 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
         isError={isError}
         error={error}
       >
+        {searchResultText && (
+          <SearchResultText
+            text={searchResultText}
+            setDoSearch={setDoSearch}
+            setSearchResultText={setSearchResultText}
+            resetCallback={() => {
+              setSearchText("");
+              setSearchedColumn("");
+            }}
+          />
+        )}
         <Table
           columns={columns}
           dataSource={modifiedData}

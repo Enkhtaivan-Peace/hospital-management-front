@@ -13,6 +13,12 @@ export function generateQuery(payload: any) {
         ) {
           return `${key}=${value}`;
         }
+
+        if (key === "filter") {
+          console.log(key, value);
+          const { type, val } = value as { type: string; val: string };
+          return `${type}=${val}`;
+        }
       }
       return null;
     })

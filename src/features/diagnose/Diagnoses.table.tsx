@@ -19,13 +19,20 @@ import HandleQueryState from "@/common/cache/HandleQueryState";
 import { usePagination } from "@/common/pagination/usePaginate";
 import { SearchOutlined } from "@ant-design/icons";
 import useSearch from "@/common/search/useSearch";
+import SearchResultText from "@/common/search/SearchResultText";
 function DiagnosesTable() {
   const router = useRouter();
   const { search, page, limit, urlParams, createPageURL } = usePagination();
-  const { handleSearch, searchTerm, deleteParam } = useSearch();
-  const [doSearch, setDoSearch] = useState<boolean>(false);
-  const [searchResetLoading, setSearchResetLoading] = useState<boolean>(false);
-  const [searchResultText, setSearchResultText] = useState<string | null>(null);
+  const {
+    handleSearch,
+    searchTerm,
+    doSearch,
+    setDoSearch,
+    searchResultText,
+    setSearchResultText,
+    doSearchFunc,
+  } = useSearch();
+
   const {
     data: diagnosesRes,
     isLoading,
@@ -50,25 +57,6 @@ function DiagnosesTable() {
 
   const handleDelete = (id: number) => {
     console.log("Delete record with ID:", id);
-  };
-
-  const doSearchFunc = () => {
-    setDoSearch((prev) => !prev);
-    setSearchResultText(searchTerm ?? "");
-  };
-
-  const handleResetSearch = async () => {
-    setSearchResetLoading(true);
-    await deleteParam("search");
-    setTimeout(() => {
-      setDoSearch((prev) => !prev);
-    }, 500);
-    setTimeout(() => {
-      setSearchResetLoading(false);
-    }, 600);
-    setTimeout(() => {
-      setSearchResultText(null);
-    }, 700);
   };
 
   if (diagnosesRes?.data) {
@@ -142,7 +130,7 @@ function DiagnosesTable() {
       >
         <Flex gap={10}>
           <Input
-            placeholder="Хайх онош..."
+            placeholder="оношийн нэрээр..."
             onChange={(e) => handleSearch(e.target.value)}
             style={{ width: 200 }}
           />
@@ -155,18 +143,11 @@ function DiagnosesTable() {
           </Button>
         </Flex>
         {searchResultText && (
-          <Flex gap={10} align="center">
-            <p>"{searchResultText.toUpperCase()}" хайлтад тохирох илэрцүүд:</p>
-            <Button
-              type="dashed"
-              size="small"
-              danger
-              onClick={handleResetSearch}
-              loading={searchResetLoading}
-            >
-              хайлтыг болиулах
-            </Button>
-          </Flex>
+          <SearchResultText
+            text={searchResultText}
+            setDoSearch={setDoSearch}
+            setSearchResultText={setSearchResultText}
+          />
         )}
         <Table
           columns={columns}

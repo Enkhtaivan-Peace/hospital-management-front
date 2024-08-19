@@ -1,5 +1,5 @@
 import { generateQuery } from "@/common/fetch/queryGenerator";
-import { IDiagnose, IDiagnoseDetailPatientsRes } from "./_type";
+import { IDiagnose, IDiagnoseDetailPatientsRes, IPatient } from "./_type";
 import { fetchApi } from "@/common/fetch/fetchCrud";
 
 export const diagnoseService = {
@@ -25,10 +25,20 @@ export const diagnoseService = {
       return { success: false, message: "Failed to fetch diagnoses." };
     }
   },
-  fetchDiagnosePatients: async (payload: TListReq & { diagnoseId: number }) => {
+  fetchDiagnosePatients: async (
+    payload: TListReq & {
+      diagnoseId: number;
+      filter?: {
+        type: keyof IPatient;
+        val: string;
+      };
+    }
+  ) => {
     const thePayload = {
       ...payload,
+      ...(payload.filter && { filter: payload.filter }),
     };
+
     const queryParams = generateQuery(thePayload);
     const res = await fetchApi.get<any>({
       url: "/patientDiagnose/diagnoseDetail" + queryParams,
