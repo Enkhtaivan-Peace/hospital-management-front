@@ -3,7 +3,7 @@ import DiagnoseCreateModal from "@/features/diagnose/DiagnoseCreate.modal";
 import DiagnosesTable from "@/features/diagnose/Diagnoses.table";
 import { Button } from "antd";
 import React, { useState } from "react";
-import {  PlusCircleOutlined } from "@ant-design/icons";
+import { PlusCircleOutlined } from "@ant-design/icons";
 
 function DiagnosePage() {
   const [open, setOpen] = useState(false);

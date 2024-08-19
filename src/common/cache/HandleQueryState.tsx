@@ -1,3 +1,4 @@
+"use client";
 import { Alert, Spin } from "antd";
 import React from "react";
 

@@ -1,12 +1,18 @@
 "use client";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
+export interface IUrlParams {
+  search?: string;
+  page: string;
+  limit: string;
+  sort?: "desc" | "asc";
+}
 // for antD pagination
 export function usePagination() {
   const router = useRouter();
   const pathname = usePathname();
   const searchPrms = useSearchParams();
-  const search = searchPrms.get("search");
+  const search = searchPrms.get("search") || "";
   const page = Number(searchPrms.get("page")) || 1;
   const limit = Number(searchPrms.get("limit")) || 3;
   const sort = searchPrms.get("sort") || "desc";

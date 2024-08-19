@@ -19,19 +19,21 @@ import {
 } from "antd";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import dayjs from "dayjs";
-import { IDiagnose, IDiagnoseDetailPatientsRes, IPatient } from "./_type";
+import { IDiagnose, IDiagnoseDetailPatientsRes } from "./_type";
 import { usePagination } from "@/common/pagination/usePaginate";
 import { SearchOutlined } from "@ant-design/icons";
 import { FilterDropdownProps } from "antd/es/table/interface";
 import Highlighter from "react-highlight-words";
 import useSearch from "@/common/search/useSearch";
 import SearchResultText from "@/common/search/SearchResultText";
+import useTable from "@/common/table/useTable";
+import { IPatient } from "../patient/_types";
 
-type TData = {
+export type TData = {
   key: React.Key;
 } & IPatient;
 
-type DataIndex = keyof TData;
+export type DataIndex = keyof TData;
 
 function DiagnoseDetailPatients({ id }: { id: number }) {
   const router = useRouter();
@@ -44,26 +46,18 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
     setSearchResultText,
     doSearchFunc,
   } = useSearch();
-
-  const [searchText, setSearchText] = useState("");
-  const [searchedColumn, setSearchedColumn] = useState("");
-  const searchInput = useRef<InputRef>(null);
-
-  const handleSearch = (
-    selectedKeys: string[],
-    confirm: FilterDropdownProps["confirm"],
-    dataIndex: DataIndex
-  ) => {
-    confirm();
-    setSearchText(selectedKeys[0]);
-    setSearchedColumn(dataIndex);
-    setSearchResultText(selectedKeys[0]);
-  };
-
-  const handleReset = (clearFilters: () => void) => {
-    clearFilters();
-    setSearchText("");
-  };
+  const {
+    handleReset,
+    handleSearch,
+    searchText,
+    searchedColumn,
+    searchInput,
+    setSearchText,
+    setSearchedColumn,
+    getColumnSearchProps,
+  } = useTable({
+    callback: (val) => setSearchResultText(val),
+  });
 
   const handleEdit = (record: any) => {
     console.log("Edit record:", record);
@@ -73,87 +67,6 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
   const handleDelete = (id: number) => {
     console.log("Delete record with ID:", id);
   };
-
-  const getColumnSearchProps = (
-    dataIndex: DataIndex
-  ): TableColumnType<TData> => ({
-    filterDropdown: ({
-      setSelectedKeys,
-      selectedKeys,
-      confirm,
-      clearFilters,
-      close,
-    }) => (
-      <div style={{ padding: 8 }} onKeyDown={(e) => e.stopPropagation()}>
-        <Input
-          ref={searchInput}
-          placeholder={`${dataIndex} шүүх`}
-          value={selectedKeys[0]}
-          onChange={(e) =>
-            setSelectedKeys(e.target.value ? [e.target.value] : [])
-          }
-          onPressEnter={() =>
-            handleSearch(selectedKeys as string[], confirm, dataIndex)
-          }
-          style={{ marginBottom: 8, display: "block" }}
-        />
-        <Space>
-          <Button
-            type="primary"
-            onClick={() =>
-              handleSearch(selectedKeys as string[], confirm, dataIndex)
-            }
-            icon={<SearchOutlined />}
-            size="small"
-            style={{ width: 90 }}
-          >
-            шүүлт хий
-          </Button>
-          <Button
-            onClick={() => clearFilters && handleReset(clearFilters)}
-            size="small"
-            style={{ width: 90 }}
-          >
-            цэвэрлэх
-          </Button>
-          <Button
-            type="link"
-            size="small"
-            onClick={() => {
-              close();
-            }}
-          >
-            хаах
-          </Button>
-        </Space>
-      </div>
-    ),
-    filterIcon: (filtered: boolean) => (
-      <SearchOutlined style={{ color: filtered ? "#1677ff" : undefined }} />
-    ),
-    // onFilter: (value, record: any) => {
-    //   return record[dataIndex]
-    //     .toString()
-    //     .toLowerCase()
-    //     .includes((value as string).toLowerCase());
-    // },
-    onFilterDropdownOpenChange: (visible) => {
-      if (visible) {
-        setTimeout(() => searchInput.current?.select(), 100);
-      }
-    },
-    render: (text) =>
-      searchedColumn === dataIndex ? (
-        <Highlighter
-          highlightStyle={{ backgroundColor: "#ffc069", padding: 0 }}
-          searchWords={[searchText]}
-          autoEscape
-          textToHighlight={text ? text.toString() : ""}
-        />
-      ) : (
-        text
-      ),
-  });
 
   const {
     data: patientsData,
@@ -187,7 +100,7 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
       })
     );
 
-    const columns: TableColumnsType<TData> = [
+    const columns: TableColumnsType<any> = [
       {
         title: "№",
         dataIndex: "rowId",
@@ -211,7 +124,7 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
         key: "address",
       },
       {
-        title: "Хяналтад буй эсэх",
+        title: "Хяналтад орсон эсэх",
         dataIndex: "isInControl",
         key: "isInControl",
         render: (text: boolean) => (text ? "Тийм" : "Үгүй"),

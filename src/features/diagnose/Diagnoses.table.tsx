@@ -51,12 +51,7 @@ function DiagnosesTable() {
   });
 
   const handleEdit = (record: any) => {
-    console.log("Edit record:", record);
     router.push("/admin/diagnose/" + record.id);
-  };
-
-  const handleDelete = (id: number) => {
-    console.log("Delete record with ID:", id);
   };
 
   if (diagnosesRes?.data) {

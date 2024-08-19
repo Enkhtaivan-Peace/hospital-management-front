@@ -24,7 +24,7 @@ declare type TPaginate = {
 };
 
 declare type TRes<T> = {
-  success?: boolean;
+  success: boolean;
   message?: string;
   statusCode?: number;
   data?: T;

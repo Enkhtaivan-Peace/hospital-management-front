@@ -1,3 +1,4 @@
+"use client";
 import { AxiosError, AxiosResponse } from "axios";
 import axios from "./http";
 

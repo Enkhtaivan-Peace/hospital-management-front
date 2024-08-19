@@ -1,6 +1,7 @@
 import { generateQuery } from "@/common/fetch/queryGenerator";
-import { IDiagnose, IDiagnoseDetailPatientsRes, IPatient } from "./_type";
+import { IDiagnose, IDiagnoseDetailPatientsRes } from "./_type";
 import { fetchApi } from "@/common/fetch/fetchCrud";
+import { IPatient } from "../patient/_types";
 
 export const diagnoseEuropeService = {
   fetchDiagnoseById: async (payload: { id: number }) => {

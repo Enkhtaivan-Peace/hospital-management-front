@@ -19,13 +19,14 @@ import {
 } from "antd";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import dayjs from "dayjs";
-import { IDiagnose, IDiagnoseDetailPatientsRes, IPatient } from "./_type";
+import { IDiagnose, IDiagnoseDetailPatientsRes } from "./_type";
 import { usePagination } from "@/common/pagination/usePaginate";
 import { SearchOutlined } from "@ant-design/icons";
 import { FilterDropdownProps } from "antd/es/table/interface";
 import Highlighter from "react-highlight-words";
 import useSearch from "@/common/search/useSearch";
 import SearchResultText from "@/common/search/SearchResultText";
+import { IPatient } from "../patient/_types";
 
 type TData = {
   key: React.Key;

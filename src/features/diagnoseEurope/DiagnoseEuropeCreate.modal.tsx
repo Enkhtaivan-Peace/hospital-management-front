@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { Button, message, Modal, notification, Form, Input } from "antd";
+import { message, Modal, Form, Input } from "antd";
 import ReactQuill from "react-quill";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import "react-quill/dist/quill.snow.css";
@@ -10,7 +10,6 @@ function DiagnoseCreateModal({ open, setOpen }: any) {
   const [convertedText, setConvertedText] = useState("Some default content");
   const [form] = Form.useForm();
   const queryClient = useQueryClient();
-  const [api, contextHolder] = notification.useNotification();
 
   const createDiagnoseMutation = useMutation({
     mutationFn: diagnoseEuropeService.createDiagnose,

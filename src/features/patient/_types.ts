@@ -1,0 +1,32 @@
+import { IDiagnose } from "../diagnose/_type";
+
+export interface IPatient {
+  id: number;
+  name: string;
+  registerNumber: string;
+  phone: string | null;
+  address: string;
+  isUb: boolean;
+  gender: boolean;
+  desc: string;
+  isInControl: boolean;
+  createdAt: string;
+  updatedAt: string;
+  deletionDate: string | null;
+  diagnoses: IDiagnose[];
+  europeDiagnoses: {
+    id: number;
+    name: string;
+    description: string;
+    createdAt: string;
+    updatedAt: string;
+    deletedAt: string | null;
+    PatientEuropeDiagnose: {
+      patientId: number;
+      diagnoseEuropeId: number;
+      createdAt: string;
+      updatedAt: string;
+      deletedAt: string | null;
+    };
+  }[];
+}

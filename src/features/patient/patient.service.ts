@@ -1,0 +1,49 @@
+import { IPatient } from "./_types";
+import { fetchApi } from "@/common/fetch/fetchCrud";
+import { generateQuery } from "@/common/fetch/queryGenerator";
+
+const PATIENTS_URL = "/patients";
+
+export const patientService = {
+  fetchPatients: async (payload: TListReq) => {
+    const queryParams = generateQuery(payload);
+    const res = await fetchApi.get<IPatient[]>({
+      url: PATIENTS_URL + queryParams,
+    });
+    if ("paginate" in res) return res;
+    else
+      return {
+        success: false,
+        message: "Failed to fetch patient.",
+      };
+  },
+  fetchPatientById: async (id: number) => {
+    const res = await fetchApi.get<IPatient>({
+      url: `${PATIENTS_URL}/${id}`,
+    });
+    return res;
+  },
+
+  createPatient: async (data: IPatient) => {
+    const res = await fetchApi.post<IPatient>({
+      url: PATIENTS_URL,
+      data,
+    });
+    return res;
+  },
+
+  updatePatient: async (id: number, data: Partial<IPatient>) => {
+    const res = await fetchApi.put<IPatient>({
+      url: `${PATIENTS_URL}/${id}`,
+      data: data as IPatient,
+    });
+    return res;
+  },
+
+  deletePatient: async (id: number) => {
+    const res = await fetchApi.delete<null>({
+      url: `${PATIENTS_URL}/${id}`,
+    });
+    return res;
+  },
+};

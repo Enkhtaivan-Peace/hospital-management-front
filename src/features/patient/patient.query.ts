@@ -1,0 +1,85 @@
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { patientService } from "./patient.service";
+import { message } from "antd";
+import { IPatient } from "./_types";
+import { useRouter } from "next/navigation";
+import { IUrlParams } from "@/common/pagination/usePaginate";
+
+export const usePatients = (props: { urlParams: IUrlParams; items: any }) => {
+  const { urlParams, items } = props;
+  return useQuery({
+    queryKey: ["patients", { items }],
+    queryFn: async () => {
+      const res = patientService.fetchPatients({
+        search: urlParams.search,
+        page: +urlParams.page,
+        limit: +urlParams.limit,
+      });
+      return res;
+    },
+  });
+};
+
+export const usePatientById = (id: number) => {
+  return useQuery({
+    queryKey: ["patient", { id }],
+    queryFn: async () => {
+      const res = await patientService.fetchPatientById(id);
+      return res;
+    },
+  });
+};
+
+export const useCreatePatient = ({ callback }: { callback?: () => void }) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: patientService.createPatient,
+    onSuccess: () => {
+      message.success("Үйлчлүүлэгч амжилттай үүсгэгдлээ!");
+      queryClient.invalidateQueries({ queryKey: ["patients"] });
+      callback && callback();
+    },
+    onError: () => {
+      message.error("Үйлчлүүлэгч нэмэхэд алдаа гарлаа!");
+    },
+  });
+};
+
+export const useUpdatePatient = ({
+  id,
+  data,
+}: {
+  id: number;
+  data: Partial<IPatient>;
+}) => {
+  const router = useRouter();
+  return useMutation({
+    mutationFn: () => {
+      return patientService.updatePatient(id, data);
+    },
+    onSuccess: () => {
+      message.success("Үйлчлүүлэгч амжилттай шинэчлэгдлээ!");
+      router.push("/admin/patients");
+    },
+    onError: () => {
+      message.error("Үйлчлүүлэгч засахад алдаа гарлаа!");
+    },
+  });
+};
+
+export const useDeletePatient = (id: number) => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: () => {
+      return patientService.deletePatient(id);
+    },
+    onSuccess: () => {
+      message.success("Үйлчлүүлэгч устгагдлаа");
+      queryClient.invalidateQueries({ queryKey: ["patients"] });
+    },
+    onError: () => {
+      message.error("Үйлчлүүлэгч устгахад алдаа гарлаа!");
+    },
+  });
+};

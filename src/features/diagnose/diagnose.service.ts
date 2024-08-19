@@ -1,6 +1,7 @@
 import { generateQuery } from "@/common/fetch/queryGenerator";
-import { IDiagnose, IDiagnoseDetailPatientsRes, IPatient } from "./_type";
+import { IDiagnose, IDiagnoseDetailPatientsRes } from "./_type";
 import { fetchApi } from "@/common/fetch/fetchCrud";
+import { IPatient } from "../patient/_types";
 
 export const diagnoseService = {
   fetchDiagnoseById: async (payload: { id: number }) => {
@@ -20,7 +21,7 @@ export const diagnoseService = {
       url: "/diagnoses" + queryParams,
     });
     if ("paginate" in res) {
-      return res; // Return the response with pagination
+      return res;
     } else {
       return { success: false, message: "Failed to fetch diagnoses." };
     }
