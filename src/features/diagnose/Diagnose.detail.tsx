@@ -88,7 +88,7 @@ function DiagnoseDetail({
       error={error}
     >
       <Card
-        title={`Оношийн дэлгэрэнгүй`}
+        title={`Уламжлалт оношийн дэлгэрэнгүй`}
         extra={
           <Flex gap={"small"}>
             <Button

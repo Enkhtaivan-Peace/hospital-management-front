@@ -15,7 +15,7 @@ function DiagnoseCreateModal({ open, setOpen }: any) {
   const createDiagnoseMutation = useMutation({
     mutationFn: diagnoseService.createDiagnose,
     onSuccess: () => {
-      message.success("Онош амжилттай үүсгэгдлээ!");
+      message.success("Уламжлалт онош амжилттай үүсгэгдлээ!");
       queryClient.invalidateQueries({ queryKey: ["diagnoses"] });
       setOpen(false);
     },
@@ -46,7 +46,7 @@ function DiagnoseCreateModal({ open, setOpen }: any) {
 
   return (
     <Modal
-      title="Онош шинээр үүсгэх"
+      title="Уламжлалт онош шинээр үүсгэх"
       open={open}
       onOk={handleOk}
       confirmLoading={createDiagnoseMutation.isPending}

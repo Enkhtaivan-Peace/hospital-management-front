@@ -34,9 +34,12 @@ function Aside() {
         </Menu.SubMenu>
         <Menu.SubMenu key="sub3" icon={<AppstoreOutlined />} title="Онош">
           <Menu.Item key="3">
-            <Link href="/admin/diagnose">Жагсаалт</Link>
+            <Link href="/admin/diagnose">Уламжлалт</Link>
           </Menu.Item>
           <Menu.Item key="4">
+            <Link href="/admin/diagnoseEurope">Европ</Link>
+          </Menu.Item>
+          <Menu.Item key="5">
             <Link href="/admin/diagnose/history">Түүх</Link>
           </Menu.Item>
         </Menu.SubMenu>

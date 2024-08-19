@@ -1,0 +1,86 @@
+"use client";
+import React, { useState } from "react";
+import { Button, message, Modal, notification, Form, Input } from "antd";
+import ReactQuill from "react-quill";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import "react-quill/dist/quill.snow.css";
+import { diagnoseEuropeService } from "./diagnoseEurope.service";
+
+function DiagnoseCreateModal({ open, setOpen }: any) {
+  const [convertedText, setConvertedText] = useState("Some default content");
+  const [form] = Form.useForm();
+  const queryClient = useQueryClient();
+  const [api, contextHolder] = notification.useNotification();
+
+  const createDiagnoseMutation = useMutation({
+    mutationFn: diagnoseEuropeService.createDiagnose,
+    onSuccess: () => {
+      message.success("Европ онош амжилттай үүсгэгдлээ!");
+      queryClient.invalidateQueries({ queryKey: ["diagnosesEurope"] });
+      setOpen(false);
+    },
+    onError: (error: any) => {
+      message.error(
+        `Алдаа гарлаа: ${error.response?.data?.message || error.message}`
+      );
+    },
+  });
+
+  const handleOk = () => {
+    form
+      .validateFields()
+      .then((values) => {
+        createDiagnoseMutation.mutate({
+          name: values.name,
+          description: convertedText,
+        });
+      })
+      .catch((error) => {
+        console.error("Validate Failed:", error);
+      });
+  };
+
+  const handleCancel = () => {
+    setOpen(false);
+  };
+
+  return (
+    <Modal
+      title="Европ онош шинээр үүсгэх"
+      open={open}
+      onOk={handleOk}
+      confirmLoading={createDiagnoseMutation.isPending}
+      onCancel={handleCancel}
+      okText="Үүсгэх"
+      cancelText="Болих"
+    >
+      <Form
+        form={form}
+        layout="vertical"
+        initialValues={{ name: "", description: "" }}
+      >
+        <Form.Item
+          label="Оношийн нэр"
+          name="name"
+          rules={[{ required: true, message: "нэр оруулна уу!" }]}
+        >
+          <Input placeholder="нэр оруулна уу" />
+        </Form.Item>
+        <Form.Item
+          label="Тайлбар"
+          name="description"
+          rules={[{ required: true, message: "тайлбар оруулна уу!" }]}
+        >
+          <ReactQuill
+            theme="snow"
+            value={convertedText}
+            onChange={setConvertedText}
+            style={{ minHeight: "300px" }}
+          />
+        </Form.Item>
+      </Form>
+    </Modal>
+  );
+}
+
+export default DiagnoseCreateModal;
