@@ -1,10 +1,11 @@
 "use client";
 import React, { useState } from "react";
 import { message, Modal, Form, Input } from "antd";
-import ReactQuill from "react-quill";
+const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import "react-quill/dist/quill.snow.css";
 import { diagnoseEuropeService } from "./diagnoseEurope.service";
+import dynamic from "next/dynamic";
 
 function DiagnoseCreateModal({ open, setOpen }: any) {
   const [convertedText, setConvertedText] = useState("Some default content");

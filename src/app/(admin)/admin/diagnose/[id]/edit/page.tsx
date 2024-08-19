@@ -8,7 +8,8 @@ import { UndoOutlined } from "@ant-design/icons";
 import { useQueryClient } from "@tanstack/react-query";
 import { IRes } from "@/common/axios/axios.service";
 import { IDiagnose } from "@/features/diagnose/_type";
-import ReactQuill from "react-quill";
+import dynamic from "next/dynamic";
+const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 
 function DiagnoseEditPage({ params }: any) {
   const [convertedText, setConvertedText] = useState("Some default content");
