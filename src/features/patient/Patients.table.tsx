@@ -24,7 +24,8 @@ import useTable from "@/common/table/useTable";
 
 const PatientsTable = () => {
   const router = useRouter();
-  const { urlParams, createPageURL } = usePagination();
+  const { search, page, limit, urlParams, createPageURL, setUrl } =
+    usePagination();
   const {
     searchTerm,
     doSearch,
@@ -52,12 +53,9 @@ const PatientsTable = () => {
     isError,
     error,
   } = usePatients({
-    urlParams: {
-      search: urlParams.search,
-      page: urlParams.page + "",
-      limit: urlParams.limit + "",
-    },
-    items: { doSearch, urlParams, searchText, searchedColumn },
+    page,
+    limit,
+    items: { doSearch, searchText, searchedColumn },
   });
   console.log();
   if (patientsRes?.data) {
@@ -70,34 +68,51 @@ const PatientsTable = () => {
         title: "№",
         dataIndex: "rowId",
         key: "rowId",
+        width: 50,
       },
       {
         title: "Овог нэр",
         dataIndex: "name",
         key: "name",
+        width: 200,
+
         ...getColumnSearchProps("name"),
       },
       {
         title: "Регистрийн дугаар",
         dataIndex: "registerNumber",
         key: "registerNumber",
+        width: 180,
         ...getColumnSearchProps("registerNumber"),
       },
       {
         title: "Хяналтад орсон эсэх",
         dataIndex: "isInControl",
         key: "isInControl",
+        width: 170,
         render: (text: boolean) => (text ? "Тийм" : "Үгүй"),
+      },
+      {
+        title: "Утас",
+        dataIndex: "phone",
+        key: "phone",
+        width: 180,
+        ...getColumnSearchProps("phone"),
       },
       {
         title: "хаяг",
         dataIndex: "address",
         key: "address",
+        width: 270,
+        render: (text: string) => {
+          return text.length > 20 ? `${text.substring(0, 30)}...` : text;
+        },
       },
       {
         title: "Үүсгэсэн огноо",
         dataIndex: "createdAt",
         key: "createdAt",
+        width: 135,
         render: (text: string) => dayjs(text).format("YYYY-MM-DD"),
       },
       {
@@ -111,7 +126,7 @@ const PatientsTable = () => {
             >
               дэлгэрэнгүй
             </Button>
-            <Popconfirm
+            {/* <Popconfirm
               title="Энэ үйлчлүүлэгчийг устгахдаа итгэлтэй байна уу?"
               onConfirm={() => console.log(record.id)}
               okText="тийм"
@@ -120,7 +135,7 @@ const PatientsTable = () => {
               <Button type="link" danger>
                 устгах
               </Button>
-            </Popconfirm>
+            </Popconfirm> */}
           </Space>
         ),
       },
@@ -134,20 +149,6 @@ const PatientsTable = () => {
         isError={isError}
         error={error}
       >
-        {/* <Flex gap={10}>
-          <Input
-            placeholder="оношийн нэрээр..."
-            onChange={(e) => handleSearch(e.target.value)}
-            style={{ width: 200 }}
-          />
-          <Button
-            type="primary"
-            icon={<SearchOutlined />}
-            onClick={doSearchFunc}
-          >
-            Хайх
-          </Button>
-        </Flex> */}
         {searchResultText && (
           <SearchResultText
             text={searchResultText}
@@ -167,11 +168,12 @@ const PatientsTable = () => {
           locale={{
             emptyText: "Өгөгдөл байхгүй!",
           }}
+          scroll={{ x: "fit-content" }}
         />
         <Flex justify="flex-end" align="center" style={{ paddingTop: "20px" }}>
           <Pagination
-            current={+urlParams.page}
-            pageSize={+urlParams.limit}
+            current={page}
+            pageSize={limit}
             total={patientsRes?.paginate?.total || 0}
             onChange={createPageURL}
             showSizeChanger

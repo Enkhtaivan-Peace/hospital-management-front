@@ -1,11 +1,12 @@
 import { IPatient } from "./_types";
 import { fetchApi } from "@/common/fetch/fetchCrud";
 import { generateQuery } from "@/common/fetch/queryGenerator";
+import { IFilter } from "../diagnoseEurope/diagnoseEurope.service";
 
 const PATIENTS_URL = "/patients";
 
 export const patientService = {
-  fetchPatients: async (payload: TListReq) => {
+  fetchPatients: async (payload: TListReq & { filter?: IFilter }) => {
     const queryParams = generateQuery(payload);
     const res = await fetchApi.get<IPatient[]>({
       url: PATIENTS_URL + queryParams,

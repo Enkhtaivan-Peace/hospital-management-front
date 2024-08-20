@@ -3,8 +3,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 export interface IUrlParams {
   search?: string;
-  page: string;
-  limit: string;
+  page: string | number;
+  limit: string | number;
   sort?: "desc" | "asc";
 }
 // for antD pagination
@@ -31,12 +31,19 @@ export function usePagination() {
     router.push(url);
   };
 
+  const setUrl = ({ paramName, val }: { paramName: string; val: string }) => {
+    const params = new URLSearchParams(searchPrms);
+    params.set(paramName, val + "");
+    router.replace(`${pathname}?${params}`, { scroll: true });
+  };
+
   return {
     search,
     page,
     limit,
     urlParams,
     createPageURL,
+    setUrl,
   };
 }
 

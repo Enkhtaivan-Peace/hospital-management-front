@@ -4,16 +4,23 @@ import { message } from "antd";
 import { IPatient } from "./_types";
 import { useRouter } from "next/navigation";
 import { IUrlParams } from "@/common/pagination/usePaginate";
+import { validStr } from "@/common/string/string";
 
-export const usePatients = (props: { urlParams: IUrlParams; items: any }) => {
-  const { urlParams, items } = props;
+export const usePatients = (props: {
+  urlParams?: IUrlParams;
+  page: number;
+  limit: number;
+  items: any;
+}) => {
+  const { items, page, limit } = props;
   return useQuery({
-    queryKey: ["patients", { items }],
+    queryKey: ["patients", { items, page, limit }],
     queryFn: async () => {
       const res = patientService.fetchPatients({
-        search: urlParams.search,
-        page: +urlParams.page,
-        limit: +urlParams.limit,
+        page,
+        limit,
+        search: items.searchText,
+        fieldName: items.searchedColumn,
       });
       return res;
     },

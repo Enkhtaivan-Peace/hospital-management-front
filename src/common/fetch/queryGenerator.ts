@@ -3,6 +3,7 @@ export function generateQuery(payload: any) {
     .map(([key, value]) => {
       if (value) {
         if (key === "search") {
+          console.log("search value: ", value);
           return `search=${value}&searchField=${payload.fieldName}`;
         }
         if (

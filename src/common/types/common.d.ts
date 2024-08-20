@@ -78,7 +78,7 @@ declare type TPageProps = {
 };
 
 declare type TSearchParams = {
-  search?: string | null;
+  search?: string;
   page?: string | null;
   limit?: string | null;
 };
@@ -87,4 +87,5 @@ declare type TListReq = Pick<TSearchParams, "search"> & {
   page?: number;
   limit?: number;
   sort?: "desc" | "asc";
+  fieldName?: string;
 };

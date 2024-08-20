@@ -4,12 +4,13 @@ import { FilterDropdownProps } from "antd/es/table/interface";
 import { DataIndex, TData } from "@/features/diagnose/Diagnose.detail.patients";
 import Highlighter from "react-highlight-words";
 import { SearchOutlined } from "@ant-design/icons";
+import { usePagination } from "../pagination/usePaginate";
 
 function useTable({ callback }: { callback: (val: string) => void }) {
   const [searchText, setSearchText] = useState("");
   const [searchedColumn, setSearchedColumn] = useState<DataIndex | string>("");
   const searchInput = useRef<InputRef>(null);
-
+  const { setUrl } = usePagination();
   const handleSearch = ({
     selectedKeys,
     confirm,
@@ -19,6 +20,10 @@ function useTable({ callback }: { callback: (val: string) => void }) {
     confirm: FilterDropdownProps["confirm"];
     dataIndex: DataIndex;
   }) => {
+    setUrl({
+      paramName: "page",
+      val: 1 + "",
+    });
     confirm();
     setSearchText(selectedKeys[0]);
     setSearchedColumn(dataIndex);

@@ -3,6 +3,10 @@ import { IDiagnose, IDiagnoseDetailPatientsRes } from "./_type";
 import { fetchApi } from "@/common/fetch/fetchCrud";
 import { IPatient } from "../patient/_types";
 
+export interface IFilter {
+  type: keyof IPatient;
+  val: string;
+}
 export const diagnoseEuropeService = {
   fetchDiagnoseById: async (payload: { id: number }) => {
     const { id } = payload;
@@ -29,10 +33,7 @@ export const diagnoseEuropeService = {
   fetchDiagnosePatients: async (
     payload: TListReq & {
       diagnoseId: number;
-      filter?: {
-        type: keyof IPatient;
-        val: string;
-      };
+      filter?: IFilter;
     }
   ) => {
     const thePayload = {
