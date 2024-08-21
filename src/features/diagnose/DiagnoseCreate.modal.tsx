@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { Button, message, Modal, notification, Form, Input } from "antd";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import "react-quill/dist/quill.snow.css";
 import { diagnoseService } from "./diagnose.service";
 import dynamic from "next/dynamic";
 

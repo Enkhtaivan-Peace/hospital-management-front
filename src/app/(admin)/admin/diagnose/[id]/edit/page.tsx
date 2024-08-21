@@ -80,7 +80,6 @@ function DiagnoseEditPage({ params }: any) {
             theme="snow"
             value={convertedText}
             onChange={setConvertedText}
-            style={{ minHeight: "300px" }}
           />
         </Form.Item>
 

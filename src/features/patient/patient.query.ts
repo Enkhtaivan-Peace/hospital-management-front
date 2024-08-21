@@ -4,7 +4,6 @@ import { message } from "antd";
 import { IPatient } from "./_types";
 import { useRouter } from "next/navigation";
 import { IUrlParams } from "@/common/pagination/usePaginate";
-import { validStr } from "@/common/string/string";
 
 export const usePatients = (props: {
   urlParams?: IUrlParams;
@@ -40,13 +39,14 @@ export const usePatientById = (id: number) => {
 export const useCreatePatient = ({ callback }: { callback?: () => void }) => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: patientService.createPatient,
+    mutationFn: (data: IPatient) => patientService.createPatient(data),
     onSuccess: () => {
       message.success("Үйлчлүүлэгч амжилттай үүсгэгдлээ!");
       queryClient.invalidateQueries({ queryKey: ["patients"] });
       callback && callback();
     },
-    onError: () => {
+    onError: (error: any) => {
+      console.error("error:::", error);
       message.error("Үйлчлүүлэгч нэмэхэд алдаа гарлаа!");
     },
   });

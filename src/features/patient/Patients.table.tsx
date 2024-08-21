@@ -57,7 +57,7 @@ const PatientsTable = () => {
     limit,
     items: { doSearch, searchText, searchedColumn },
   });
-  console.log();
+
   if (patientsRes?.data) {
     const modifiedData = patientsRes.data.map((item, index) => ({
       ...item,
@@ -86,19 +86,23 @@ const PatientsTable = () => {
         ...getColumnSearchProps("registerNumber"),
       },
       {
+        title: "Утас",
+        dataIndex: "phone",
+        key: "phone",
+        width: 180,
+        ...getColumnSearchProps("phone"),
+        render: (text: string) => {
+          return text ?? "-";
+        },
+      },
+      {
         title: "Хяналтад орсон эсэх",
         dataIndex: "isInControl",
         key: "isInControl",
         width: 170,
         render: (text: boolean) => (text ? "Тийм" : "Үгүй"),
       },
-      {
-        title: "Утас",
-        dataIndex: "phone",
-        key: "phone",
-        width: 180,
-        ...getColumnSearchProps("phone"),
-      },
+
       {
         title: "хаяг",
         dataIndex: "address",

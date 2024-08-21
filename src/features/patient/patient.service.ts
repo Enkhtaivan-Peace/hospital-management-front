@@ -30,6 +30,7 @@ export const patientService = {
       url: PATIENTS_URL,
       data,
     });
+    console.log("createPatient", res);
     return res;
   },
 

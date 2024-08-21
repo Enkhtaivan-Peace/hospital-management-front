@@ -36,7 +36,8 @@ class Fetch {
       if (errorData.statusCode === 401) {
         signOut();
       }
-      return errorData;
+      throw new Error(errorData.message || "An error occurred");
+      // return errorData;
     }
     const responseData: TRes<T> = await response.json();
     return responseData;
