@@ -37,3 +37,10 @@ export function toCamelCase(str: string) {
     })
     .replace(/\s+/g, "");
 }
+
+export function capitalize(str: string) {
+  const firstLetter = str.charAt(0).toUpperCase();
+  const remainingLetter = str.slice(1);
+
+  return firstLetter + remainingLetter;
+}

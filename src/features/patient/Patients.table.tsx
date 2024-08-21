@@ -18,11 +18,19 @@ import { usePagination } from "@/common/pagination/usePaginate";
 import useSearch from "@/common/search/useSearch";
 import HandleQueryState from "@/common/cache/HandleQueryState";
 import SearchResultText from "@/common/search/SearchResultText";
-import { SearchOutlined } from "@ant-design/icons";
+import { SearchOutlined, CloudUploadOutlined } from "@ant-design/icons";
 import { TData } from "../diagnose/Diagnose.detail.patients";
 import useTable from "@/common/table/useTable";
+import { useAdminGlobalCtx } from "@/common/global/useAdminGlobalCtx";
 
-const PatientsTable = () => {
+const PatientsTable = ({
+  isChosen,
+  callback,
+}: {
+  isChosen?: boolean;
+  callback?: (data: any) => void;
+}) => {
+  // const { setAdminGlobalItems } = useAdminGlobalCtx();
   const router = useRouter();
   const { search, page, limit, urlParams, createPageURL, setUrl } =
     usePagination();
@@ -57,6 +65,16 @@ const PatientsTable = () => {
     limit,
     items: { doSearch, searchText, searchedColumn },
   });
+
+  const handleChoose = (record: IPatient) => {
+    console.log("Selected patient data:", record);
+
+    // setAdminGlobalItems((prev: any) => ({
+    //   ...prev,
+    //   chosenPatient: record,
+    // }));
+    callback && callback(record);
+  };
 
   if (patientsRes?.data) {
     const modifiedData = patientsRes.data.map((item, index) => ({
@@ -124,6 +142,17 @@ const PatientsTable = () => {
         key: "actions",
         render: (_: any, record: IPatient) => (
           <Space>
+            {isChosen && (
+              <Button
+                type="link"
+                size="small"
+                onClick={() => handleChoose(record)}
+                icon={<CloudUploadOutlined />}
+              >
+                сонгох
+              </Button>
+            )}
+            |
             <Button
               type="link"
               onClick={() => router.push("/admin/patients/" + record.id)}

@@ -8,11 +8,13 @@ import { alphabets } from "@/features/patient/_alphabets";
 import { SaveOutlined, UndoOutlined } from "@ant-design/icons";
 import dynamic from "next/dynamic";
 import { useCreatePatient } from "@/features/patient/patient.query";
+import { capitalize } from "@/common/string/string";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 type FieldType = {
   firstName: string;
   lastName: string;
   gender: string;
+  age: number;
   registerNumber: boolean;
   phone: string;
   address: string;
@@ -46,13 +48,10 @@ const PatientAdd: NextPage = () => {
 
     const payload = {
       ...values,
-      name: `${values.firstName} ${values.lastName}`,
+      name: `${capitalize(values.firstName)} ${capitalize(values.lastName)}`,
       registerNumber,
     };
-    console.log("Received formData:", payload);
     const res = createPatientMutation.mutate(payload);
-    console.log("ssss", res);
-    // router.push("/admin/patients");
   };
 
   const onFinishFailed = (errorInfo: any) => {
@@ -72,6 +71,18 @@ const PatientAdd: NextPage = () => {
     if (stringValue.length <= 8) {
       // Ensure 6 digits, as 2 letters are already selected
       setRegistrationNumberInput(stringValue);
+    }
+  };
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLDivElement>,
+    selectNumber: number
+  ) => {
+    const key = event.key.toUpperCase(); // Get the uppercase version of the pressed key
+    const alphabetOption = alphabets.find((option) => option.value === key);
+
+    if (alphabetOption) {
+      event.preventDefault(); // Prevent default behavior if a matching alphabet is found
+      handleSelectChange(alphabetOption.value, selectNumber);
     }
   };
 
@@ -110,6 +121,13 @@ const PatientAdd: NextPage = () => {
         >
           <Switch checkedChildren="Эр" unCheckedChildren="Эм" />
         </Form.Item>
+        <Form.Item<FieldType>
+          label="Нас"
+          name="age"
+          rules={[{ required: true, message: "Нас оруулна уу!" }]}
+        >
+          <InputNumber maxLength={3} placeholder="123" />
+        </Form.Item>
 
         <Form.Item<FieldType>
           label="Регистрийн дугаар"
@@ -123,6 +141,7 @@ const PatientAdd: NextPage = () => {
               options={alphabets}
               placeholder="Select it"
               onChange={(value) => handleSelectChange(value, 1)}
+              onKeyDown={(event) => handleKeyDown(event, 1)}
             />
             <Select
               value={secondSelectValue}
@@ -130,6 +149,7 @@ const PatientAdd: NextPage = () => {
               options={alphabets}
               placeholder="Select it"
               onChange={(value) => handleSelectChange(value, 2)}
+              onKeyDown={(event) => handleKeyDown(event, 2)}
             />
             <InputNumber
               maxLength={8} // Limit to 6 digits since we will have 2 letters

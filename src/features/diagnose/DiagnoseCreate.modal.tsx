@@ -1,12 +1,17 @@
 "use client";
-import React, { useState } from "react";
+import React, { Dispatch, useState } from "react";
 import { Button, message, Modal, notification, Form, Input } from "antd";
-const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { diagnoseService } from "./diagnose.service";
 import dynamic from "next/dynamic";
+const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 
-function DiagnoseCreateModal({ open, setOpen }: any) {
+export interface IModal {
+  open: boolean;
+  setOpen: Dispatch<React.SetStateAction<boolean>>;
+}
+
+function DiagnoseCreateModal({ open, setOpen }: IModal) {
   const [convertedText, setConvertedText] = useState("Some default content");
   const [form] = Form.useForm();
   const queryClient = useQueryClient();

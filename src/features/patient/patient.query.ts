@@ -28,7 +28,7 @@ export const usePatients = (props: {
 
 export const usePatientById = (id: number) => {
   return useQuery({
-    queryKey: ["patient", { id }],
+    queryKey: [`patient-detail-${id}`, { id }],
     queryFn: async () => {
       const res = await patientService.fetchPatientById(id);
       return res;
@@ -37,13 +37,18 @@ export const usePatientById = (id: number) => {
 };
 
 export const useCreatePatient = ({ callback }: { callback?: () => void }) => {
+  const router = useRouter();
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (data: IPatient) => patientService.createPatient(data),
-    onSuccess: () => {
+    onSuccess: (data) => {
       message.success("Үйлчлүүлэгч амжилттай үүсгэгдлээ!");
       queryClient.invalidateQueries({ queryKey: ["patients"] });
       callback && callback();
+
+      if (data?.data) {
+        router.push("/admin/patients/" + data?.data.id);
+      }
     },
     onError: (error: any) => {
       console.error("error:::", error);

@@ -43,6 +43,11 @@ function Aside() {
             <Link href="/admin/diagnose/history">Түүх</Link>
           </Menu.Item>
         </Menu.SubMenu>
+        <Menu.SubMenu key="sub4" icon={<AppstoreOutlined />} title="Шинжилгээ">
+          <Menu.Item key="6">
+            <Link href="/admin/examinations">Жагсаалт</Link>
+          </Menu.Item>
+        </Menu.SubMenu>
       </Menu>
     </>
   );

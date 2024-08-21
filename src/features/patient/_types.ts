@@ -3,6 +3,7 @@ import { IDiagnose } from "../diagnose/_type";
 export interface IPatient {
   id: number;
   name: string;
+  age: number;
   registerNumber: string;
   phone: string | null;
   address: string;
