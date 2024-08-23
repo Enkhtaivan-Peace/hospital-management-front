@@ -1,10 +1,7 @@
 "use client";
-import DiagnoseCreateModal from "@/features/diagnose/DiagnoseCreate.modal";
-import DiagnosesTable from "@/features/diagnose/Diagnoses.table";
-import { Button } from "antd";
-import React, { useState } from "react";
-import { UsergroupAddOutlined } from "@ant-design/icons";
 import PatientsTable from "@/features/patient/Patients.table";
+import { UsergroupAddOutlined } from "@ant-design/icons";
+import { Button } from "antd";
 import { useRouter } from "next/navigation";
 
 function PatientsPage() {
@@ -17,7 +14,7 @@ function PatientsPage() {
           icon={<UsergroupAddOutlined />}
           onClick={() => router.push("/admin/patients/add")}
         >
-          нэмэх
+          Үйлчлүүлэгч нэмэх
         </Button>
       </div>
       <PatientsTable />

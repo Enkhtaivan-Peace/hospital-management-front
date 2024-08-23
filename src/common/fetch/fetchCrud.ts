@@ -31,12 +31,16 @@ class Fetch {
     response: Response
   ): Promise<TRes<T> | TError<T>> {
     if (!response.ok) {
-      const errorData: TError<T> = await response.json();
+      let errorData: TError<T> = await response.json();
       console.error(errorData.message || "ямар нэгэн алдаа гарлаа");
       if (errorData.statusCode === 401) {
         signOut();
       }
-      throw new Error(errorData.message || "An error occurred");
+      let message: string = errorData.message || "";
+      if (errorData.statusCode === 404) {
+        errorData.message = "хоосон байна";
+      }
+      throw new Error("aaaa" || "An error occurred");
       // return errorData;
     }
     const responseData: TRes<T> = await response.json();

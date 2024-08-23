@@ -29,7 +29,7 @@ export const useExaminations = (props: {
 
 export const useExaminationById = (id: number) => {
   return useQuery({
-    queryKey: [`examination-detail-${id}`, { id }],
+    queryKey: [`examination-detail`, { id }],
     queryFn: async () => {
       const res = await examinationService.fetchExaminationById(id);
       return res;
@@ -69,34 +69,43 @@ export const useUpdateExamination = ({
   data,
 }: {
   id: number;
-  data: Partial<IExamination>;
+  data?: Partial<IExamination>;
 }) => {
   const router = useRouter();
 
   return useMutation({
-    mutationFn: () => {
-      return examinationService.updateExamination(id, data);
+    mutationFn: (updatedData: any) => {
+      console.log("ffff", updatedData);
+      return examinationService.updateExamination(id, updatedData);
     },
     onSuccess: () => {
       message.success("Шинжилгээ амжилттай шинэчлэгдлээ!");
       router.push("/admin/examinations");
     },
-    onError: () => {
-      message.error("Шинжилгээ засахад алдаа гарлаа!");
+    onError: (err: any) => {
+      console.error("aaa", err);
+      message.error(err?.message);
     },
   });
 };
 
 export const useDeleteExamination = (id: number) => {
   const queryClient = useQueryClient();
-
+  const router = useRouter();
   return useMutation({
     mutationFn: () => {
       return examinationService.deleteExamination(id);
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       message.success("Шинжилгээ устгагдлаа");
+      queryClient.invalidateQueries({
+        queryKey: ["examinations-detail", { id }],
+      });
       queryClient.invalidateQueries({ queryKey: ["examinations"] });
+
+      if (data) {
+        router.push("/admin/examinations");
+      }
     },
     onError: () => {
       message.error("Шинжилгээ устгахад алдаа гарлаа!");

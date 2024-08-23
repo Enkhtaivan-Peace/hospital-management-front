@@ -5,4 +5,5 @@ export interface IExamination {
   type: "эсийн" | "багажийн" | "лабораторын";
   desc: string;
   givenDate: Date | null;
+  createdAt?: string;
 }

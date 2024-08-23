@@ -38,10 +38,11 @@ function ExaminationCreateModal({
       message.error("Үйлчлүүлэгч сонгоогүй байна!");
       return;
     }
+    const payload = {};
     form
       .validateFields()
       .then((values) => {
-        createExamination.mutate({
+        return createExamination.mutate({
           name: values.name,
           desc: convertedText,
           patientId: +chosenPatient?.id!,
@@ -123,7 +124,12 @@ function ExaminationCreateModal({
               style={{ minHeight: "200px" }} // Adjust the height of the editor
             />
           </Form.Item>
-          <Form.Item label="Шинжилгээ өгсөн огноо" required>
+          <Form.Item
+            label="Шинжилгээ өгсөн огноо"
+            required
+            validateStatus={givenDate ? "success" : "error"}
+            help={!givenDate ? "Огноо оруулах шаардлагатай!" : ""}
+          >
             <DatePicker
               value={givenDate}
               onChange={(date) => setGivenDate(date)}

@@ -1,5 +1,4 @@
 "use client";
-import { NextPage } from "next";
 import React, { useState } from "react";
 import { usePatientById } from "@/features/patient/patient.query";
 import { useRouter } from "next/navigation";
@@ -8,14 +7,22 @@ import HandleQueryState from "@/common/cache/HandleQueryState";
 import { EditOutlined, DeleteOutlined, UndoOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 
-function PatientDetail({ id }: { id: number }) {
+function PatientDetail({
+  id,
+  isHideControls,
+  title,
+}: {
+  id: number;
+  isHideControls?: boolean;
+  title?: string;
+}) {
   const router = useRouter();
+  const { data, error, isLoading, isError } = usePatientById(id);
+  const patient = data?.data;
   const [open, setOpen] = useState(false);
   const showModal = () => {
     setOpen(true);
   };
-  // Fetch the patient data using the usePatientById hook
-  const { data, error, isLoading, isError } = usePatientById(id);
 
   const columns = [
     {
@@ -34,7 +41,7 @@ function PatientDetail({ id }: { id: number }) {
       ),
     },
   ];
-  const patient = data?.data;
+
   const dataSource = [
     {
       key: "1",
@@ -81,40 +88,42 @@ function PatientDetail({ id }: { id: number }) {
   ];
   return (
     <HandleQueryState
-      data={data?.data}
+      data={patient}
       msg={data?.message}
       isLoading={isLoading}
       isError={isError}
       error={error}
     >
       <Card
-        title={`Үйлчлүүлэгчийн дэлгэрэнгүй`}
+        title={title || "Үйлчлүүлэгчийн дэлгэрэнгүй"}
         extra={
-          <Flex gap={"small"}>
-            <Button
-              danger
-              type="primary"
-              onClick={showModal}
-              icon={<DeleteOutlined />}
-            >
-              устгах
-            </Button>
+          !isHideControls && (
+            <Flex gap={"small"}>
+              <Button
+                danger
+                type="primary"
+                onClick={showModal}
+                icon={<DeleteOutlined />}
+              >
+                устгах
+              </Button>
 
-            <Button
-              type="primary"
-              onClick={() => router.push(`/admin/patients/${id}/edit`)}
-              icon={<EditOutlined />}
-            >
-              засах
-            </Button>
-            <Button
-              type="default"
-              onClick={() => router.back()}
-              icon={<UndoOutlined />}
-            >
-              буцах
-            </Button>
-          </Flex>
+              <Button
+                type="primary"
+                onClick={() => router.push(`/admin/patients/${id}/edit`)}
+                icon={<EditOutlined />}
+              >
+                засах
+              </Button>
+              <Button
+                type="default"
+                onClick={() => router.back()}
+                icon={<UndoOutlined />}
+              >
+                буцах
+              </Button>
+            </Flex>
+          )
         }
       >
         <Table
