@@ -31,3 +31,11 @@ export interface IPatient {
     };
   }[];
 }
+
+export interface IPatientDiagnosesResponse {
+  patient: IPatient;
+  diagnoses: {
+    mainDiagnoses: IDiagnose[];
+    europeDiagnoses: IDiagnose[];
+  };
+}

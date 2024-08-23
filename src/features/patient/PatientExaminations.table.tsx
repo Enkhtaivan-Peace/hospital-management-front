@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useFilterExaminations } from "../examination/examination.query";
-import { Collapse, CollapseProps, Tabs, TabsProps } from "antd";
+import { Alert, Collapse, CollapseProps, Tabs, TabsProps } from "antd";
 import { IExamination } from "../examination/_types";
 import dayjs from "dayjs";
 
@@ -29,22 +29,42 @@ function PatientExaminationsTable({ id }: { id: number }) {
     {
       key: "1",
       label: "Бүгд",
-      children: <Collapse accordion items={items} />,
+      children:
+        items?.length! > 0 ? (
+          <Collapse accordion items={items} />
+        ) : (
+          <Alert message="Өгөгдөл байхгүй" type="info" showIcon />
+        ),
     },
     {
       key: "2",
       label: "Эсийн",
-      children: <Collapse accordion items={items} />,
+      children:
+        items?.length! > 0 ? (
+          <Collapse accordion items={items} />
+        ) : (
+          <Alert message="Өгөгдөл байхгүй" type="info" showIcon />
+        ),
     },
     {
       key: "3",
       label: "Багажийн",
-      children: <Collapse accordion items={items} />,
+      children:
+        items?.length! > 0 ? (
+          <Collapse accordion items={items} />
+        ) : (
+          <Alert message="Өгөгдөл байхгүй" type="info" showIcon />
+        ),
     },
     {
       key: "4",
       label: "Лабораторын",
-      children: <Collapse accordion items={items} />,
+      children:
+        items?.length! > 0 ? (
+          <Collapse accordion items={items} />
+        ) : (
+          <Alert message="Өгөгдөл байхгүй" type="info" showIcon />
+        ),
     },
   ];
   const onChange = (key: string) => {

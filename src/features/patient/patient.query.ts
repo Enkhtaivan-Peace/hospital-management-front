@@ -95,3 +95,15 @@ export const useDeletePatient = (id: number) => {
     },
   });
 };
+
+export const usePatientDiagnoses = (id: number) => {
+  return useQuery({
+    queryKey: [`patient-${id}-Diagnoses`, { id }],
+    queryFn: async () => {
+      const res = await patientService.fetchPatientDiagnoses({
+        id,
+      });
+      return res;
+    },
+  });
+};

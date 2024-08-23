@@ -36,7 +36,7 @@ export const useFilterExaminations = (props: {
 }) => {
   const { items, page, limit } = props;
   const filter = items?.filter || {};
-  console.log("useFilterExaminations", items);
+
   return useQuery({
     queryKey: ["examinations", { items, page, limit }],
     queryFn: async () => {

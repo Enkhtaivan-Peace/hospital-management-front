@@ -17,6 +17,7 @@ import { EditOutlined, DeleteOutlined, UndoOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import ExaminationCreateModal from "../examination/ExaminationCreate.modal";
 import PatientExaminationsTable from "./PatientExaminations.table";
+import PatientDiagnoses from "./PatientDiagnoses";
 const { Title } = Typography;
 function PatientDetail({
   id,
@@ -49,9 +50,12 @@ function PatientDetail({
       title: "Мэдээлэл",
       dataIndex: "value",
       key: "value",
-      render: (text: string) => (
-        <div dangerouslySetInnerHTML={{ __html: text }} />
-      ),
+      render: (text: string, record: any) =>
+        text ? (
+          <div dangerouslySetInnerHTML={{ __html: text }} />
+        ) : (
+          record.render(text)
+        ),
     },
   ];
 
@@ -97,6 +101,13 @@ function PatientDetail({
       key: "8",
       label: "Өөрчлөлт хийсэн огноо",
       value: dayjs(patient?.updatedAt).format("YYYY-MM-DD"),
+    },
+    {
+      key: "9",
+      label: "Онош",
+      render: (text: string) => {
+        return <PatientDiagnoses id={id} />;
+      },
     },
   ];
   return (
@@ -149,21 +160,28 @@ function PatientDetail({
             emptyText: "Өгөгдөл байхгүй!",
           }}
         />
-        <Flex gap={10} justify="end" style={{ marginTop: "16px" }}>
-          <Button type="primary" onClick={() => setOpenExaminationCreate(true)}>
-            Шинжилгээ нэмэх
-          </Button>
-          <Button type="primary" onClick={() => {}}>
-            Онош нэмэх
-          </Button>
-        </Flex>
       </Card>
       <Card style={{ marginTop: "20px" }}>
-        <Flex align="start">
+        <Flex align="start" gap={10}>
           <Title level={5}>Шинжилгээнүүд:</Title>
+          <Button
+            type="primary"
+            size="small"
+            onClick={() => setOpenExaminationCreate(true)}
+          >
+            Шинжилгээ нэмэх
+          </Button>
         </Flex>
         <PatientExaminationsTable id={id} />
       </Card>
+      {/* <Card style={{ marginTop: "20px" }}>
+        <Flex align="start" gap={10}>
+          <Title level={5}>Онош:</Title>
+          <Button type="primary" size="small" onClick={() => {}}>
+            Онош нэмэх
+          </Button>
+        </Flex>
+      </Card> */}
       <ExaminationCreateModal
         open={openExaminiationCreate}
         setOpen={setOpenExaminationCreate}
