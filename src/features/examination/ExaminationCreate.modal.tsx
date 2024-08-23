@@ -22,7 +22,8 @@ function ExaminationCreateModal({
   open,
   setOpen,
   chosenPatient,
-}: IModal & { chosenPatient: IPatient | null }) {
+  fromPatientDetail,
+}: IModal & { chosenPatient: IPatient | null; fromPatientDetail?: boolean }) {
   const [convertedText, setConvertedText] = useState("Some default content");
   const [examinationType, setExaminationType] = useState<
     "эсийн" | "багажийн" | "лабораторын"
@@ -31,14 +32,14 @@ function ExaminationCreateModal({
 
   const [form] = Form.useForm();
 
-  const createExamination = useCreateExamination({});
+  const createExamination = useCreateExamination({ fromPatientDetail });
 
   const handleOk = () => {
     if (!chosenPatient?.id) {
       message.error("Үйлчлүүлэгч сонгоогүй байна!");
       return;
     }
-    const payload = {};
+
     form
       .validateFields()
       .then((values) => {
@@ -49,6 +50,9 @@ function ExaminationCreateModal({
           type: examinationType,
           givenDate,
         });
+      })
+      .then(() => {
+        setOpen(false);
       })
       .catch((error) => {
         console.error("Validate Failed:", error);

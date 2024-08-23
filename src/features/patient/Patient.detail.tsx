@@ -2,11 +2,22 @@
 import React, { useState } from "react";
 import { usePatientById } from "@/features/patient/patient.query";
 import { useRouter } from "next/navigation";
-import { Spin, Alert, Button, Card, Flex, Space, Table } from "antd";
+import {
+  Spin,
+  Alert,
+  Button,
+  Card,
+  Flex,
+  Space,
+  Table,
+  Typography,
+} from "antd";
 import HandleQueryState from "@/common/cache/HandleQueryState";
 import { EditOutlined, DeleteOutlined, UndoOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
-
+import ExaminationCreateModal from "../examination/ExaminationCreate.modal";
+import PatientExaminationsTable from "./PatientExaminations.table";
+const { Title } = Typography;
 function PatientDetail({
   id,
   isHideControls,
@@ -20,6 +31,8 @@ function PatientDetail({
   const { data, error, isLoading, isError } = usePatientById(id);
   const patient = data?.data;
   const [open, setOpen] = useState(false);
+  const [openExaminiationCreate, setOpenExaminationCreate] = useState(false);
+
   const showModal = () => {
     setOpen(true);
   };
@@ -137,7 +150,7 @@ function PatientDetail({
           }}
         />
         <Flex gap={10} justify="end" style={{ marginTop: "16px" }}>
-          <Button type="primary" onClick={() => {}}>
+          <Button type="primary" onClick={() => setOpenExaminationCreate(true)}>
             Шинжилгээ нэмэх
           </Button>
           <Button type="primary" onClick={() => {}}>
@@ -145,6 +158,18 @@ function PatientDetail({
           </Button>
         </Flex>
       </Card>
+      <Card style={{ marginTop: "20px" }}>
+        <Flex align="start">
+          <Title level={5}>Шинжилгээнүүд:</Title>
+        </Flex>
+        <PatientExaminationsTable id={id} />
+      </Card>
+      <ExaminationCreateModal
+        open={openExaminiationCreate}
+        setOpen={setOpenExaminationCreate}
+        chosenPatient={patient!}
+        fromPatientDetail
+      />
     </HandleQueryState>
   );
 }

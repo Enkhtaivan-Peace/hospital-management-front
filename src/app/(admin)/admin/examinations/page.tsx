@@ -5,7 +5,6 @@ import { NextPage } from "next";
 import React, { useState } from "react";
 import { UsergroupAddOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
-import ExaminationCreateModal from "@/features/examination/ExaminationCreate.modal";
 
 const ExaminationsPage: NextPage = () => {
   const [open, setOpen] = useState(false);
@@ -25,7 +24,6 @@ const ExaminationsPage: NextPage = () => {
         </Button>
       </div>
       <ExaminationsTable />
-      {/* <ExaminationCreateModal open={open} setOpen={setOpen} /> */}
     </div>
   );
 };

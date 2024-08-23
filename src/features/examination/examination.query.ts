@@ -21,6 +21,32 @@ export const useExaminations = (props: {
         limit,
         search: items.searchText,
         fieldName: items.searchedColumn,
+        sort: items.sort,
+      });
+      return res;
+    },
+  });
+};
+
+export const useFilterExaminations = (props: {
+  urlParams?: IUrlParams;
+  page: number;
+  limit: number;
+  items: any;
+}) => {
+  const { items, page, limit } = props;
+  const filter = items?.filter || {};
+  console.log("useFilterExaminations", items);
+  return useQuery({
+    queryKey: ["examinations", { items, page, limit }],
+    queryFn: async () => {
+      const res = await examinationService.fetchExaminations({
+        page,
+        limit,
+        // search: items.searchText,
+        // fieldName: items.searchedColumn,
+        // sort: items.sort,
+        filter,
       });
       return res;
     },
@@ -39,8 +65,10 @@ export const useExaminationById = (id: number) => {
 
 export const useCreateExamination = ({
   callback,
+  fromPatientDetail,
 }: {
   callback?: () => void;
+  fromPatientDetail?: boolean;
 }) => {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -52,9 +80,13 @@ export const useCreateExamination = ({
       message.success("Шинжилгээ амжилттай үүсгэгдлээ!");
       queryClient.invalidateQueries({ queryKey: ["examinations"] });
       callback && callback();
-
+      console.log("fromPatientDetail", fromPatientDetail);
       if (data?.data) {
-        router.push("/admin/examinations/");
+        const url = fromPatientDetail
+          ? "patients/" + data?.data.patientId
+          : "examinations";
+        console.log("url", url);
+        router.push("/admin/" + url);
       }
     },
     onError: (error: any) => {

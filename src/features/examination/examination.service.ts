@@ -8,6 +8,7 @@ const EXAMINATIONS_URL = "/examinations";
 
 export const examinationService = {
   fetchExaminations: async (payload: TListReq & { filter?: IFilter }) => {
+    console.log("iiiiiiiiiiiii", payload);
     const queryParams = generateQuery(payload);
     const res = await fetchApi.get<IExamination[]>({
       url: EXAMINATIONS_URL + queryParams,

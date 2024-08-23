@@ -6,19 +6,17 @@ export function generateQuery(payload: any) {
           console.log("search value: ", value);
           return `search=${value}&searchField=${payload.fieldName}`;
         }
-        if (
-          key === "page" ||
-          key === "limit" ||
-          key === "sort" ||
-          key === "diagnoseId"
-        ) {
+
+        if (key === "page" || key === "limit" || key === "diagnoseId") {
           return `${key}=${value}`;
         }
 
         if (key === "filter") {
-          console.log(key, value);
-          const { type, val } = value as { type: string; val: string };
-          return `${type}=${val}`;
+          const filterParams = Object.entries(value)
+            .filter(([, filterValue]) => filterValue !== null)
+            .map(([filterKey, filterValue]) => `${filterKey}:${filterValue}`)
+            .join(", ");
+          return `filter=(${filterParams})`;
         }
       }
       return null;
@@ -26,5 +24,6 @@ export function generateQuery(payload: any) {
     .filter(Boolean)
     .join("&");
 
-  return queryParams ? `?sort=-createdAt&${queryParams}` : "";
+  const sort = payload?.sort ?? "createdAt";
+  return queryParams ? `?sort=-${sort}&${queryParams}` : "";
 }
