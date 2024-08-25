@@ -61,15 +61,46 @@ export const useCreatePatient = ({ callback }: { callback?: () => void }) => {
   });
 };
 
-export const useUpdatePatient = ({ id }: { id: number }) => {
+export const useUpdatePatient = ({
+  id,
+  isReFetch,
+  isListFetch,
+  callback,
+  msg,
+}: {
+  id: number;
+  isReFetch?: boolean;
+  isListFetch?: boolean;
+  msg: {
+    successMsg?: string;
+    type?: "warning" | "success" | "error" | "info";
+  };
+  callback?: () => void;
+}) => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (updatedData: Partial<IPatient>) => {
       return patientService.updatePatient(id, updatedData);
     },
     onSuccess: () => {
-      message.success("Үйлчлүүлэгч амжилттай шинэчлэгдлээ!");
-      router.push("/admin/patients/" + id);
+      const messageText =
+        msg.successMsg ?? "Үйлчлүүлэгч амжилттай шинэчлэгдлээ!";
+      if (msg.type === "success") {
+        message.success(messageText);
+      } else if (msg.type === "warning") {
+        message.warning(messageText);
+      }
+      isReFetch &&
+        queryClient.invalidateQueries({
+          queryKey: [`patient-detail-${id}`, { id }],
+        });
+
+      isListFetch &&
+        queryClient.invalidateQueries({
+          queryKey: ["patients"],
+        });
+      callback && callback();
     },
     onError: () => {
       message.error("Үйлчлүүлэгч засахад алдаа гарлаа!");

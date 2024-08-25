@@ -48,7 +48,7 @@ const PatientAdd: NextPage = () => {
 
     const payload = {
       ...values,
-      name: `${capitalize(values.firstName)} ${capitalize(values.lastName)}`,
+      name: `${capitalize(values.lastName)} ${capitalize(values.firstName)}`,
       registerNumber,
     };
     const res = createPatientMutation.mutate(payload);

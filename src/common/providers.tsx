@@ -9,7 +9,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <SessionProvider>
       <AdminGlobalProvider>
         <ReactQueryProvider>
-          <AntdRegistry>{children}</AntdRegistry>;
+          <AntdRegistry>{children}</AntdRegistry>
         </ReactQueryProvider>
       </AdminGlobalProvider>
     </SessionProvider>

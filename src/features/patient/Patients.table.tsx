@@ -22,6 +22,7 @@ import { SearchOutlined, CloudUploadOutlined } from "@ant-design/icons";
 import { TData } from "../diagnose/Diagnose.detail.patients";
 import useTable from "@/common/table/useTable";
 import { useAdminGlobalCtx } from "@/common/global/useAdminGlobalCtx";
+import PatientInControl from "./PatientInControl";
 
 const PatientsTable = ({
   isChosen,
@@ -118,7 +119,13 @@ const PatientsTable = ({
         dataIndex: "isInControl",
         key: "isInControl",
         width: 170,
-        render: (text: boolean) => (text ? "Тийм" : "Үгүй"),
+        render: (_: any, record: IPatient) => (
+          <PatientInControl
+            isListFetch={true}
+            id={record.id}
+            isInControl={record.isInControl}
+          />
+        ),
       },
 
       {

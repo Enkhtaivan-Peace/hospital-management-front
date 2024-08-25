@@ -1,10 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  usePatientById,
-  useUpdatePatient,
-} from "@/features/patient/patient.query";
+import { useUpdatePatient } from "@/features/patient/patient.query";
 import {
   Alert,
   Button,
@@ -56,7 +53,10 @@ function PatientEditPage({ params }: { params: any }) {
     updatedAt: cachedData?.data?.updatedAt || "",
   };
 
-  const updatePatient = useUpdatePatient({ id });
+  const updatePatient = useUpdatePatient({
+    id,
+    callback: () => router.push("/admin/patients/" + id),
+  });
 
   const [form] = Form.useForm();
 
@@ -153,7 +153,7 @@ function PatientEditPage({ params }: { params: any }) {
           <Input />
         </Form.Item>
         <Form.Item label="Тайлбар" name="desc">
-            <ReactQuill value={desc} onChange={setDesc} />
+          <ReactQuill value={desc} onChange={setDesc} />
         </Form.Item>
         <Flex justify="right">
           <Button type="primary" htmlType="submit">

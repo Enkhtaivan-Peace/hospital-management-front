@@ -18,6 +18,7 @@ import dayjs from "dayjs";
 import ExaminationCreateModal from "../examination/ExaminationCreate.modal";
 import PatientExaminationsTable from "./PatientExaminations.table";
 import PatientDiagnoses from "./PatientDiagnoses";
+import PatientInControl from "./PatientInControl";
 const { Title } = Typography;
 function PatientDetail({
   id,
@@ -104,6 +105,13 @@ function PatientDetail({
     },
     {
       key: "9",
+      label: "Хяналтад авсан эсэх",
+      render: (text: string) => {
+        return <PatientInControl id={id} isInControl={patient?.isInControl!} />;
+      },
+    },
+    {
+      key: "10",
       label: "Онош",
       render: (text: string) => {
         return <PatientDiagnoses id={id} />;

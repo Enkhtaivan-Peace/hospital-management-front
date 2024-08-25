@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import {
   HomeOutlined,
   AppstoreOutlined,
@@ -6,17 +6,8 @@ import {
 } from "@ant-design/icons";
 import { Menu } from "antd";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
 
 function Aside() {
-  const { data: session, status } = useSession();
-  const router = useRouter();
-  console.log(session);
-  console.log(status);
-  // useEffect(() => {
-  //   if (!session) router.push("/login");
-  // }, []);
   return (
     <>
       <div className="demo-logo-vertical" />
@@ -28,9 +19,9 @@ function Aside() {
           <Menu.Item key="1">
             <Link href="/admin/patients">Жагсаалт</Link>
           </Menu.Item>
-          <Menu.Item key="2">
+          {/* <Menu.Item key="2">
             <Link href="/admin/patients/history">Түүх</Link>
-          </Menu.Item>
+          </Menu.Item> */}
         </Menu.SubMenu>
         <Menu.SubMenu key="sub3" icon={<AppstoreOutlined />} title="Онош">
           <Menu.Item key="3">
@@ -39,9 +30,9 @@ function Aside() {
           <Menu.Item key="4">
             <Link href="/admin/diagnoseEurope">Европ</Link>
           </Menu.Item>
-          <Menu.Item key="5">
+          {/* <Menu.Item key="5">
             <Link href="/admin/diagnose/history">Түүх</Link>
-          </Menu.Item>
+          </Menu.Item> */}
         </Menu.SubMenu>
         <Menu.SubMenu key="sub4" icon={<AppstoreOutlined />} title="Шинжилгээ">
           <Menu.Item key="6">
