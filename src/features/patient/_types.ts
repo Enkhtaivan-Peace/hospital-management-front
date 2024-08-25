@@ -39,3 +39,8 @@ export interface IPatientDiagnosesResponse {
     europeDiagnoses: IDiagnose[];
   };
 }
+
+export interface IAddPatientDiagnose {
+  patientId: number;
+  diagnoseId: number;
+}

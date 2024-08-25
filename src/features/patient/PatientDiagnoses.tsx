@@ -5,8 +5,8 @@ import { Button, Divider, Flex, Tag, Typography } from "antd";
 import DiagnoseDetailModal from "../diagnose/DiagnoseDetail.modal";
 import DiagnoseEuropeDetailModal from "../diagnoseEurope/DiagnoseEuropeDetail.modal";
 import AddDiagnoseToPatientModal from "./diagnoseToPatient/AddDiagnoseToPatient.modal";
-
 const { Title } = Typography;
+
 function PatientDiagnoses({ id }: { id: number }) {
   const [showAddDiagnosesPatientModal, setAddDiagnosesPatientModal] =
     useState(false);
@@ -105,6 +105,7 @@ function PatientDiagnoses({ id }: { id: number }) {
       <AddDiagnoseToPatientModal
         open={showAddDiagnosesPatientModal}
         setOpen={setAddDiagnosesPatientModal}
+        addedDiagnoses={patientDiagnoses?.diagnoses}
       />
     </HandleQueryState>
   );

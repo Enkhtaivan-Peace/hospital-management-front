@@ -3,8 +3,15 @@ const { Paragraph } = Typography;
 import React, { useState } from "react";
 import { FileAddOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import DiagnoseCreateModal from "@/features/diagnose/DiagnoseCreate.modal";
+import { IDiagnose } from "@/features/diagnoseEurope/_type";
 
-function DiagnoseEuropeSelector() {
+function DiagnoseEuropeSelector({
+  addedDiagnoses,
+  closeModal,
+}: {
+  addedDiagnoses: IDiagnose[] | undefined;
+  closeModal: () => void;
+}) {
   const [showCreateDiagnoseModal, setShowCreateDiagnoseModal] = useState(false);
   const options: SelectProps["options"] = [];
   for (let i = 10; i < 36; i++) {

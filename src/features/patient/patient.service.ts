@@ -1,4 +1,8 @@
-import { IPatient, IPatientDiagnosesResponse } from "./_types";
+import {
+  IAddPatientDiagnose,
+  IPatient,
+  IPatientDiagnosesResponse,
+} from "./_types";
 import { fetchApi } from "@/common/fetch/fetchCrud";
 import { generateQuery } from "@/common/fetch/queryGenerator";
 import { IFilter } from "../diagnoseEurope/diagnoseEurope.service";
@@ -57,5 +61,13 @@ export const patientService = {
       success: true,
       data: res?.data,
     };
+  },
+
+  addPatientDiagnoses: async (data: IAddPatientDiagnose) => {
+    const res = await fetchApi.post<any>({
+      url: "/patientDiagnose",
+      data,
+    });
+    return res;
   },
 };

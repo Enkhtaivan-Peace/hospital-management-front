@@ -5,6 +5,7 @@ import { diagnoseEuropeService } from "./diagnoseEurope.service";
 import HandleQueryState from "@/common/cache/HandleQueryState";
 import { IModal } from "../diagnose/DiagnoseCreate.modal";
 import dayjs from "dayjs";
+import { IDiagnose } from "./_type";
 
 function DiagnoseEuropeDetailModal({
   open,

@@ -1,3 +1,4 @@
+"use client";
 import {
   Button,
   Modal,
@@ -11,8 +12,22 @@ import React from "react";
 import { IModal } from "../../diagnose/DiagnoseCreate.modal";
 import DiagnoseSelector from "./DiagnoseSelector";
 import DiagnoseEuropeSelector from "./DiagnoseEuropeSelector";
+import { IDiagnose } from "@/features/diagnose/_type";
+import { useQuery } from "@tanstack/react-query";
+import { diagnoseService } from "@/features/diagnose/diagnose.service";
 
-function AddDiagnoseToPatientModal({ open, setOpen }: IModal) {
+function AddDiagnoseToPatientModal(
+  props: IModal & {
+    addedDiagnoses:
+      | {
+          mainDiagnoses: IDiagnose[];
+          europeDiagnoses: IDiagnose[];
+        }
+      | undefined;
+  }
+) {
+  const { open, setOpen, addedDiagnoses } = props;
+
   const handleOk = () => {};
 
   const handleCancel = () => {
@@ -26,12 +41,22 @@ function AddDiagnoseToPatientModal({ open, setOpen }: IModal) {
     {
       key: "1",
       label: "Уламжлалт онош",
-      children: <DiagnoseSelector />,
+      children: (
+        <DiagnoseSelector
+          addedDiagnoses={addedDiagnoses?.mainDiagnoses}
+          closeModal={handleCancel}
+        />
+      ),
     },
     {
       key: "2",
       label: "Европ онош",
-      children: <DiagnoseEuropeSelector />,
+      children: (
+        <DiagnoseEuropeSelector
+          addedDiagnoses={addedDiagnoses?.europeDiagnoses}
+          closeModal={handleCancel}
+        />
+      ),
     },
   ];
   return (

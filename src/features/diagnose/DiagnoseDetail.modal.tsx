@@ -5,6 +5,8 @@ import { diagnoseService } from "./diagnose.service";
 import HandleQueryState from "@/common/cache/HandleQueryState";
 import { IModal } from "./DiagnoseCreate.modal";
 import dayjs from "dayjs";
+import { IDiagnose } from "./_type";
+import { displayJson } from "@/common/utils";
 
 function DiagnoseDetailModal({
   open,
@@ -14,6 +16,7 @@ function DiagnoseDetailModal({
   if (!id) {
     return null;
   }
+
   const {
     data: diagnoseData,
     isLoading,

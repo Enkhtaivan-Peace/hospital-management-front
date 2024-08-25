@@ -61,4 +61,10 @@ export const diagnoseService = {
     });
     return res;
   },
+  deleteDiagnose: async (id: number) => {
+    const res = await fetchApi.delete<any>({
+      url: "/diagnoses/" + id,
+    });
+    return res;
+  },
 };
