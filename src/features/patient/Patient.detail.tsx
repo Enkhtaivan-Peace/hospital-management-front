@@ -174,14 +174,6 @@ function PatientDetail({
         </Flex>
         <PatientExaminationsTable id={id} />
       </Card>
-      {/* <Card style={{ marginTop: "20px" }}>
-        <Flex align="start" gap={10}>
-          <Title level={5}>Онош:</Title>
-          <Button type="primary" size="small" onClick={() => {}}>
-            Онош нэмэх
-          </Button>
-        </Flex>
-      </Card> */}
       <ExaminationCreateModal
         open={openExaminiationCreate}
         setOpen={setOpenExaminationCreate}

@@ -3,7 +3,6 @@ import { Space, Select, SelectProps, Button, Flex, Typography } from "antd";
 const { Paragraph } = Typography;
 import React, { useState } from "react";
 import { FileAddOutlined, PlusCircleOutlined } from "@ant-design/icons";
-import DiagnoseCreateModal from "@/features/diagnose/DiagnoseCreate.modal";
 import { IDiagnose } from "@/features/diagnoseEurope/_type";
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";

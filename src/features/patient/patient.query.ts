@@ -61,21 +61,15 @@ export const useCreatePatient = ({ callback }: { callback?: () => void }) => {
   });
 };
 
-export const useUpdatePatient = ({
-  id,
-  data,
-}: {
-  id: number;
-  data: Partial<IPatient>;
-}) => {
+export const useUpdatePatient = ({ id }: { id: number }) => {
   const router = useRouter();
   return useMutation({
-    mutationFn: () => {
-      return patientService.updatePatient(id, data);
+    mutationFn: (updatedData: Partial<IPatient>) => {
+      return patientService.updatePatient(id, updatedData);
     },
     onSuccess: () => {
       message.success("Үйлчлүүлэгч амжилттай шинэчлэгдлээ!");
-      router.push("/admin/patients");
+      router.push("/admin/patients/" + id);
     },
     onError: () => {
       message.error("Үйлчлүүлэгч засахад алдаа гарлаа!");
