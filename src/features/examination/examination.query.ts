@@ -79,14 +79,16 @@ export const useCreateExamination = ({
       examinationService.createExamination(data),
     onSuccess: (data) => {
       message.success("Шинжилгээ амжилттай үүсгэгдлээ!");
-      queryClient.invalidateQueries({ queryKey: ["examinations"] });
+      const cacheKey = fromPatientDetail
+        ? "patient-examinations"
+        : "examinations";
+      queryClient.invalidateQueries({ queryKey: [cacheKey] });
       callback && callback();
-      console.log("fromPatientDetail", fromPatientDetail);
+
       if (data?.data) {
         const url = fromPatientDetail
           ? "patients/" + data?.data.patientId
           : "examinations";
-        console.log("url", url);
         router.push("/admin/" + url);
       }
     },
