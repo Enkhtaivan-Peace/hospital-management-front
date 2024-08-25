@@ -1,8 +1,5 @@
 import React from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Button, Modal, Spin, Alert, Card, Table } from "antd";
-import { diagnoseEuropeService } from "./diagnoseEurope.service";
-import HandleQueryState from "@/common/cache/HandleQueryState";
 import { IModal } from "../diagnose/DiagnoseCreate.modal";
 import dayjs from "dayjs";
 import { IDiagnose } from "./_type";
@@ -10,24 +7,11 @@ import { IDiagnose } from "./_type";
 function DiagnoseEuropeDetailModal({
   open,
   setOpen,
-  id,
-}: IModal & { id: number | null }) {
-  if (!id) {
-    return null;
-  }
-
-  const {
-    data: diagnoseData,
-    isLoading,
-    isError,
-    error,
-  } = useQuery({
-    queryKey: ["diagnoseEuropeDetail", { id }],
-    queryFn: async () => {
-      const res = await diagnoseEuropeService.fetchDiagnoseById({ id });
-      return res;
-    },
-  });
+  diagnose,
+}: IModal & { id?: number | null; diagnose: IDiagnose | undefined }) {
+  // if (!id) {
+  //   return null;
+  // }
 
   const handleClose = () => {
     setOpen(false); // Close the modal
@@ -54,22 +38,22 @@ function DiagnoseEuropeDetailModal({
     {
       key: "1",
       label: "Нэр",
-      value: diagnoseData?.data?.name || "",
+      value: diagnose?.name || "",
     },
     {
       key: "2",
       label: "Тайлбар",
-      value: diagnoseData?.data?.description || "",
+      value: diagnose?.description || "",
     },
     {
       key: "3",
       label: "Үүсгэсэн огноо",
-      value: dayjs(diagnoseData?.data?.createdAt).format("YYYY-MM-DD"),
+      value: dayjs(diagnose?.createdAt).format("YYYY-MM-DD"),
     },
     {
       key: "4",
       label: "Өөрчлөлт хийсэн огноо",
-      value: dayjs(diagnoseData?.data?.updatedAt).format("YYYY-MM-DD"),
+      value: dayjs(diagnose?.updatedAt).format("YYYY-MM-DD"),
     },
   ];
 
@@ -85,26 +69,18 @@ function DiagnoseEuropeDetailModal({
       ]}
       width={800} // Set the width of the modal
     >
-      <HandleQueryState
-        data={diagnoseData?.data}
-        msg={diagnoseData?.message}
-        isLoading={isLoading}
-        isError={isError}
-        error={error}
-      >
-        <Card>
-          <Table
-            columns={columns}
-            dataSource={dataSource}
-            pagination={false}
-            showHeader={false}
-            bordered
-            locale={{
-              emptyText: "Өгөгдөл байхгүй!",
-            }}
-          />
-        </Card>
-      </HandleQueryState>
+      <Card>
+        <Table
+          columns={columns}
+          dataSource={dataSource}
+          pagination={false}
+          showHeader={false}
+          bordered
+          locale={{
+            emptyText: "Өгөгдөл байхгүй!",
+          }}
+        />
+      </Card>
     </Modal>
   );
 }

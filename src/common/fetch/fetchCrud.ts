@@ -115,11 +115,13 @@ class Fetch {
     url,
     token,
     cacheName,
+    data,
   }: TFetchAction<T>): Promise<TRes<T> | TError<T>> {
     const headers = await this.calcHeaders({ token, cacheName });
     const response = await fetch(`${this.BASE_URL}${url}`, {
       method: "DELETE",
       headers,
+      body: data ? JSON.stringify(data) : undefined,
       signal,
     });
     return await this.handleResponse<T>(response);

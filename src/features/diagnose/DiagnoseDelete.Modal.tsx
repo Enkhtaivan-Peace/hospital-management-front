@@ -7,8 +7,9 @@ import { IRes } from "@/common/axios/axios.service";
 import { IDiagnose } from "./_type";
 import { useParams } from "next/navigation";
 import { diagnoseService } from "./diagnose.service";
+import { IModal } from "./DiagnoseCreate.modal";
 
-function DiagnoseDeleteModal({ open, setOpen }: any) {
+function DiagnoseDeleteModal({ open, setOpen }: IModal) {
   const queryClient = useQueryClient();
   const params = useParams();
   const { id } = params;

@@ -1,10 +1,13 @@
 import React, { useState } from "react";
 import { usePatientDiagnoses } from "./patient.query";
 import HandleQueryState from "@/common/cache/HandleQueryState";
-import { Button, Divider, Flex, Tag, Typography } from "antd";
+import { Button, Flex, Tag, Typography } from "antd";
 import DiagnoseDetailModal from "../diagnose/DiagnoseDetail.modal";
 import DiagnoseEuropeDetailModal from "../diagnoseEurope/DiagnoseEuropeDetail.modal";
 import AddDiagnoseToPatientModal from "./diagnoseToPatient/AddDiagnoseToPatient.modal";
+import PatientDiagnoseDeleteModal from "./diagnoseToPatient/PatientDiagnoseDelete.modal";
+import { IDiagnose } from "../diagnose/_type";
+import PatientEuropeDiagnoseDeleteModal from "./diagnoseToPatient/PatientEuropeDiagnoseDeleteModal";
 const { Title } = Typography;
 
 function PatientDiagnoses({ id }: { id: number }) {
@@ -16,10 +19,18 @@ function PatientDiagnoses({ id }: { id: number }) {
   const [selectedDiagnoseId, setSelectedDiagnoseId] = useState<number | null>(
     null
   );
+  const [selectedDiagnose, setSelectedDiagnose] = useState<IDiagnose>();
 
   const { data, error, isError, isLoading } = usePatientDiagnoses(id);
 
   const patientDiagnoses = data?.data;
+
+  const [showDiagnoseDeleteModal, setShowDiagnoseDeleteModal] = useState(false);
+  const handleDeleteModal = (e: any, diagnose: IDiagnose) => {
+    e.preventDefault();
+    setShowDiagnoseDeleteModal(true);
+    setSelectedDiagnose(diagnose);
+  };
 
   return (
     <HandleQueryState
@@ -48,11 +59,14 @@ function PatientDiagnoses({ id }: { id: number }) {
                   (diagnose, idx) => (
                     <button className="ghost-btn">
                       <Tag
-                        color="volcano"
                         key={"main-diagnoses-" + idx}
+                        color="volcano"
+                        closable
+                        onClose={(e: any) => handleDeleteModal(e, diagnose)}
                         onClick={() => {
                           setShowDiagnoseDetailModal(true);
                           setSelectedDiagnoseId(diagnose.id);
+                          setSelectedDiagnose(diagnose);
                         }}
                       >
                         {diagnose.name}
@@ -66,9 +80,6 @@ function PatientDiagnoses({ id }: { id: number }) {
         <Flex vertical>
           <Flex gap={10}>
             <Title level={5}>Европ: </Title>
-            {/* <Button type="primary" shape="round" size={"small"}>
-              онош нэмэх
-            </Button> */}
           </Flex>
           <Flex gap="4px 0" wrap>
             {patientDiagnoses?.diagnoses?.europeDiagnoses?.length! > 0
@@ -76,11 +87,14 @@ function PatientDiagnoses({ id }: { id: number }) {
                   (diagnose, idx) => (
                     <button className="ghost-btn">
                       <Tag
+                        key={"europe-diagnoses-" + idx}
                         color="volcano"
-                        key={"main-diagnoses-" + idx}
+                        closable
+                        onClose={(e: any) => handleDeleteModal(e, diagnose)}
                         onClick={() => {
                           setShowDiagnoseEuroDetailModal(true);
                           setSelectedDiagnoseId(diagnose.id);
+                          setSelectedDiagnose(diagnose);
                         }}
                       >
                         {diagnose.name}
@@ -93,12 +107,14 @@ function PatientDiagnoses({ id }: { id: number }) {
         </Flex>
       </Flex>
       <DiagnoseDetailModal
-        id={selectedDiagnoseId}
+        // id={selectedDiagnoseId}
+        diagnose={selectedDiagnose}
         open={showDiagnoseDetailModal}
         setOpen={setShowDiagnoseDetailModal}
       />
       <DiagnoseEuropeDetailModal
-        id={selectedDiagnoseId}
+        // id={selectedDiagnoseId}
+        diagnose={selectedDiagnose}
         open={showDiagnoseEuroDetailModal}
         setOpen={setShowDiagnoseEuroDetailModal}
       />
@@ -106,6 +122,16 @@ function PatientDiagnoses({ id }: { id: number }) {
         open={showAddDiagnosesPatientModal}
         setOpen={setAddDiagnosesPatientModal}
         addedDiagnoses={patientDiagnoses?.diagnoses}
+      />
+      <PatientDiagnoseDeleteModal
+        open={showDiagnoseDeleteModal}
+        setOpen={setShowDiagnoseDeleteModal}
+        diagnose={selectedDiagnose}
+      />
+      <PatientEuropeDiagnoseDeleteModal
+        open={showDiagnoseDeleteModal}
+        setOpen={setShowDiagnoseDeleteModal}
+        diagnose={selectedDiagnose}
       />
     </HandleQueryState>
   );

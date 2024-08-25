@@ -71,10 +71,33 @@ export const patientService = {
     });
     return res;
   },
+  deletePatientDiagnose: async (payload: IAddPatientDiagnose) => {
+    const { patientId, diagnoseId } = payload;
+    const res = await fetchApi.delete<IAddPatientDiagnose>({
+      url: `/patientDiagnose`,
+      data: {
+        patientId,
+        diagnoseId,
+      },
+    });
+    return res;
+  },
+
   addPatientEuropeDiagnoses: async (data: IAddPatientEuropeDiagnose) => {
     const res = await fetchApi.post<any>({
       url: "/patientEuropeDiagnose",
       data,
+    });
+    return res;
+  },
+  deletePatientEuropeDiagnose: async (payload: IAddPatientEuropeDiagnose) => {
+    const { patientId, diagnoseEuropeId } = payload;
+    const res = await fetchApi.delete<IAddPatientEuropeDiagnose>({
+      url: "/patientEuropeDiagnose",
+      data: {
+        patientId,
+        diagnoseEuropeId,
+      },
     });
     return res;
   },

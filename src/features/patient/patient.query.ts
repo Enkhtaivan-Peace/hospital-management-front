@@ -141,3 +141,39 @@ export const useAddPatientEuropeDiagnose = () => {
     },
   });
 };
+
+export const useDeleteDiagnosePatient = (payload: IAddPatientDiagnose) => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: () => {
+      return patientService.deletePatientDiagnose(payload);
+    },
+    onSuccess: () => {
+      message.success("Үйчлүүлэгчээс оношийг хаслаа");
+      queryClient.invalidateQueries({ queryKey: ["patient-diagnoses"] });
+    },
+    onError: (error: any) => {
+      message.error("Үйчлүүлэгчээс онош хасахад алдаа гарлаа!");
+    },
+  });
+};
+
+export const useDeleteEuropeDiagnosePatient = (
+  payload: IAddPatientEuropeDiagnose
+) => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: () => {
+      return patientService.deletePatientEuropeDiagnose(payload);
+    },
+    onSuccess: () => {
+      message.success("Үйчлүүлэгчээс оношийг хаслаа");
+      queryClient.invalidateQueries({ queryKey: ["patient-diagnoses"] });
+    },
+    onError: (error: any) => {
+      message.error("Үйчлүүлэгчээс онош хасахад алдаа гарлаа!");
+    },
+  });
+};

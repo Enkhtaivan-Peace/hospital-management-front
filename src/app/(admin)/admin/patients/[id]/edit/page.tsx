@@ -16,12 +16,10 @@ import {
   Flex,
   InputNumber,
 } from "antd";
-import HandleQueryState from "@/common/cache/HandleQueryState";
-import { message } from "antd";
 import { useQueryClient } from "@tanstack/react-query";
 import { IPatient } from "@/features/patient/_types";
 import { IRes } from "@/common/axios/axios.service";
-import { EditOutlined, DeleteOutlined, UndoOutlined } from "@ant-design/icons";
+import { UndoOutlined } from "@ant-design/icons";
 
 const { Title } = Typography;
 
