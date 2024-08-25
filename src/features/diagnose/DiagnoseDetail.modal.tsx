@@ -2,7 +2,6 @@ import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button, Modal, Spin, Alert, Card, Table } from "antd";
 import { diagnoseService } from "./diagnose.service";
-import { IDiagnoseDetailProps } from "./Diagnose.detail";
 import HandleQueryState from "@/common/cache/HandleQueryState";
 import { IModal } from "./DiagnoseCreate.modal";
 import dayjs from "dayjs";
@@ -102,10 +101,6 @@ function DiagnoseDetailModal({
               emptyText: "Өгөгдөл байхгүй!",
             }}
           />
-          {/* <p>Нэр: {diagnoseData?.data?.name}</p>
-          <p>Тайлбар: {diagnoseData?.data?.description}</p>
-          <p>Үүсгэсэн огноо: {diagnoseData?.data?.createdAt}</p>
-          <p>Өөрчлөлт хийсэн огноо: {diagnoseData?.data?.updatedAt}</p> */}
         </Card>
       </HandleQueryState>
     </Modal>
