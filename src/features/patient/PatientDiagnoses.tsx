@@ -26,9 +26,12 @@ function PatientDiagnoses({ id }: { id: number }) {
   const patientDiagnoses = data?.data;
 
   const [showDiagnoseDeleteModal, setShowDiagnoseDeleteModal] = useState(false);
-  const handleDeleteModal = (e: any, diagnose: IDiagnose) => {
+  const [showEuroDiagnoseDeleteModal, setShowEuroDiagnoseDeleteModal] =
+    useState(false);
+  const handleDeleteModal = (e: any, diagnose: IDiagnose, isEuro: boolean) => {
     e.preventDefault();
-    setShowDiagnoseDeleteModal(true);
+    if (isEuro) setShowEuroDiagnoseDeleteModal(true);
+    else setShowDiagnoseDeleteModal(true);
     setSelectedDiagnose(diagnose);
   };
 
@@ -62,7 +65,9 @@ function PatientDiagnoses({ id }: { id: number }) {
                         key={"main-diagnoses-" + idx}
                         color="volcano"
                         closable
-                        onClose={(e: any) => handleDeleteModal(e, diagnose)}
+                        onClose={(e: any) =>
+                          handleDeleteModal(e, diagnose, false)
+                        }
                         onClick={() => {
                           setShowDiagnoseDetailModal(true);
                           setSelectedDiagnoseId(diagnose.id);
@@ -90,7 +95,9 @@ function PatientDiagnoses({ id }: { id: number }) {
                         key={"europe-diagnoses-" + idx}
                         color="volcano"
                         closable
-                        onClose={(e: any) => handleDeleteModal(e, diagnose)}
+                        onClose={(e: any) =>
+                          handleDeleteModal(e, diagnose, true)
+                        }
                         onClick={() => {
                           setShowDiagnoseEuroDetailModal(true);
                           setSelectedDiagnoseId(diagnose.id);
@@ -129,8 +136,8 @@ function PatientDiagnoses({ id }: { id: number }) {
         diagnose={selectedDiagnose}
       />
       <PatientEuropeDiagnoseDeleteModal
-        open={showDiagnoseDeleteModal}
-        setOpen={setShowDiagnoseDeleteModal}
+        open={showEuroDiagnoseDeleteModal}
+        setOpen={setShowEuroDiagnoseDeleteModal}
         diagnose={selectedDiagnose}
       />
     </HandleQueryState>

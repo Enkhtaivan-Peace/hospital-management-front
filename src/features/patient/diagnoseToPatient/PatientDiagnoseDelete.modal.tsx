@@ -37,7 +37,7 @@ function PatientDiagnoseDeleteModal({
 
   return (
     <Modal
-      title="Онош хасах"
+      title="Уламжлалт Онош хасах"
       open={open}
       onOk={handleOk}
       confirmLoading={false}

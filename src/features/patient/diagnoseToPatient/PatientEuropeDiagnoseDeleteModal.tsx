@@ -12,7 +12,7 @@ import {
   useDeleteEuropeDiagnosePatient,
 } from "../patient.query";
 const { Text } = Typography;
-function PatientDiagnoseDeleteModal({
+function PatientEuropeDiagnoseDeleteModal({
   open,
   setOpen,
   diagnose,
@@ -40,7 +40,7 @@ function PatientDiagnoseDeleteModal({
 
   return (
     <Modal
-      title="Онош хасах"
+      title="Европ Онош хасах"
       open={open}
       onOk={handleOk}
       confirmLoading={false}
@@ -58,4 +58,4 @@ function PatientDiagnoseDeleteModal({
   );
 }
 
-export default PatientDiagnoseDeleteModal;
+export default PatientEuropeDiagnoseDeleteModal;
