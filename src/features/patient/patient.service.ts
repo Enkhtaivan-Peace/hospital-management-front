@@ -1,5 +1,6 @@
 import {
   IAddPatientDiagnose,
+  IAddPatientEuropeDiagnose,
   IPatient,
   IPatientDiagnosesResponse,
 } from "./_types";
@@ -66,6 +67,13 @@ export const patientService = {
   addPatientDiagnoses: async (data: IAddPatientDiagnose) => {
     const res = await fetchApi.post<any>({
       url: "/patientDiagnose",
+      data,
+    });
+    return res;
+  },
+  addPatientEuropeDiagnoses: async (data: IAddPatientEuropeDiagnose) => {
+    const res = await fetchApi.post<any>({
+      url: "/patientEuropeDiagnose",
       data,
     });
     return res;

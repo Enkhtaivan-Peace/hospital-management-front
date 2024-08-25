@@ -60,7 +60,7 @@ function DiagnoseSelector({
     setSelectedDiagnoseIds(numericIds);
   };
 
-  const addPatientDiagnose = useAddPatientDiagnose({ patientId: patientId });
+  const addPatientDiagnose = useAddPatientDiagnose();
   const handleAddPatientDiagnoses = () => {
     if (selectedDiagnoseIds.length === 0) return;
     selectedDiagnoseIds.map((id) =>

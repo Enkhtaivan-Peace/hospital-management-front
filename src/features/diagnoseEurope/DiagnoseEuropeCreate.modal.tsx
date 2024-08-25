@@ -7,7 +7,7 @@ import "react-quill/dist/quill.snow.css";
 import { diagnoseEuropeService } from "./diagnoseEurope.service";
 import dynamic from "next/dynamic";
 
-function DiagnoseCreateModal({ open, setOpen }: any) {
+function DiagnoseEuropeCreateModal({ open, setOpen }: any) {
   const [convertedText, setConvertedText] = useState("Some default content");
   const [form] = Form.useForm();
   const queryClient = useQueryClient();
@@ -83,4 +83,4 @@ function DiagnoseCreateModal({ open, setOpen }: any) {
   );
 }
 
-export default DiagnoseCreateModal;
+export default DiagnoseEuropeCreateModal;

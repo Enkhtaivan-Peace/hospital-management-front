@@ -44,3 +44,8 @@ export interface IAddPatientDiagnose {
   patientId: number;
   diagnoseId: number;
 }
+
+export interface IAddPatientEuropeDiagnose {
+  patientId: number;
+  diagnoseEuropeId: number;
+}

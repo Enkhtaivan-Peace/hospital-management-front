@@ -1,7 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { patientService } from "./patient.service";
 import { message } from "antd";
-import { IAddPatientDiagnose, IPatient } from "./_types";
+import {
+  IAddPatientDiagnose,
+  IAddPatientEuropeDiagnose,
+  IPatient,
+} from "./_types";
 import { useRouter } from "next/navigation";
 import { IUrlParams } from "@/common/pagination/usePaginate";
 
@@ -106,16 +110,30 @@ export const usePatientDiagnoses = (id: number) => {
   });
 };
 
-export const useAddPatientDiagnose = ({ patientId }: { patientId: number }) => {
+export const useAddPatientDiagnose = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (data: IAddPatientDiagnose) =>
       patientService.addPatientDiagnoses(data),
-    // onSettled: () => {
-    //   queryClient.invalidateQueries({
-    //     queryKey: [`patient-diagnoses`, { id: patientId }],
-    //   });
-    // },
+    onSuccess: (newDiagnose) => {
+      queryClient.invalidateQueries({
+        queryKey: [`patient-diagnoses`],
+      });
+      message.success("Үйлчлүүлэгч рүү онош нэмэгдлээ!");
+    },
+
+    onError: (error: any) => {
+      console.error("Error:", error);
+      message.error("Үйлчлүүлэгч рүү онош алдаа гарлаа!");
+    },
+  });
+};
+
+export const useAddPatientEuropeDiagnose = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: IAddPatientEuropeDiagnose) =>
+      patientService.addPatientEuropeDiagnoses(data),
     onSuccess: (newDiagnose) => {
       queryClient.invalidateQueries({
         queryKey: [`patient-diagnoses`],
