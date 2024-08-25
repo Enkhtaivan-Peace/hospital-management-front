@@ -51,7 +51,7 @@ export const useCreatePatient = ({ callback }: { callback?: () => void }) => {
       callback && callback();
 
       if (data?.data) {
-        router.push("/admin/patients/" + data?.data.id);
+        router.replace("/admin/patients/" + data?.data.id + "?from=patientAdd");
       }
     },
     onError: (error: any) => {
@@ -71,7 +71,7 @@ export const useUpdatePatient = ({
   id: number;
   isReFetch?: boolean;
   isListFetch?: boolean;
-  msg: {
+  msg?: {
     successMsg?: string;
     type?: "warning" | "success" | "error" | "info";
   };
@@ -85,10 +85,10 @@ export const useUpdatePatient = ({
     },
     onSuccess: () => {
       const messageText =
-        msg.successMsg ?? "Үйлчлүүлэгч амжилттай шинэчлэгдлээ!";
-      if (msg.type === "success") {
+        msg?.successMsg ?? "Үйлчлүүлэгч амжилттай шинэчлэгдлээ!";
+      if (msg?.type === "success") {
         message.success(messageText);
-      } else if (msg.type === "warning") {
+      } else if (msg?.type === "warning") {
         message.warning(messageText);
       }
       isReFetch &&

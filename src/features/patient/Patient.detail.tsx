@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { usePatientById } from "@/features/patient/patient.query";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   Spin,
   Alert,
@@ -13,12 +13,18 @@ import {
   Typography,
 } from "antd";
 import HandleQueryState from "@/common/cache/HandleQueryState";
-import { EditOutlined, DeleteOutlined, UndoOutlined } from "@ant-design/icons";
+import {
+  EditOutlined,
+  DeleteOutlined,
+  UndoOutlined,
+  FileDoneOutlined,
+} from "@ant-design/icons";
 import dayjs from "dayjs";
 import ExaminationCreateModal from "../examination/ExaminationCreate.modal";
 import PatientExaminationsTable from "./PatientExaminations.table";
 import PatientDiagnoses from "./PatientDiagnoses";
 import PatientInControl from "./PatientInControl";
+
 const { Title } = Typography;
 function PatientDetail({
   id,
@@ -30,6 +36,9 @@ function PatientDetail({
   title?: string;
 }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const from = searchParams.get("from");
+
   const { data, error, isLoading, isError } = usePatientById(id);
   const patient = data?.data;
   const [open, setOpen] = useState(false);
@@ -147,13 +156,24 @@ function PatientDetail({
               >
                 засах
               </Button>
-              <Button
-                type="default"
-                onClick={() => router.back()}
-                icon={<UndoOutlined />}
-              >
-                буцах
-              </Button>
+              {from === "patientAdd" ? (
+                <Button
+                  type="primary"
+                  style={{ backgroundColor: "green" }}
+                  onClick={() => router.push("/admin/patients")}
+                  icon={<FileDoneOutlined />}
+                >
+                  болсон
+                </Button>
+              ) : (
+                <Button
+                  type="default"
+                  onClick={() => router.back()}
+                  icon={<UndoOutlined />}
+                >
+                  буцах
+                </Button>
+              )}
             </Flex>
           )
         }
@@ -181,6 +201,20 @@ function PatientDetail({
           </Button>
         </Flex>
         <PatientExaminationsTable id={id} />
+      </Card>
+      <Card style={{ marginTop: "20px" }}>
+        <Flex justify="end">
+          {from === "patientAdd" && (
+            <Button
+              type="primary"
+              style={{ backgroundColor: "green" }}
+              onClick={() => router.push("/admin/patients")}
+              icon={<FileDoneOutlined />}
+            >
+              болсон
+            </Button>
+          )}
+        </Flex>
       </Card>
       <ExaminationCreateModal
         open={openExaminiationCreate}
