@@ -13,6 +13,7 @@ export const useExaminations = (props: {
   items: any;
 }) => {
   const { items, page, limit } = props;
+
   return useQuery({
     queryKey: ["examinations", { items, page, limit }],
     queryFn: async () => {
@@ -38,14 +39,14 @@ export const useFilterExaminations = (props: {
   const filter = items?.filter || {};
 
   return useQuery({
-    queryKey: ["examinations", { items, page, limit }],
+    queryKey: ["patient-examinations", { items, page, limit }],
     queryFn: async () => {
       const res = await examinationService.fetchExaminations({
         page,
         limit,
         // search: items.searchText,
         // fieldName: items.searchedColumn,
-        // sort: items.sort,
+        sort: items.sort,
         filter,
       });
       return res;

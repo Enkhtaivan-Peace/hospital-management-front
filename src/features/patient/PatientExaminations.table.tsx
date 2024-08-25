@@ -1,11 +1,30 @@
 import React, { useState } from "react";
 import { useFilterExaminations } from "../examination/examination.query";
-import { Alert, Collapse, CollapseProps, Tabs, TabsProps } from "antd";
-import { IExamination } from "../examination/_types";
+import {
+  Alert,
+  Button,
+  Collapse,
+  CollapseProps,
+  Flex,
+  Tabs,
+  TabsProps,
+} from "antd";
+import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
+import PatientExaminationEditModal from "./PatientExaminationEdit.modal";
+import { IExamination } from "../examination/_types";
+import HandleQueryState from "@/common/cache/HandleQueryState";
+import PatientExaminationDeleteModal from "./PatientExaminationDelete.modal";
 
 function PatientExaminationsTable({ id }: { id: number }) {
+  const [showExaminationEditModal, setShowExaminationEditModal] =
+    useState(false);
+  const [showExaminationDeleteModal, setShowExaminationDeleteModal] =
+    useState(false);
+  const [selectedExamination, setSelectedExamination] =
+    useState<IExamination>();
   const [examinationType, setExaminationType] = useState<string>("all");
+
   const { data, isLoading, isError, error } = useFilterExaminations({
     page: 1,
     limit: 100,
@@ -14,6 +33,7 @@ function PatientExaminationsTable({ id }: { id: number }) {
         type: examinationType === "all" ? null : examinationType,
         patientId: id,
       },
+      sort: "givenDate",
     },
   });
 
@@ -22,7 +42,34 @@ function PatientExaminationsTable({ id }: { id: number }) {
     key: idx,
     label:
       exam.name + " ( " + dayjs(exam.givenDate).format("YYYY-MM-DD") + " )",
-    children: <div dangerouslySetInnerHTML={{ __html: exam.desc }} />,
+    children: (
+      <div>
+        <Flex justify="end">
+          <Button
+            type="link"
+            icon={<EditOutlined />}
+            onClick={() => {
+              setShowExaminationEditModal(true);
+              setSelectedExamination(exam);
+            }}
+          >
+            засах
+          </Button>
+          <Button
+            type="link"
+            danger
+            icon={<DeleteOutlined />}
+            onClick={() => {
+              setShowExaminationDeleteModal(true);
+              setSelectedExamination(exam);
+            }}
+          >
+            устгах
+          </Button>
+        </Flex>
+        <div dangerouslySetInnerHTML={{ __html: exam.desc }} />
+      </div>
+    ),
   }));
 
   const tabItems: TabsProps["items"] = [
@@ -87,10 +134,24 @@ function PatientExaminationsTable({ id }: { id: number }) {
     }
   };
   return (
-    <div>
+    <HandleQueryState
+      data={data}
+      isLoading={isLoading}
+      isError={isError}
+      error={error}
+    >
       <Tabs defaultActiveKey="1" items={tabItems} onChange={onChange} />
-      {/* <Collapse accordion items={items} /> */}
-    </div>
+      <PatientExaminationEditModal
+        open={showExaminationEditModal}
+        setOpen={setShowExaminationEditModal}
+        examination={selectedExamination!}
+      />
+      <PatientExaminationDeleteModal
+        open={showExaminationDeleteModal}
+        setOpen={setShowExaminationDeleteModal}
+        examination={selectedExamination!}
+      />
+    </HandleQueryState>
   );
 }
 
