@@ -1,54 +1,31 @@
 "use client";
-import { Row, Col, Card, Statistic } from "antd";
-import React from "react";
-import {
-  UserOutlined,
-  TeamOutlined,
-  MedicineBoxOutlined,
-  SolutionOutlined,
-} from "@ant-design/icons";
 
+import HomeStats from "@/features/stats/HomeStats";
+import PatientByMonthChart from "@/features/stats/PatientByMonthChart";
+import React from "react";
+import { displayJson } from "@/common/utils";
+import { Flex, Typography } from "antd";
+import PatientLastWeekChart from "@/features/stats/PatientLastWeekChart";
+const { Title } = Typography;
 function AdminHomePage() {
+  const patientData = [
+    { date: "2024-08-07", count: 2 },
+    { date: "2024-08-08", count: 2 },
+    { date: "2024-08-09", count: 1 },
+    { date: "2024-08-15", count: 1 },
+    { date: "2024-08-19", count: 1 },
+    { date: "2024-08-20", count: 1 },
+    { date: "2024-08-25", count: 12 },
+  ];
   return (
-    <main style={{ padding: "24px" }}>
-      <Row gutter={[16, 16]}>
-        <Col xs={24} sm={12} md={12} lg={6}>
-          <Card>
-            <Statistic
-              title="Үйлчлүүлэгч"
-              value={10}
-              prefix={<UserOutlined />} // Icon for patients
-            />
-          </Card>
-        </Col>
-        <Col xs={24} sm={12} md={12} lg={6}>
-          <Card>
-            <Statistic
-              title="Бүртгэгч эмч"
-              value={10}
-              prefix={<TeamOutlined />} // Icon for doctors
-            />
-          </Card>
-        </Col>
-        <Col xs={24} sm={12} md={12} lg={6}>
-          <Card>
-            <Statistic
-              title="Уламжлалт онош"
-              value={10}
-              prefix={<MedicineBoxOutlined />} // Icon for traditional diagnoses
-            />
-          </Card>
-        </Col>
-        <Col xs={24} sm={12} md={12} lg={6}>
-          <Card>
-            <Statistic
-              title="Европ онош"
-              value={10}
-              prefix={<SolutionOutlined />} // Icon for European diagnoses
-            />
-          </Card>
-        </Col>
-      </Row>
+    <main>
+      <Flex vertical gap={20}>
+        <HomeStats />
+        <Flex gap={50}>
+          {/* <PatientByMonthChart year={"2024"} month={"08"} /> */}
+          <PatientLastWeekChart />
+        </Flex>
+      </Flex>
     </main>
   );
 }

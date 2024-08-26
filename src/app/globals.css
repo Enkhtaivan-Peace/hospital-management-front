@@ -51,3 +51,14 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle border */
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); /* Shadow for depth */
 }
+
+
+.chart-container {
+  width: 100%; /* Make the container full width */
+  margin: 0 auto; /* Center the chart if it has a max-width */
+  padding: 20px; /* Optional: add some padding */
+}
+
+.apexcharts-canvas {
+  width: 100% !important; /* Ensure the canvas is full width */
+}

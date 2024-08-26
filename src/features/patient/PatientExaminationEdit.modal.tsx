@@ -25,12 +25,12 @@ function PatientExaminationEditModal({
         updatedData
       );
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       message.success("Шинжилгээ амжилттай шинэчлэгдлээ!");
-      setOpen(false);
       queryClient.invalidateQueries({
-        queryKey: ["examinations"],
+        queryKey: ["patient-examinations"],
       });
+      setOpen(false);
     },
     onError: (err: any) => {
       console.error("aaa", err);
