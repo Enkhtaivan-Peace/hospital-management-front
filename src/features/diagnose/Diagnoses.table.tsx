@@ -67,7 +67,7 @@ function DiagnosesTable() {
         key: "rowId",
       },
       {
-        title: "Нэр",
+        title: "Уламжлалт онош нэр",
         dataIndex: "name",
         key: "name",
       },

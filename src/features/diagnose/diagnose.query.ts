@@ -80,7 +80,13 @@ export const useUpdateDiagnose = ({
   });
 };
 
-export const useDeleteDiagnose = (id: number) => {
+export const useDeleteDiagnose = ({
+  id,
+  callback,
+}: {
+  id: number;
+  callback?: () => void;
+}) => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -88,6 +94,7 @@ export const useDeleteDiagnose = (id: number) => {
       return diagnoseService.deleteDiagnose(id);
     },
     onSuccess: () => {
+      callback && callback();
       message.success("Диагноз устгагдлаа");
       queryClient.invalidateQueries({ queryKey: ["diagnoses"] });
     },

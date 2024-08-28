@@ -66,7 +66,7 @@ function TansTable() {
         key: "rowId",
       },
       {
-        title: "Нэр",
+        title: "Тангийн нэр",
         dataIndex: "name",
         key: "name",
       },

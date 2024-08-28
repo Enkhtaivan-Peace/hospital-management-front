@@ -1,20 +1,10 @@
 "use client";
-import {
-  Button,
-  Modal,
-  Select,
-  SelectProps,
-  Space,
-  Tabs,
-  TabsProps,
-} from "antd";
+import { Button, Modal, Tabs, TabsProps } from "antd";
 import React from "react";
 import { IModal } from "../../diagnose/DiagnoseCreate.modal";
 import DiagnoseSelector from "./DiagnoseSelector";
 import DiagnoseEuropeSelector from "./DiagnoseEuropeSelector";
 import { IDiagnose } from "@/features/diagnose/_type";
-import { useQuery } from "@tanstack/react-query";
-import { diagnoseService } from "@/features/diagnose/diagnose.service";
 
 function AddDiagnoseToPatientModal(
   props: IModal & {

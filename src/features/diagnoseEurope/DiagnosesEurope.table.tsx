@@ -72,7 +72,7 @@ function DiagnosesEuropeTable() {
         key: "rowId",
       },
       {
-        title: "Нэр",
+        title: "Европ онош нэр",
         dataIndex: "name",
         key: "name",
       },

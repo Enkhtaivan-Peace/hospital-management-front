@@ -72,11 +72,13 @@ export const useUpdateTan = ({
   callback?: () => void;
 }) => {
   const router = useRouter();
+  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (editedTan: Partial<ITan>) => {
       return tanService.editTan({ id, data: editedTan });
     },
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [TAN_LIST_CACHE] });
       message.success("Тан амжилттай шинэчлэгдлээ!");
       router.push("/admin/tans");
       callback && callback();
@@ -110,31 +112,3 @@ export const useDeleteTan = ({
     },
   });
 };
-
-// export const useDiagnosePatients = ({
-//   diagnoseId,
-//   filter,
-//   page,
-//   limit,
-// }: {
-//   diagnoseId: number;
-//   filter?: { type: keyof IPatient; val: string };
-//   page: number;
-//   limit: number;
-// }) => {
-//   return useQuery({
-//     queryKey: [
-//       `diagnose-${diagnoseId}-patients`,
-//       { diagnoseId, filter, page, limit },
-//     ],
-//     queryFn: async () => {
-//       const res = await tanService.fetchDiagnosePatients({
-//         diagnoseId,
-//         filter,
-//         page,
-//         limit,
-//       });
-//       return res;
-//     },
-//   });
-// };

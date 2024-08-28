@@ -2,16 +2,7 @@
 import React, { useState } from "react";
 import { usePatientById } from "@/features/patient/patient.query";
 import { useRouter, useSearchParams } from "next/navigation";
-import {
-  Spin,
-  Alert,
-  Button,
-  Card,
-  Flex,
-  Space,
-  Table,
-  Typography,
-} from "antd";
+import { Button, Card, Flex, Table, Typography } from "antd";
 import HandleQueryState from "@/common/cache/HandleQueryState";
 import {
   EditOutlined,
@@ -188,6 +179,18 @@ function PatientDetail({
             emptyText: "Өгөгдөл байхгүй!",
           }}
         />
+      </Card>
+      <Card style={{ marginTop: "20px" }}>
+        <Flex align="start" gap={10}>
+          <Title level={5}>Тангийн түүх:</Title>
+          <Button
+            type="primary"
+            size="small"
+            onClick={() => setOpenExaminationCreate(true)}
+          >
+            Тангийн түүх нэмэх
+          </Button>
+        </Flex>
       </Card>
       <Card style={{ marginTop: "20px" }}>
         <Flex align="start" gap={10}>

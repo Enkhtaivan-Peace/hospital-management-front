@@ -5,19 +5,28 @@ import { ExclamationCircleOutlined } from "@ant-design/icons";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { IRes } from "@/common/axios/axios.service";
 import { IDiagnose } from "./_type";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { diagnoseService } from "./diagnose.service";
 import { IModal } from "./DiagnoseCreate.modal";
+import { useDeleteDiagnose } from "./diagnose.query";
 
 function DiagnoseDeleteModal({ open, setOpen }: IModal) {
   const queryClient = useQueryClient();
   const params = useParams();
   const { id } = params;
-
+  const router = useRouter();
   const cachedData: IRes<IDiagnose> | undefined = queryClient.getQueryData([
     "diagnoseDetailPatients",
     { id },
   ]);
+
+  const deleteDiagnose = useDeleteDiagnose({
+    id: +id,
+    callback: () => {
+      setOpen(false);
+      router.push("/admin/diagnose");
+    },
+  });
 
   console.log("cachedData", cachedData);
   const {
@@ -36,7 +45,9 @@ function DiagnoseDeleteModal({ open, setOpen }: IModal) {
   });
   const patientsCount = patientsData?.data?.patients?.data.length;
 
-  const handleOk = () => {};
+  const handleOk = () => {
+    deleteDiagnose.mutate();
+  };
 
   const handleCancel = () => {
     setOpen(false);
@@ -76,10 +87,10 @@ function DiagnoseDeleteModal({ open, setOpen }: IModal) {
             </>
           )}
 
-          <Typography.Text type="warning">
+          {/* <Typography.Text type="warning">
             Устгагдсан оношийг дахин сэргээхийг хүсвэл Онош цэснээс Түүх дэд
             цэсийг сонгон орж сэргээнэ үү!
-          </Typography.Text>
+          </Typography.Text> */}
         </Flex>
       </Flex>
     </Modal>
