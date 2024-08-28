@@ -1,0 +1,172 @@
+"use client";
+import React, { useState } from "react";
+import { usePatientTanHistories } from "./patient.query";
+import { usePagination } from "@/common/pagination/usePaginate";
+import useSearch from "@/common/search/useSearch";
+import useTable from "@/common/table/useTable";
+import { useParams } from "next/navigation";
+import HandleQueryState from "@/common/cache/HandleQueryState";
+import SearchResultText from "@/common/search/SearchResultText";
+import {
+  TableColumnsType,
+  Space,
+  Button,
+  Table,
+  Flex,
+  Pagination,
+  Alert,
+} from "antd";
+import dayjs from "dayjs";
+import { useRouter } from "next/navigation";
+import { IPatient, IPatientTanHistory } from "./_types";
+import PatientTanHistoryDetailModal from "./PatientTanHistoryDetail.modal";
+
+function PatientTanHistories() {
+  const [showPatientTanHistoryDetail, setShowPatientTanHistoryDetail] =
+    useState(false);
+  const [selectedTanHistory, setSelectedTanHistory] =
+    useState<IPatientTanHistory>();
+
+  const { id } = useParams();
+  const router = useRouter();
+  const { search, page, limit, urlParams, createPageURL, setUrl } =
+    usePagination();
+  const {
+    searchTerm,
+    doSearch,
+    setDoSearch,
+    searchResultText,
+    setSearchResultText,
+    doSearchFunc,
+  } = useSearch();
+  const {
+    handleReset,
+    handleSearch,
+    searchText,
+    searchedColumn,
+    searchInput,
+    setSearchText,
+    setSearchedColumn,
+    getColumnSearchProps,
+  } = useTable({
+    callback: (val) => setSearchResultText(val),
+  });
+  const {
+    data: patientTanHistoriesRes,
+    isLoading,
+    isError,
+    error,
+  } = usePatientTanHistories({
+    patientId: +id,
+    page,
+    limit,
+    items: { doSearch, searchText, searchedColumn },
+  });
+  if (patientTanHistoriesRes?.data) {
+    const modifiedData = patientTanHistoriesRes.data.map((item, index) => ({
+      ...item,
+      rowId: index + 1 + (Number(urlParams.page) - 1) * Number(urlParams.limit),
+    }));
+    const columns: TableColumnsType<any> = [
+      {
+        title: "№",
+        dataIndex: "rowId",
+        key: "rowId",
+        width: 50,
+      },
+      {
+        title: "Тангийн нэр",
+        dataIndex: ["tan", "name"],
+        key: "tan",
+        width: 280,
+        render: (text: string) => <span>{text}</span>,
+      },
+      {
+        title: "Тайлбар",
+        dataIndex: "desc",
+        key: "desc",
+        width: 350,
+        render: (text: string, record: any) =>
+          text ? (
+            <div dangerouslySetInnerHTML={{ __html: text }} />
+          ) : (
+            record.render(text)
+          ),
+      },
+      {
+        title: "тан авсан огноо",
+        dataIndex: "createdAt",
+        key: "createdAt",
+        width: 200,
+        render: (text: string) => dayjs(text).format("YYYY-MM-DD"),
+      },
+      {
+        title: "Үйлдэлүүд",
+        key: "actions",
+        render: (_: any, record: IPatientTanHistory) => (
+          <Space>
+            <Button
+              type="link"
+              onClick={() => {
+                setSelectedTanHistory(record);
+                setShowPatientTanHistoryDetail(true);
+              }}
+            >
+              дэлгэрэнгүй
+            </Button>
+          </Space>
+        ),
+      },
+    ];
+
+    return (
+      <HandleQueryState
+        data={patientTanHistoriesRes?.data}
+        msg={patientTanHistoriesRes?.message}
+        isLoading={isLoading}
+        isError={isError}
+        error={error}
+      >
+        {searchResultText && (
+          <SearchResultText
+            text={searchResultText}
+            setDoSearch={setDoSearch}
+            setSearchResultText={setSearchResultText}
+            resetCallback={() => {
+              setSearchText("");
+              setSearchedColumn("");
+            }}
+          />
+        )}
+        <Table
+          columns={columns}
+          dataSource={modifiedData}
+          rowKey="rowId"
+          pagination={false}
+          locale={{
+            emptyText: "Өгөгдөл байхгүй!",
+          }}
+          scroll={{ x: "fit-content" }}
+        />
+        <Flex justify="flex-end" align="center" style={{ paddingTop: "20px" }}>
+          <Pagination
+            current={page}
+            pageSize={limit}
+            total={patientTanHistoriesRes?.paginate?.total || 0}
+            onChange={createPageURL}
+            showSizeChanger
+            pageSizeOptions={["1", "2", "3", "10"]}
+          />
+        </Flex>
+        <PatientTanHistoryDetailModal
+          open={showPatientTanHistoryDetail}
+          setOpen={setShowPatientTanHistoryDetail}
+          tan={selectedTanHistory!}
+        />
+      </HandleQueryState>
+    );
+  }
+  return <Alert message="Өгөгдөл байхгүй!" type="info" />;
+}
+
+export default PatientTanHistories;

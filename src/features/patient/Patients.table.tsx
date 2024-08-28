@@ -27,7 +27,6 @@ const PatientsTable = ({
   isChosen?: boolean;
   callback?: (data: any) => void;
 }) => {
-  // const { setAdminGlobalItems } = useAdminGlobalCtx();
   const router = useRouter();
   const { search, page, limit, urlParams, createPageURL, setUrl } =
     usePagination();
@@ -130,7 +129,7 @@ const PatientsTable = ({
         key: "address",
         width: 270,
         render: (text: string) => {
-          return text.length > 20 ? `${text.substring(0, 30)}...` : text;
+          return text?.length > 20 ? `${text?.substring(0, 30)}...` : text;
         },
       },
       {
@@ -146,16 +145,18 @@ const PatientsTable = ({
         render: (_: any, record: IPatient) => (
           <Space>
             {isChosen && (
-              <Button
-                type="link"
-                size="small"
-                onClick={() => handleChoose(record)}
-                icon={<CloudUploadOutlined />}
-              >
-                сонгох
-              </Button>
+              <>
+                <Button
+                  type="link"
+                  size="small"
+                  onClick={() => handleChoose(record)}
+                  icon={<CloudUploadOutlined />}
+                >
+                  сонгох
+                </Button>
+                |
+              </>
             )}
-            |
             <Button
               type="link"
               onClick={() => router.push("/admin/patients/" + record.id)}
@@ -213,7 +214,7 @@ const PatientsTable = ({
             total={patientsRes?.paginate?.total || 0}
             onChange={createPageURL}
             showSizeChanger
-            pageSizeOptions={["1", "2", "3"]}
+            pageSizeOptions={["1", "2", "3", "10"]}
           />
         </Flex>
       </HandleQueryState>

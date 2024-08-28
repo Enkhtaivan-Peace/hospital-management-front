@@ -3,6 +3,7 @@ import {
   IAddPatientEuropeDiagnose,
   IPatient,
   IPatientDiagnosesResponse,
+  IPatientTanHistory,
 } from "./_types";
 import { fetchApi } from "@/common/fetch/fetchCrud";
 import { generateQuery } from "@/common/fetch/queryGenerator";
@@ -100,5 +101,20 @@ export const patientService = {
       },
     });
     return res;
+  },
+  getPatientTanHistories: async (
+    payload: TListReq & { id: number; filter?: IFilter }
+  ) => {
+    const queryParams = generateQuery(payload);
+
+    const res = await fetchApi.get<IPatientTanHistory[]>({
+      url: `/tanHistory/patient/${payload?.id}` + queryParams,
+    });
+    if ("paginate" in res) return res;
+    else
+      return {
+        success: false,
+        message: "Failed to fetch patientTanHistory",
+      };
   },
 };

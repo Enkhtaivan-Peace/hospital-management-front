@@ -14,7 +14,7 @@ export function usePagination() {
   const searchPrms = useSearchParams();
   const search = searchPrms.get("search") || "";
   const page = Number(searchPrms.get("page")) || 1;
-  const limit = Number(searchPrms.get("limit")) || 3;
+  const limit = Number(searchPrms.get("limit")) || 10;
   const sort = searchPrms.get("sort") || "desc";
 
   const urlParams = {

@@ -15,6 +15,7 @@ import ExaminationCreateModal from "../examination/ExaminationCreate.modal";
 import PatientExaminationsTable from "./PatientExaminations.table";
 import PatientDiagnoses from "./PatientDiagnoses";
 import PatientInControl from "./PatientInControl";
+import PatientTanHistories from "./PatientTanHistories";
 
 const { Title } = Typography;
 function PatientDetail({
@@ -191,6 +192,7 @@ function PatientDetail({
             Тангийн түүх нэмэх
           </Button>
         </Flex>
+        <PatientTanHistories />
       </Card>
       <Card style={{ marginTop: "20px" }}>
         <Flex align="start" gap={10}>

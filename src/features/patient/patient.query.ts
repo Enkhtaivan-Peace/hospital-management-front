@@ -208,3 +208,26 @@ export const useDeleteEuropeDiagnosePatient = (
     },
   });
 };
+
+export const usePatientTanHistories = (props: {
+  urlParams?: IUrlParams;
+  patientId: number;
+  page: number;
+  limit: number;
+  items: any;
+}) => {
+  const { items, page, limit, patientId } = props;
+  return useQuery({
+    queryKey: ["patients", { items, page, limit }],
+    queryFn: async () => {
+      const res = patientService.getPatientTanHistories({
+        id: patientId,
+        page,
+        limit,
+        search: items.searchText,
+        fieldName: items.searchedColumn,
+      });
+      return res;
+    },
+  });
+};

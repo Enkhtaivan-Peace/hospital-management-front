@@ -49,3 +49,16 @@ export interface IAddPatientEuropeDiagnose {
   patientId: number;
   diagnoseEuropeId: number;
 }
+
+export interface IPatientTanHistory {
+  id: number;
+  desc: string;
+  tanId: number;
+  patientId: number;
+  createdAt: string;
+  updatedAt: string;
+  tan: {
+    id: number;
+    name: string;
+  };
+}
