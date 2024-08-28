@@ -40,7 +40,7 @@ class Fetch {
       if (errorData.statusCode === 404) {
         errorData.message = "хоосон байна";
       }
-      throw new Error("aaaa" || "An error occurred");
+      throw new Error(errorData.message || "An error occurred");
       // return errorData;
     }
     const responseData: TRes<T> = await response.json();

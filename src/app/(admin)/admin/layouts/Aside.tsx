@@ -3,6 +3,8 @@ import {
   HomeOutlined,
   AppstoreOutlined,
   TeamOutlined,
+  MedicineBoxOutlined,
+  SolutionOutlined,
 } from "@ant-design/icons";
 import { Menu } from "antd";
 import Link from "next/link";
@@ -23,7 +25,7 @@ function Aside() {
             <Link href="/admin/patients/history">Түүх</Link>
           </Menu.Item> */}
         </Menu.SubMenu>
-        <Menu.SubMenu key="sub3" icon={<AppstoreOutlined />} title="Онош">
+        <Menu.SubMenu key="sub3" icon={<MedicineBoxOutlined />} title="Онош">
           <Menu.Item key="3">
             <Link href="/admin/diagnose">Уламжлалт</Link>
           </Menu.Item>
@@ -34,9 +36,14 @@ function Aside() {
             <Link href="/admin/diagnose/history">Түүх</Link>
           </Menu.Item> */}
         </Menu.SubMenu>
-        <Menu.SubMenu key="sub4" icon={<AppstoreOutlined />} title="Шинжилгээ">
+        <Menu.SubMenu key="sub4" icon={<SolutionOutlined />} title="Шинжилгээ">
           <Menu.Item key="6">
             <Link href="/admin/examinations">Жагсаалт</Link>
+          </Menu.Item>
+        </Menu.SubMenu>
+        <Menu.SubMenu key="sub5" icon={<AppstoreOutlined />} title="Тан">
+          <Menu.Item key="7">
+            <Link href="/admin/tans">Жагсаалт</Link>
           </Menu.Item>
         </Menu.SubMenu>
       </Menu>

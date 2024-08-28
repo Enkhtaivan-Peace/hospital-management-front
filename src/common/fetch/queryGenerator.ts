@@ -1,6 +1,6 @@
 export function generateQuery(payload: any) {
   const queryParams = Object.entries(payload)
-    .map(([key, value]) => {
+    .map(([key, value]: any) => {
       if (value) {
         if (key === "search") {
           console.log("search value: ", value);
@@ -12,6 +12,7 @@ export function generateQuery(payload: any) {
         }
 
         if (key === "filter") {
+          if (value?.type === "" || value?.val === "") return;
           const filterParams = Object.entries(value)
             .filter(([, filterValue]) => filterValue !== null)
             .map(([filterKey, filterValue]) => `${filterKey}:${filterValue}`)

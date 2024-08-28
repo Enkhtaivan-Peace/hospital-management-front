@@ -61,13 +61,14 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
 
   const handleEdit = (record: any) => {
     console.log("Edit record:", record);
-    router.push("/admin/patient/" + record.id); // Update the path if needed
+    router.push("/admin/patients/" + record.id);
   };
 
   const handleDelete = (id: number) => {
     console.log("Delete record with ID:", id);
   };
-
+  console.log("searchedColumn", searchedColumn);
+  console.log("searchText", searchText);
   const {
     data: patientsData,
     isLoading,
@@ -83,10 +84,12 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
         diagnoseId: id,
         page,
         limit,
-        filter: {
-          type: searchedColumn as keyof IPatient,
-          val: searchText,
-        },
+        // filter: {
+        //   type: searchedColumn as keyof IPatient,
+        //   val: searchText,
+        // },
+        search: searchText,
+        fieldName: searchedColumn as keyof IPatient,
       });
       return res;
     },

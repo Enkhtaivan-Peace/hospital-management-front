@@ -1,5 +1,5 @@
 import { generateQuery } from "@/common/fetch/queryGenerator";
-import { IDiagnose, IDiagnoseDetailPatientsRes } from "./_type";
+import { IDiagnose } from "./_type";
 import { fetchApi } from "@/common/fetch/fetchCrud";
 import { IPatient } from "../patient/_types";
 
@@ -35,11 +35,12 @@ export const diagnoseService = {
       };
     }
   ) => {
+    console.log("filter", payload);
+
     const thePayload = {
       ...payload,
-      ...(payload.filter && { filter: payload.filter }),
+      // ...(payload.filter && { filter: payload.filter }),
     };
-
     const queryParams = generateQuery(thePayload);
     const res = await fetchApi.get<any>({
       url: "/patientDiagnose/diagnoseDetail" + queryParams,

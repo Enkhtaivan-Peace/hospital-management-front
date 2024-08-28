@@ -3,10 +3,8 @@ import {
   Table,
   Button,
   Space,
-  Popconfirm,
   Pagination,
   Flex,
-  Input,
   Alert,
   TableColumnsType,
 } from "antd";
@@ -18,10 +16,8 @@ import { usePagination } from "@/common/pagination/usePaginate";
 import useSearch from "@/common/search/useSearch";
 import HandleQueryState from "@/common/cache/HandleQueryState";
 import SearchResultText from "@/common/search/SearchResultText";
-import { SearchOutlined, CloudUploadOutlined } from "@ant-design/icons";
-import { TData } from "../diagnose/Diagnose.detail.patients";
+import { CloudUploadOutlined } from "@ant-design/icons";
 import useTable from "@/common/table/useTable";
-import { useAdminGlobalCtx } from "@/common/global/useAdminGlobalCtx";
 import PatientInControl from "./PatientInControl";
 
 const PatientsTable = ({
