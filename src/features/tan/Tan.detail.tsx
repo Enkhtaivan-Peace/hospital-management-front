@@ -6,8 +6,9 @@ import { useQuery } from "@tanstack/react-query";
 import { diagnoseService } from "@/features/diagnose/diagnose.service";
 import dayjs from "dayjs";
 import { EditOutlined, DeleteOutlined, UndoOutlined } from "@ant-design/icons";
-import DiagnoseDeleteModal from "./TanDelete.Modal";
+import TanDeleteModal from "./TanDelete.Modal";
 import { useTanById } from "./tan.query";
+import { ITan } from "./_type";
 
 export interface IDiagnoseDetailProps {
   id: number;
@@ -23,6 +24,7 @@ function TanDetail({
   setIsShowDiagnoseDetailPatients,
 }: IDiagnoseDetailProps) {
   const router = useRouter();
+
   const [open, setOpen] = useState(false);
   const showModal = () => {
     setOpen(true);
@@ -135,7 +137,7 @@ function TanDetail({
           </Button>
         </Space>
       </Card>
-      <DiagnoseDeleteModal open={open} setOpen={setOpen} />
+      <TanDeleteModal open={open} setOpen={setOpen} tan={data?.data} />
     </HandleQueryState>
   );
 }
