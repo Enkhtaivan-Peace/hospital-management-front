@@ -62,3 +62,9 @@ export interface IPatientTanHistory {
     name: string;
   };
 }
+
+export interface ICreatePatientTanHistory {
+  tanId: number;
+  patientId: number;
+  desc: string;
+}

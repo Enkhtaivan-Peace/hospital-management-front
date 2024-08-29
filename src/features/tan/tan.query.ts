@@ -40,7 +40,6 @@ export const useTanById = (id: number) => {
 };
 
 export const useCreateTan = ({ callback }: { callback?: () => void }) => {
-  const router = useRouter();
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (data: ICreateTan) => tanService.createTan(data),
@@ -48,10 +47,6 @@ export const useCreateTan = ({ callback }: { callback?: () => void }) => {
       message.success("Тан амжилттай үүсгэгдлээ!");
       queryClient.invalidateQueries({ queryKey: [TAN_LIST_CACHE] });
       callback && callback();
-
-      if (data?.data) {
-        router.push("/admin/tans/" + data?.data.id);
-      }
     },
     onError: (error: any) => {
       if (

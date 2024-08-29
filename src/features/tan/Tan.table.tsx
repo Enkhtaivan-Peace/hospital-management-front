@@ -37,7 +37,7 @@ function TansTable() {
   });
 
   const {
-    data: diagnosesRes,
+    data: tansRes,
     isLoading,
     isError,
     error,
@@ -53,8 +53,8 @@ function TansTable() {
   const [showTanDeleteModal, setShowTanDeleteModal] = useState(false);
   const [selectedTan, setSelectedTan] = useState<ITan>();
 
-  if (diagnosesRes?.data) {
-    const modifiedData = diagnosesRes.data.map((item, index) => ({
+  if (tansRes?.data) {
+    const modifiedData = tansRes.data.map((item, index) => ({
       ...item,
       rowId: index + 1 + (page - 1) * limit,
     }));
@@ -132,8 +132,8 @@ function TansTable() {
 
     return (
       <HandleQueryState
-        data={diagnosesRes.data}
-        msg={diagnosesRes?.message}
+        data={tansRes?.data}
+        msg={tansRes?.message}
         isLoading={isLoading}
         isError={isError}
         error={error}
@@ -172,7 +172,7 @@ function TansTable() {
           <Pagination
             current={page}
             pageSize={limit}
-            total={diagnosesRes.paginate?.total || 0}
+            total={tansRes?.paginate?.total || 0}
             onChange={createPageURL}
             showSizeChanger
             pageSizeOptions={["1", "2", "3"]}

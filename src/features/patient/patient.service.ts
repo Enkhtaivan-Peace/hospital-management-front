@@ -1,6 +1,7 @@
 import {
   IAddPatientDiagnose,
   IAddPatientEuropeDiagnose,
+  ICreatePatientTanHistory,
   IPatient,
   IPatientDiagnosesResponse,
   IPatientTanHistory,
@@ -116,5 +117,12 @@ export const patientService = {
         success: false,
         message: "Failed to fetch patientTanHistory",
       };
+  },
+  addPatientTanHistory: async (payload: ICreatePatientTanHistory) => {
+    const res = await fetchApi.post<any>({
+      url: "/tanHistory",
+      data: payload,
+    });
+    return res;
   },
 };

@@ -15,7 +15,8 @@ import ExaminationCreateModal from "../examination/ExaminationCreate.modal";
 import PatientExaminationsTable from "./PatientExaminations.table";
 import PatientDiagnoses from "./PatientDiagnoses";
 import PatientInControl from "./PatientInControl";
-import PatientTanHistories from "./PatientTanHistories";
+import PatientTanHistories from "./tanHistory/PatientTanHistories";
+import PatientTanHistoryAddModal from "./tanHistory/PatientTanHistoryAdd.modal";
 
 const { Title } = Typography;
 function PatientDetail({
@@ -35,6 +36,7 @@ function PatientDetail({
   const patient = data?.data;
   const [open, setOpen] = useState(false);
   const [openExaminiationCreate, setOpenExaminationCreate] = useState(false);
+  const [openTanHistoryCreate, setOpenTanHistoryCreate] = useState(false);
 
   const showModal = () => {
     setOpen(true);
@@ -187,7 +189,7 @@ function PatientDetail({
           <Button
             type="primary"
             size="small"
-            onClick={() => setOpenExaminationCreate(true)}
+            onClick={() => setOpenTanHistoryCreate(true)}
           >
             Тангийн түүх нэмэх
           </Button>
@@ -226,6 +228,10 @@ function PatientDetail({
         setOpen={setOpenExaminationCreate}
         chosenPatient={patient!}
         fromPatientDetail
+      />
+      <PatientTanHistoryAddModal
+        open={openTanHistoryCreate}
+        setOpen={setOpenTanHistoryCreate}
       />
     </HandleQueryState>
   );

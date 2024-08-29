@@ -4,10 +4,13 @@ import { message } from "antd";
 import {
   IAddPatientDiagnose,
   IAddPatientEuropeDiagnose,
+  ICreatePatientTanHistory,
   IPatient,
 } from "./_types";
 import { useRouter } from "next/navigation";
 import { IUrlParams } from "@/common/pagination/usePaginate";
+
+export const PATIENT_TAN_HISTORIES_CACHE = "patient-tan-histories";
 
 export const usePatients = (props: {
   urlParams?: IUrlParams;
@@ -218,7 +221,7 @@ export const usePatientTanHistories = (props: {
 }) => {
   const { items, page, limit, patientId } = props;
   return useQuery({
-    queryKey: ["patients", { items, page, limit }],
+    queryKey: [PATIENT_TAN_HISTORIES_CACHE, { items, page, limit }],
     queryFn: async () => {
       const res = patientService.getPatientTanHistories({
         id: patientId,
@@ -228,6 +231,28 @@ export const usePatientTanHistories = (props: {
         fieldName: items.searchedColumn,
       });
       return res;
+    },
+  });
+};
+
+export const useCreatePatientTanHistory = ({
+  callback,
+}: {
+  callback?: () => void;
+}) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: ICreatePatientTanHistory) =>
+      patientService.addPatientTanHistory(data),
+    onSuccess: (data) => {
+      message.success("Тан уусан түүх нэмэгдлээ!");
+      queryClient.invalidateQueries({
+        queryKey: [PATIENT_TAN_HISTORIES_CACHE],
+      });
+      callback && callback();
+    },
+    onError: (error: any) => {
+      message.error("Тан уусан түүх нэмэхэд алдаа гарлаа!");
     },
   });
 };

@@ -1,8 +1,8 @@
 import React from "react";
 import { Button, Modal, Spin, Alert, Card, Table } from "antd";
 import dayjs from "dayjs";
-import { IModal } from "../diagnose/DiagnoseCreate.modal";
-import { IPatientTanHistory } from "./_types";
+import { IModal } from "../../diagnose/DiagnoseCreate.modal";
+import { IPatientTanHistory } from "../_types";
 
 function PatientTanHistoryDetailModal({
   open,
@@ -55,7 +55,7 @@ function PatientTanHistoryDetailModal({
 
   return (
     <Modal
-      title="Тангийн дэлгэрэнгүй"
+      title="Тан уусан дэлгэрэнгүй"
       open={open}
       onCancel={handleClose}
       footer={[

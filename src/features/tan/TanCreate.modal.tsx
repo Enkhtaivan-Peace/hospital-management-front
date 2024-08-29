@@ -17,7 +17,9 @@ function TanCreateModal({ open, setOpen }: IModal) {
   const queryClient = useQueryClient();
   const [api, contextHolder] = notification.useNotification();
 
-  const createTan = useCreateTan({});
+  const createTan = useCreateTan({
+    callback: () => setOpen(false),
+  });
 
   const handleOk = () => {
     form

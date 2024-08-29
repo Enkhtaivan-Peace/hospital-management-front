@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { usePatientTanHistories } from "./patient.query";
+import { usePatientTanHistories } from "../patient.query";
 import { usePagination } from "@/common/pagination/usePaginate";
 import useSearch from "@/common/search/useSearch";
 import useTable from "@/common/table/useTable";
@@ -16,9 +16,10 @@ import {
   Pagination,
   Alert,
 } from "antd";
+import { EyeOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import { useRouter } from "next/navigation";
-import { IPatient, IPatientTanHistory } from "./_types";
+import { IPatient, IPatientTanHistory } from "../_types";
 import PatientTanHistoryDetailModal from "./PatientTanHistoryDetail.modal";
 
 function PatientTanHistories() {
@@ -103,6 +104,7 @@ function PatientTanHistories() {
       {
         title: "Үйлдэлүүд",
         key: "actions",
+        width: 100,
         render: (_: any, record: IPatientTanHistory) => (
           <Space>
             <Button
@@ -112,7 +114,7 @@ function PatientTanHistories() {
                 setShowPatientTanHistoryDetail(true);
               }}
             >
-              дэлгэрэнгүй
+              <EyeOutlined />
             </Button>
           </Space>
         ),
