@@ -105,7 +105,7 @@ function PatientDiagnoseHistory() {
           text ? (
             <div dangerouslySetInnerHTML={{ __html: subStr(text, 10) }} />
           ) : (
-            record.render(text)
+            <span>Тайлбар байхгүй</span>
           ),
       },
       {

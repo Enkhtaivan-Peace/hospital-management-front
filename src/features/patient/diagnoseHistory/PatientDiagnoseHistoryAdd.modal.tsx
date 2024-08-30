@@ -36,7 +36,7 @@ function PatientDiagnoseHistoryAddModal({ open, setOpen }: IModal) {
   const [selectedDiagnoseId, setSelectedDiagnoseId] = useState<number>(0);
   const [selectedDiagnoseEuroId, setSelectedDiagnoseEuroId] = useState<
     number | undefined
-  >(0);
+  >(1);
   const [convertedText, setConvertedText] = useState("");
 
   const { search, page, limit, urlParams, createPageURL } = usePagination();
@@ -72,7 +72,7 @@ function PatientDiagnoseHistoryAddModal({ open, setOpen }: IModal) {
     setOpen(false);
     createTanHistory.mutate({
       diagnoseId: selectedDiagnoseId,
-      diagnoseEuropeId: selectedDiagnoseEuroId ?? 1,
+      diagnoseEuropeId: selectedDiagnoseEuroId!,
       patientId,
       desc: convertedText,
     });
