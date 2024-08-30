@@ -1,0 +1,180 @@
+"use client";
+import {
+  Modal,
+  Select,
+  SelectProps,
+  Button,
+  Flex,
+  MenuProps,
+  Dropdown,
+} from "antd";
+import React, { useState } from "react";
+import DiagnoseCreateModal, {
+  IModal,
+} from "../../diagnose/DiagnoseCreate.modal";
+import { useParams } from "next/navigation";
+import { usePagination } from "@/common/pagination/usePaginate";
+import useSearch from "@/common/search/useSearch";
+import HandleQueryState from "@/common/cache/HandleQueryState";
+import {
+  useCreatePatientDiagnoseHistory,
+  useCreatePatientTanHistory,
+} from "../patient.query";
+import dynamic from "next/dynamic";
+import { useDiagnoses } from "@/features/diagnose/diagnose.query";
+import DiagnoseEuropeCreateModal from "@/features/diagnoseEurope/DiagnoseEuropeCreate.modal";
+import EuroDiagnoseSelector from "./EuroDiagnoseSelector";
+const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
+
+function PatientDiagnoseHistoryAddModal({ open, setOpen }: IModal) {
+  const params = useParams();
+  const patientId = +params.id;
+  const [euroSelector, setEuroSelector] = useState(false);
+  const [showCreateDiagnoseModal, setShowCreateDiagnoseModal] = useState(false);
+  const [showCreateEuroDiagnoseModal, setShowCreateEuroDiagnoseModal] =
+    useState(false);
+  const [selectedDiagnoseId, setSelectedDiagnoseId] = useState<number>(0);
+  const [selectedDiagnoseEuroId, setSelectedDiagnoseEuroId] = useState<
+    number | undefined
+  >(0);
+  const [convertedText, setConvertedText] = useState("");
+
+  const { search, page, limit, urlParams, createPageURL } = usePagination();
+  const {
+    handleSearch,
+    searchTerm,
+    doSearch,
+    setDoSearch,
+    searchResultText,
+    setSearchResultText,
+    doSearchFunc,
+  } = useSearch();
+  const { data, isError, error, isLoading } = useDiagnoses({
+    page: 1,
+    limit: 1000,
+    items: { searchText: urlParams.search },
+  });
+
+  const options: SelectProps["options"] = [];
+
+  if (data?.data) {
+    for (const tan of data?.data!) {
+      options.push({
+        label: tan.name,
+        value: tan.id,
+      });
+    }
+  }
+
+  const createTanHistory = useCreatePatientDiagnoseHistory({});
+
+  const handleOk = () => {
+    setOpen(false);
+    createTanHistory.mutate({
+      diagnoseId: selectedDiagnoseId,
+      diagnoseEuropeId: selectedDiagnoseEuroId ?? 1,
+      patientId,
+      desc: convertedText,
+    });
+  };
+
+  const handleCancel = () => {
+    setOpen(false);
+  };
+
+  const handleChange = (tanId: number) => {
+    setSelectedDiagnoseId(tanId);
+  };
+
+  const onSearch = (value: string) => {
+    console.log("search:", value);
+  };
+
+  const items: MenuProps["items"] = [
+    {
+      key: "1",
+      label: (
+        <span onClick={() => setShowCreateDiagnoseModal(true)}>
+          Уламжлалт онош нэмэх
+        </span>
+      ),
+    },
+    {
+      key: "2",
+      label: (
+        <span onClick={() => setShowCreateEuroDiagnoseModal(true)}>
+          Европ онош нэмэх
+        </span>
+      ),
+    },
+  ];
+  return (
+    <HandleQueryState
+      data={data?.data}
+      isLoading={isLoading}
+      isError={isError}
+      error={error}
+    >
+      <Modal
+        title={
+          <Flex gap={40}>
+            <span>Оношийн түүх нэмэх</span>
+            <Dropdown menu={{ items }} placement="bottomRight">
+              <Button size="small">шинээр онош нэмэх</Button>
+            </Dropdown>
+          </Flex>
+        }
+        open={open}
+        onOk={handleOk}
+        confirmLoading={false}
+        onCancel={handleCancel}
+        okText="Тийм"
+        cancelText="Үгүй"
+        width={650}
+        centered
+      >
+        <Flex vertical gap={10}>
+          <Flex style={{ marginTop: "30px" }}>
+            <Select
+              showSearch
+              placeholder="уламжлалт онош сонгоно уу"
+              optionFilterProp="label"
+              onChange={handleChange}
+              onSearch={onSearch}
+              options={options}
+              style={{ width: "100%" }}
+            />
+          </Flex>
+          <Button
+            type="text"
+            size="small"
+            onClick={() => setEuroSelector((prev) => !prev)}
+          >
+            энэ хүн рүү европ онош оруулах уу?
+          </Button>
+          {euroSelector && (
+            <EuroDiagnoseSelector
+              setSelectedDiagnoseEuroId={setSelectedDiagnoseEuroId}
+            />
+          )}
+
+          <ReactQuill
+            theme="snow"
+            value={convertedText}
+            onChange={setConvertedText}
+          />
+        </Flex>
+        <DiagnoseCreateModal
+          open={showCreateDiagnoseModal}
+          setOpen={setShowCreateDiagnoseModal}
+        />
+        <DiagnoseEuropeCreateModal
+          open={showCreateEuroDiagnoseModal}
+          setOpen={setShowCreateEuroDiagnoseModal}
+        />
+      </Modal>
+    </HandleQueryState>
+  );
+}
+
+export default PatientDiagnoseHistoryAddModal;

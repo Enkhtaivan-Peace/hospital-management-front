@@ -68,3 +68,26 @@ export interface ICreatePatientTanHistory {
   patientId: number;
   desc: string;
 }
+export interface IPatientDiagnoseHistory {
+  id: number;
+  desc: string;
+  diagnoseId?: number;
+  diagnoseEuropeId?: number;
+  createdAt?: string;
+  updatedAt?: string;
+  diagnose: {
+    id?: number;
+    name: string;
+  };
+  diagnoseEurope: {
+    id?: number;
+    name: string;
+  };
+}
+
+export interface ICreatePatientDiagnoseHistory {
+  diagnoseId: number;
+  diagnoseEuropeId: number;
+  patientId: number;
+  desc: string;
+}

@@ -52,6 +52,15 @@ function PatientTanHistories() {
   } = useTable({
     callback: (val) => setSearchResultText(val),
   });
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+
+  function handleChangePagination(page: number, pageSize: number) {
+    setCurrentPage(page);
+    setPageSize(pageSize);
+  }
+
   const {
     data: patientTanHistoriesRes,
     isLoading,
@@ -59,9 +68,9 @@ function PatientTanHistories() {
     error,
   } = usePatientTanHistories({
     patientId: +id,
-    page,
-    limit,
-    items: { doSearch, searchText, searchedColumn },
+    page: currentPage,
+    limit: pageSize,
+    items: { doSearch: false, searchText: "", searchedColumn: "" },
   });
   if (patientTanHistoriesRes?.data) {
     const modifiedData = patientTanHistoriesRes.data.map((item, index) => ({
@@ -140,31 +149,39 @@ function PatientTanHistories() {
             }}
           />
         )}
-        <Table
-          columns={columns}
-          dataSource={modifiedData}
-          rowKey="rowId"
-          pagination={false}
-          locale={{
-            emptyText: "Өгөгдөл байхгүй!",
-          }}
-          scroll={{ x: "fit-content" }}
-        />
-        <Flex justify="flex-end" align="center" style={{ paddingTop: "20px" }}>
-          <Pagination
-            current={page}
-            pageSize={limit}
-            total={patientTanHistoriesRes?.paginate?.total || 0}
-            onChange={createPageURL}
-            showSizeChanger
-            pageSizeOptions={["1", "2", "3", "10"]}
-          />
-        </Flex>
-        <PatientTanHistoryDetailModal
-          open={showPatientTanHistoryDetail}
-          setOpen={setShowPatientTanHistoryDetail}
-          tan={selectedTanHistory!}
-        />
+        {patientTanHistoriesRes?.data.length > 0 && (
+          <Flex vertical>
+            <Table
+              columns={columns}
+              dataSource={modifiedData}
+              rowKey="rowId"
+              pagination={false}
+              locale={{
+                emptyText: "Өгөгдөл байхгүй!",
+              }}
+              scroll={{ x: "fit-content" }}
+            />
+            <Flex
+              justify="flex-end"
+              align="center"
+              style={{ paddingTop: "20px" }}
+            >
+              <Pagination
+                current={currentPage}
+                pageSize={pageSize}
+                total={patientTanHistoriesRes?.paginate?.total || 0}
+                onChange={handleChangePagination}
+                // showSizeChanger
+                pageSizeOptions={["10", "100"]}
+              />
+            </Flex>
+            <PatientTanHistoryDetailModal
+              open={showPatientTanHistoryDetail}
+              setOpen={setShowPatientTanHistoryDetail}
+              tan={selectedTanHistory!}
+            />
+          </Flex>
+        )}
       </HandleQueryState>
     );
   }

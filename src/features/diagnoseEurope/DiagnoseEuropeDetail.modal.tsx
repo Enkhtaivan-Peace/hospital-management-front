@@ -79,6 +79,7 @@ function DiagnoseEuropeDetailModal({
           locale={{
             emptyText: "Өгөгдөл байхгүй!",
           }}
+          scroll={{ x: "fit-content" }}
         />
       </Card>
     </Modal>

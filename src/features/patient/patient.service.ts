@@ -125,4 +125,26 @@ export const patientService = {
     });
     return res;
   },
+  getPatientDiagnoseHistories: async (
+    payload: TListReq & { id: number; filter?: IFilter }
+  ) => {
+    const queryParams = generateQuery(payload);
+
+    const res = await fetchApi.get<IPatientTanHistory[]>({
+      url: `/diagnoseHistory/patient/${payload?.id}` + queryParams,
+    });
+    if ("paginate" in res) return res;
+    else
+      return {
+        success: false,
+        message: "Failed to fetch patientTanHistory",
+      };
+  },
+  addPatientDiagnoseHistory: async (payload: ICreatePatientTanHistory) => {
+    const res = await fetchApi.post<any>({
+      url: "/diagnoseHistory",
+      data: payload,
+    });
+    return res;
+  },
 };

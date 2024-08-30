@@ -4,14 +4,18 @@ import { message } from "antd";
 import {
   IAddPatientDiagnose,
   IAddPatientEuropeDiagnose,
+  ICreatePatientDiagnoseHistory,
   ICreatePatientTanHistory,
   IPatient,
 } from "./_types";
 import { useRouter } from "next/navigation";
 import { IUrlParams } from "@/common/pagination/usePaginate";
+import { useEffect, useRef } from "react";
+import useSaveScroll from "@/common/scroll/useSaveScroll";
 
 export const PATIENT_TAN_HISTORIES_CACHE = "patient-tan-histories";
 export const PATIENTS_CACHE = "patients";
+export const PATIENT_DIAGNOSE_HISTORY_CACHE = "patient-diagnose-histories";
 
 export const usePatients = (props: {
   urlParams?: IUrlParams;
@@ -223,6 +227,7 @@ export const usePatientTanHistories = (props: {
   items: any;
 }) => {
   const { items, page, limit, patientId } = props;
+  const scrollPositionRef = useSaveScroll();
   return useQuery({
     queryKey: [PATIENT_TAN_HISTORIES_CACHE, { items, page, limit }],
     queryFn: async () => {
@@ -233,6 +238,7 @@ export const usePatientTanHistories = (props: {
         search: items.searchText,
         fieldName: items.searchedColumn,
       });
+      window.scrollTo(0, scrollPositionRef.current);
       return res;
     },
   });
@@ -256,6 +262,53 @@ export const useCreatePatientTanHistory = ({
     },
     onError: (error: any) => {
       message.error(error.message || "Тан уусан түүх нэмэхэд алдаа гарлаа!");
+    },
+  });
+};
+
+export const usePatientDiagnoseHistories = (props: {
+  urlParams?: IUrlParams;
+  patientId: number;
+  page: number;
+  limit: number;
+  items: any;
+}) => {
+  const { items, page, limit, patientId } = props;
+  const scrollPositionRef = useSaveScroll();
+  return useQuery({
+    queryKey: [PATIENT_DIAGNOSE_HISTORY_CACHE, { items, page, limit }],
+    queryFn: async () => {
+      const res = patientService.getPatientDiagnoseHistories({
+        id: patientId,
+        page,
+        limit,
+        search: items.searchText,
+        fieldName: items.searchedColumn,
+      });
+      window.scrollTo(0, scrollPositionRef.current);
+      return res;
+    },
+  });
+};
+
+export const useCreatePatientDiagnoseHistory = ({
+  callback,
+}: {
+  callback?: () => void;
+}) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: ICreatePatientDiagnoseHistory) =>
+      patientService.addPatientDiagnoseHistory(data),
+    onSuccess: (data) => {
+      message.success("Оношийн түүх нэмэгдлээ!");
+      queryClient.invalidateQueries({
+        queryKey: [PATIENT_DIAGNOSE_HISTORY_CACHE],
+      });
+      callback && callback();
+    },
+    onError: (error: any) => {
+      message.error(error.message || "Оношийн түүх нэмэхэд алдаа гарлаа!");
     },
   });
 };

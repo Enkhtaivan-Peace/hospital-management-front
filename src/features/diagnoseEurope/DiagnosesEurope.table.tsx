@@ -157,6 +157,7 @@ function DiagnosesEuropeTable() {
           locale={{
             emptyText: "Өгөгдөл байхгүй!",
           }}
+          scroll={{ x: "fit-content" }}
         />
         <Flex justify="flex-end" align="center" style={{ paddingTop: "20px" }}>
           <Pagination

@@ -141,12 +141,14 @@ function PatientExaminationsTable({ id }: { id: number }) {
       isError={isError}
       error={error}
     >
-      <Tabs defaultActiveKey="1" items={tabItems} onChange={onChange} />
-      <PatientExaminationEditModal
-        open={showExaminationEditModal}
-        setOpen={setShowExaminationEditModal}
-        examination={selectedExamination!}
-      />
+      <Flex vertical style={{ width: "100%" }}>
+        <Tabs defaultActiveKey="1" items={tabItems} onChange={onChange} />
+        <PatientExaminationEditModal
+          open={showExaminationEditModal}
+          setOpen={setShowExaminationEditModal}
+          examination={selectedExamination!}
+        />
+      </Flex>
       <PatientExaminationDeleteModal
         open={showExaminationDeleteModal}
         setOpen={setShowExaminationDeleteModal}

@@ -116,6 +116,7 @@ const ExaminationDetailPage: NextPage = ({ params }: any) => {
             locale={{
               emptyText: "Өгөгдөл байхгүй!",
             }}
+            scroll={{ x: "fit-content" }}
           />
         </Card>
         <PatientDetail

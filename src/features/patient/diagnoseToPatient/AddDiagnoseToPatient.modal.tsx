@@ -8,7 +8,7 @@ import { IDiagnose } from "@/features/diagnose/_type";
 
 function AddDiagnoseToPatientModal(
   props: IModal & {
-    addedDiagnoses:
+    addedDiagnoses?:
       | {
           mainDiagnoses: IDiagnose[];
           europeDiagnoses: IDiagnose[];

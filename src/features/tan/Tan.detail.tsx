@@ -119,6 +119,7 @@ function TanDetail({
           locale={{
             emptyText: "Өгөгдөл байхгүй!",
           }}
+          scroll={{ x: "fit-content" }}
         />
         <Space
           direction="vertical"
