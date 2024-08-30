@@ -93,8 +93,7 @@ export const useCreateExamination = ({
       }
     },
     onError: (error: any) => {
-      console.error("error:::", error);
-      message.error("Шинжилгээ нэмэхэд алдаа гарлаа!");
+      message.error(error.message || "Шинжилгээ нэмэхэд алдаа гарлаа!");
     },
   });
 };
@@ -119,7 +118,7 @@ export const useUpdateExamination = ({
     },
     onError: (err: any) => {
       console.error("aaa", err);
-      message.error(err?.message);
+      message.error(err?.message || "Шинжилгээ засварлахад алдаа гарлаа");
     },
   });
 };
@@ -142,8 +141,8 @@ export const useDeleteExamination = (id: number) => {
         router.push("/admin/examinations");
       }
     },
-    onError: () => {
-      message.error("Шинжилгээ устгахад алдаа гарлаа!");
+    onError: (err: any) => {
+      message.error(err.message || "Шинжилгээ устгахад алдаа гарлаа!");
     },
   });
 };

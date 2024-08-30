@@ -78,8 +78,8 @@ export const useUpdateTan = ({
       router.push("/admin/tans");
       callback && callback();
     },
-    onError: () => {
-      message.error("Тан засахад алдаа гарлаа!");
+    onError: (err: any) => {
+      message.error(err.message || "Тан засахад алдаа гарлаа!");
     },
   });
 };
@@ -102,8 +102,8 @@ export const useDeleteTan = ({
       queryClient.invalidateQueries({ queryKey: [TAN_LIST_CACHE] });
       callback && callback();
     },
-    onError: () => {
-      message.error("Тан устгахад алдаа гарлаа!");
+    onError: (err: any) => {
+      message.error(err.message || "Тан устгахад алдаа гарлаа!");
     },
   });
 };

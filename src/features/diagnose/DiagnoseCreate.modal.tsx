@@ -25,9 +25,7 @@ function DiagnoseCreateModal({ open, setOpen }: IModal) {
       setOpen(false);
     },
     onError: (error: any) => {
-      message.error(
-        `Алдаа гарлаа: ${error.response?.data?.message || error.message}`
-      );
+      message.error(`${error.response?.data?.message || error.message}`);
     },
   });
 

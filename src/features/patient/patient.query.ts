@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import { IUrlParams } from "@/common/pagination/usePaginate";
 
 export const PATIENT_TAN_HISTORIES_CACHE = "patient-tan-histories";
+export const PATIENTS_CACHE = "patients";
 
 export const usePatients = (props: {
   urlParams?: IUrlParams;
@@ -20,7 +21,7 @@ export const usePatients = (props: {
 }) => {
   const { items, page, limit } = props;
   return useQuery({
-    queryKey: ["patients", { items, page, limit }],
+    queryKey: [PATIENTS_CACHE, { items, page, limit }],
     queryFn: async () => {
       const res = patientService.fetchPatients({
         page,
@@ -50,7 +51,7 @@ export const useCreatePatient = ({ callback }: { callback?: () => void }) => {
     mutationFn: (data: IPatient) => patientService.createPatient(data),
     onSuccess: (data) => {
       message.success("Үйлчлүүлэгч амжилттай үүсгэгдлээ!");
-      queryClient.invalidateQueries({ queryKey: ["patients"] });
+      queryClient.invalidateQueries({ queryKey: [PATIENTS_CACHE] });
       callback && callback();
 
       if (data?.data) {
@@ -58,8 +59,7 @@ export const useCreatePatient = ({ callback }: { callback?: () => void }) => {
       }
     },
     onError: (error: any) => {
-      console.error("error:::", error);
-      message.error("Үйлчлүүлэгч нэмэхэд алдаа гарлаа!");
+      message.error(error.message || "Үйлчлүүлэгч нэмэхэд алдаа гарлаа!");
     },
   });
 };
@@ -80,7 +80,6 @@ export const useUpdatePatient = ({
   };
   callback?: () => void;
 }) => {
-  const router = useRouter();
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (updatedData: Partial<IPatient>) => {
@@ -101,12 +100,12 @@ export const useUpdatePatient = ({
 
       isListFetch &&
         queryClient.invalidateQueries({
-          queryKey: ["patients"],
+          queryKey: [PATIENTS_CACHE],
         });
       callback && callback();
     },
-    onError: () => {
-      message.error("Үйлчлүүлэгч засахад алдаа гарлаа!");
+    onError: (err: any) => {
+      message.error(err.message || "Үйлчлүүлэгч засахад алдаа гарлаа!");
     },
   });
 };
@@ -120,10 +119,10 @@ export const useDeletePatient = (id: number) => {
     },
     onSuccess: () => {
       message.success("Үйлчлүүлэгч устгагдлаа");
-      queryClient.invalidateQueries({ queryKey: ["patients"] });
+      queryClient.invalidateQueries({ queryKey: [PATIENTS_CACHE] });
     },
-    onError: () => {
-      message.error("Үйлчлүүлэгч устгахад алдаа гарлаа!");
+    onError: (err: any) => {
+      message.error(err.message || "Үйлчлүүлэгч устгахад алдаа гарлаа!");
     },
   });
 };
@@ -152,7 +151,7 @@ export const useAddPatientDiagnose = () => {
 
     onError: (error: any) => {
       console.error("Error:", error);
-      message.error("Үйлчлүүлэгч рүү онош алдаа гарлаа!");
+      message.error(error.message || "Үйлчлүүлэгч рүү онош алдаа гарлаа!");
     },
   });
 };
@@ -171,7 +170,7 @@ export const useAddPatientEuropeDiagnose = () => {
 
     onError: (error: any) => {
       console.error("Error:", error);
-      message.error("Үйлчлүүлэгч рүү онош алдаа гарлаа!");
+      message.error(error.message || "Үйлчлүүлэгч рүү онош алдаа гарлаа!");
     },
   });
 };
@@ -188,7 +187,9 @@ export const useDeleteDiagnosePatient = (payload: IAddPatientDiagnose) => {
       queryClient.invalidateQueries({ queryKey: ["patient-diagnoses"] });
     },
     onError: (error: any) => {
-      message.error("Үйчлүүлэгчээс онош хасахад алдаа гарлаа!");
+      message.error(
+        error.message || "Үйчлүүлэгчээс онош хасахад алдаа гарлаа!"
+      );
     },
   });
 };
@@ -207,7 +208,9 @@ export const useDeleteEuropeDiagnosePatient = (
       queryClient.invalidateQueries({ queryKey: ["patient-diagnoses"] });
     },
     onError: (error: any) => {
-      message.error("Үйчлүүлэгчээс онош хасахад алдаа гарлаа!");
+      message.error(
+        error.message || "Үйчлүүлэгчээс онош хасахад алдаа гарлаа!"
+      );
     },
   });
 };
@@ -252,7 +255,7 @@ export const useCreatePatientTanHistory = ({
       callback && callback();
     },
     onError: (error: any) => {
-      message.error("Тан уусан түүх нэмэхэд алдаа гарлаа!");
+      message.error(error.message || "Тан уусан түүх нэмэхэд алдаа гарлаа!");
     },
   });
 };

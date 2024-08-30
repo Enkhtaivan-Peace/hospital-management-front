@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { IUrlParams } from "@/common/pagination/usePaginate";
 import { IPatient } from "../patient/_types";
 
+export const DIAGNOSES_CACHE = "diagnoses";
+
 export const useDiagnoses = (props: {
   urlParams?: IUrlParams;
   page?: number;
@@ -14,7 +16,7 @@ export const useDiagnoses = (props: {
 }) => {
   const { items, page, limit } = props;
   return useQuery({
-    queryKey: ["diagnoses", { items, page, limit }],
+    queryKey: [DIAGNOSES_CACHE, { items, page, limit }],
     queryFn: async () => {
       const res = diagnoseService.fetchDiagnoses({
         page,
@@ -44,7 +46,7 @@ export const useCreateDiagnose = ({ callback }: { callback?: () => void }) => {
     mutationFn: (data: IDiagnose) => diagnoseService.createDiagnose(data),
     onSuccess: (data) => {
       message.success("Диагноз амжилттай үүсгэгдлээ!");
-      queryClient.invalidateQueries({ queryKey: ["diagnoses"] });
+      queryClient.invalidateQueries({ queryKey: [DIAGNOSES_CACHE] });
       callback && callback();
 
       if (data?.data) {
@@ -52,8 +54,7 @@ export const useCreateDiagnose = ({ callback }: { callback?: () => void }) => {
       }
     },
     onError: (error: any) => {
-      console.error("error:::", error);
-      message.error("Диагноз нэмэхэд алдаа гарлаа!");
+      message.error(error.message || "Диагноз нэмэхэд алдаа гарлаа!");
     },
   });
 };
@@ -74,8 +75,8 @@ export const useUpdateDiagnose = ({
       message.success("Диагноз амжилттай шинэчлэгдлээ!");
       router.push("/admin/diagnoses");
     },
-    onError: () => {
-      message.error("Диагноз засахад алдаа гарлаа!");
+    onError: (error: any) => {
+      message.error(error.message || "Диагноз засахад алдаа гарлаа!");
     },
   });
 };
@@ -96,10 +97,10 @@ export const useDeleteDiagnose = ({
     onSuccess: () => {
       callback && callback();
       message.success("Диагноз устгагдлаа");
-      queryClient.invalidateQueries({ queryKey: ["diagnoses"] });
+      queryClient.invalidateQueries({ queryKey: [DIAGNOSES_CACHE] });
     },
-    onError: () => {
-      message.error("Диагноз устгахад алдаа гарлаа!");
+    onError: (error: any) => {
+      message.error(error.message || "Диагноз устгахад алдаа гарлаа!");
     },
   });
 };
