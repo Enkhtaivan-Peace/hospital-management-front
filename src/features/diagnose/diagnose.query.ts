@@ -45,7 +45,7 @@ export const useCreateDiagnose = ({ callback }: { callback?: () => void }) => {
   return useMutation({
     mutationFn: (data: IDiagnose) => diagnoseService.createDiagnose(data),
     onSuccess: (data) => {
-      message.success("Диагноз амжилттай үүсгэгдлээ!");
+      message.success("Онош амжилттай үүсгэгдлээ!");
       queryClient.invalidateQueries({ queryKey: [DIAGNOSES_CACHE] });
       callback && callback();
 
@@ -54,7 +54,7 @@ export const useCreateDiagnose = ({ callback }: { callback?: () => void }) => {
       }
     },
     onError: (error: any) => {
-      message.error(error.message || "Диагноз нэмэхэд алдаа гарлаа!");
+      message.error(error.message || "Онош нэмэхэд алдаа гарлаа!");
     },
   });
 };
@@ -72,11 +72,11 @@ export const useUpdateDiagnose = ({
       return diagnoseService.editDiagnose({ id, data });
     },
     onSuccess: () => {
-      message.success("Диагноз амжилттай шинэчлэгдлээ!");
+      message.success("Онош амжилттай шинэчлэгдлээ!");
       router.push("/admin/diagnoses");
     },
     onError: (error: any) => {
-      message.error(error.message || "Диагноз засахад алдаа гарлаа!");
+      message.error(error.message || "Онош засахад алдаа гарлаа!");
     },
   });
 };
@@ -96,11 +96,11 @@ export const useDeleteDiagnose = ({
     },
     onSuccess: () => {
       callback && callback();
-      message.success("Диагноз устгагдлаа");
+      message.success("Онош устгагдлаа");
       queryClient.invalidateQueries({ queryKey: [DIAGNOSES_CACHE] });
     },
     onError: (error: any) => {
-      message.error(error.message || "Диагноз устгахад алдаа гарлаа!");
+      message.error(error.message || "Онош устгахад алдаа гарлаа!");
     },
   });
 };

@@ -9,6 +9,7 @@ import { useParams, useRouter } from "next/navigation";
 import { diagnoseService } from "./diagnose.service";
 import { IModal } from "./DiagnoseCreate.modal";
 import { useDeleteDiagnose } from "./diagnose.query";
+import { useDeleteDiagnoseHistories } from "../patient/diagnoseHistory/diagnoseHistory.query";
 
 function DiagnoseDeleteModal({ open, setOpen }: IModal) {
   const queryClient = useQueryClient();
@@ -27,8 +28,10 @@ function DiagnoseDeleteModal({ open, setOpen }: IModal) {
       router.push("/admin/diagnose");
     },
   });
+  const deleteDiagnoseHistories = useDeleteDiagnoseHistories({
+    diagnoseId: +id,
+  });
 
-  console.log("cachedData", cachedData);
   const {
     data: patientsData,
     isLoading,
@@ -47,6 +50,7 @@ function DiagnoseDeleteModal({ open, setOpen }: IModal) {
 
   const handleOk = () => {
     deleteDiagnose.mutate();
+    deleteDiagnoseHistories.mutate();
   };
 
   const handleCancel = () => {

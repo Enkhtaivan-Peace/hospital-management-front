@@ -17,6 +17,8 @@ import { usePagination } from "@/common/pagination/usePaginate";
 import useSearch from "@/common/search/useSearch";
 import HandleQueryState from "@/common/cache/HandleQueryState";
 import {
+  useAddPatientDiagnose,
+  useAddPatientEuropeDiagnose,
   useCreatePatientDiagnoseHistory,
   useCreatePatientTanHistory,
 } from "../patient.query";
@@ -67,7 +69,8 @@ function PatientDiagnoseHistoryAddModal({ open, setOpen }: IModal) {
   }
 
   const createTanHistory = useCreatePatientDiagnoseHistory({});
-
+  const createPatientDiagnose = useAddPatientDiagnose();
+  const createPatientEuropeDiagnose = useAddPatientEuropeDiagnose();
   const handleOk = () => {
     setOpen(false);
     createTanHistory.mutate({
@@ -76,6 +79,17 @@ function PatientDiagnoseHistoryAddModal({ open, setOpen }: IModal) {
       patientId,
       desc: convertedText,
     });
+    createPatientDiagnose.mutate({
+      patientId,
+      diagnoseId: selectedDiagnoseId,
+    });
+
+    if (selectedDiagnoseEuroId) {
+      createPatientEuropeDiagnose.mutate({
+        patientId,
+        diagnoseEuropeId: +selectedDiagnoseEuroId!,
+      });
+    }
   };
 
   const handleCancel = () => {
