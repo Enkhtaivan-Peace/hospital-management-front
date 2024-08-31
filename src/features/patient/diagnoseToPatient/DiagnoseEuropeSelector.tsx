@@ -60,7 +60,7 @@ function DiagnoseEuropeSelector({
     setSelectedDiagnoseIds(numericIds);
   };
 
-  const addPatientEuropeDiagnose = useAddPatientEuropeDiagnose();
+  const addPatientEuropeDiagnose = useAddPatientEuropeDiagnose({});
   const handleAddPatientDiagnoses = () => {
     if (selectedDiagnoseIds.length === 0) return;
     selectedDiagnoseIds.map((id) =>

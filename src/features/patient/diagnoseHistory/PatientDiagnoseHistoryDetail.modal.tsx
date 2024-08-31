@@ -7,8 +7,11 @@ import { IPatientDiagnoseHistory, IPatientTanHistory } from "../_types";
 function PatientDiagnoseHistoryDetailModal({
   open,
   setOpen,
-  tan,
-}: IModal & { id?: number | null; tan: IPatientDiagnoseHistory | undefined }) {
+  diagnoseHistory,
+}: IModal & {
+  id?: number | null;
+  diagnoseHistory: IPatientDiagnoseHistory | undefined;
+}) {
   const handleClose = () => {
     setOpen(false);
   };
@@ -34,27 +37,27 @@ function PatientDiagnoseHistoryDetailModal({
     {
       key: "1",
       label: "уламжлалт онош",
-      value: tan?.diagnose?.name || "Мэдээлэл байхгүй",
+      value: diagnoseHistory?.diagnose?.name || "Мэдээлэл байхгүй",
     },
     {
       key: "2",
       label: "европ онош",
-      value: tan?.diagnoseEurope.name || "",
+      value: diagnoseHistory?.diagnoseEurope.name || "",
     },
     {
       key: "3",
       label: "Тайлбар",
-      value: tan?.desc || "",
+      value: diagnoseHistory?.desc || "",
     },
     {
       key: "4",
       label: "Үүсгэсэн огноо",
-      value: dayjs(tan?.createdAt).format("YYYY-MM-DD"),
+      value: dayjs(diagnoseHistory?.createdAt).format("YYYY-MM-DD"),
     },
     {
       key: "5",
       label: "Өөрчлөлт хийсэн огноо",
-      value: dayjs(tan?.updatedAt).format("YYYY-MM-DD"),
+      value: dayjs(diagnoseHistory?.updatedAt).format("YYYY-MM-DD"),
     },
   ];
 

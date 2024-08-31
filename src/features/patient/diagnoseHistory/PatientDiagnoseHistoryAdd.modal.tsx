@@ -68,12 +68,14 @@ function PatientDiagnoseHistoryAddModal({ open, setOpen }: IModal) {
     }
   }
 
-  const createTanHistory = useCreatePatientDiagnoseHistory({});
-  const createPatientDiagnose = useAddPatientDiagnose();
-  const createPatientEuropeDiagnose = useAddPatientEuropeDiagnose();
+  const createPatientDiagnoseHistory = useCreatePatientDiagnoseHistory({});
+  const createPatientDiagnose = useAddPatientDiagnose({ hideMsg: true });
+  const createPatientEuropeDiagnose = useAddPatientEuropeDiagnose({
+    hideMsg: true,
+  });
   const handleOk = () => {
     setOpen(false);
-    createTanHistory.mutate({
+    createPatientDiagnoseHistory.mutate({
       diagnoseId: selectedDiagnoseId,
       diagnoseEuropeId: selectedDiagnoseEuroId!,
       patientId,

@@ -19,9 +19,13 @@ import {
   Pagination,
   Alert,
 } from "antd";
-import { EyeOutlined } from "@ant-design/icons";
+import {
+  EyeOutlined,
+  DeleteOutlined,
+  EditOutlined,
+  PlusCircleOutlined,
+} from "@ant-design/icons";
 import dayjs from "dayjs";
-import { useRouter } from "next/navigation";
 import {
   IPatient,
   IPatientDiagnoseHistory,
@@ -29,14 +33,19 @@ import {
 } from "../_types";
 import PatientDiagnoseHistoryDetailModal from "./PatientDiagnoseHistoryDetail.modal";
 import { subStr } from "@/common/string/string";
+import PDiagnoseHistoryDeleteModal from "./PDiagnoseHistoryDelete.modal";
+import EuroDiagnoseModal from "./EuroDiagnose.modal";
 function PatientDiagnoseHistory() {
   const [showPatientTanHistoryDetail, setShowPatientDiagnoseHistoryDetail] =
     useState(false);
+
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [showEuroSelectModal, setShowEuroSelectModal] = useState(false);
   const [selectedDiagnoseHistory, setSelectedDiagnoseHistory] =
     useState<IPatientDiagnoseHistory>();
 
   const { id } = useParams();
-  const router = useRouter();
+
   const { search, page, limit, urlParams, createPageURL, setUrl } =
     usePagination();
   const {
@@ -94,7 +103,27 @@ function PatientDiagnoseHistory() {
         dataIndex: ["diagnoseEurope", "name"],
         key: "tan",
         width: 280,
-        render: (text: string) => <span>{text}</span>,
+        render: (text: string, record: any) => {
+          const editBtn = text === "европ онош байхгүй";
+
+          return (
+            <span>
+              {text}{" "}
+              {editBtn ? (
+                <Button
+                  type="text"
+                  icon={<PlusCircleOutlined />}
+                  onClick={() => {
+                    setSelectedDiagnoseHistory(record);
+                    setShowEuroSelectModal(true);
+                  }}
+                />
+              ) : (
+                ""
+              )}
+            </span>
+          );
+        },
       },
       {
         title: "Тайлбар",
@@ -120,17 +149,33 @@ function PatientDiagnoseHistory() {
         key: "actions",
         width: 100,
         render: (_: any, record: IPatientDiagnoseHistory) => (
-          <Space>
+          <Flex gap={5}>
             <Button
               type="link"
               onClick={() => {
                 setSelectedDiagnoseHistory(record);
                 setShowPatientDiagnoseHistoryDetail(true);
               }}
-            >
-              <EyeOutlined />
-            </Button>
-          </Space>
+              icon={<EyeOutlined />}
+            />
+            {/* <Button
+              type="link"
+              onClick={() => {
+                setSelectedDiagnoseHistory(record);
+                setShowPatientDiagnoseHistoryDetail(true);
+              }}
+              icon={<EditOutlined />}
+            /> */}
+            <Button
+              type="link"
+              onClick={() => {
+                setSelectedDiagnoseHistory(record);
+                setShowDeleteModal(true);
+              }}
+              danger
+              icon={<DeleteOutlined />}
+            />
+          </Flex>
         ),
       },
     ];
@@ -183,7 +228,17 @@ function PatientDiagnoseHistory() {
             <PatientDiagnoseHistoryDetailModal
               open={showPatientTanHistoryDetail}
               setOpen={setShowPatientDiagnoseHistoryDetail}
-              tan={selectedDiagnoseHistory!}
+              diagnoseHistory={selectedDiagnoseHistory!}
+            />
+            <PDiagnoseHistoryDeleteModal
+              open={showDeleteModal}
+              setOpen={setShowDeleteModal}
+              diagnoseHistory={selectedDiagnoseHistory!}
+            />
+            <EuroDiagnoseModal
+              open={showEuroSelectModal}
+              setOpen={setShowEuroSelectModal}
+              diagnoseHistory={selectedDiagnoseHistory!}
             />
           </Flex>
         )}

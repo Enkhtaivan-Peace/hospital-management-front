@@ -96,6 +96,7 @@ function DiagnoseEuropeDetail({
               type="primary"
               onClick={showModal}
               icon={<DeleteOutlined />}
+              disabled
             >
               устгах
             </Button>

@@ -141,7 +141,7 @@ export const usePatientDiagnoses = (id: number) => {
   });
 };
 
-export const useAddPatientDiagnose = () => {
+export const useAddPatientDiagnose = (payload: { hideMsg?: boolean }) => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (data: IAddPatientDiagnose) =>
@@ -150,7 +150,7 @@ export const useAddPatientDiagnose = () => {
       queryClient.invalidateQueries({
         queryKey: [`patient-diagnoses`],
       });
-      message.success("Үйлчлүүлэгч рүү онош нэмэгдлээ!");
+      !payload.hideMsg && message.success("Үйлчлүүлэгч рүү онош нэмэгдлээ!");
     },
 
     onError: (error: any) => {
@@ -160,7 +160,7 @@ export const useAddPatientDiagnose = () => {
   });
 };
 
-export const useAddPatientEuropeDiagnose = () => {
+export const useAddPatientEuropeDiagnose = (payload: { hideMsg?: boolean }) => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (data: IAddPatientEuropeDiagnose) =>
@@ -169,7 +169,7 @@ export const useAddPatientEuropeDiagnose = () => {
       queryClient.invalidateQueries({
         queryKey: [`patient-diagnoses`],
       });
-      message.success("Үйлчлүүлэгч рүү онош нэмэгдлээ!");
+      !payload?.hideMsg && message.success("Үйлчлүүлэгч рүү онош нэмэгдлээ!");
     },
 
     onError: (error: any) => {
