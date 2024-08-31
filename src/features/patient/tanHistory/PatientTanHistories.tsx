@@ -100,7 +100,8 @@ function PatientTanHistories() {
           text ? (
             <div dangerouslySetInnerHTML={{ __html: text }} />
           ) : (
-            record.render(text)
+            // record.render(text)
+            <span>Мэдээлэл байхгүй</span>
           ),
       },
       {

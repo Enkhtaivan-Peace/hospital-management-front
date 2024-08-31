@@ -50,7 +50,7 @@ function DiagnoseDeleteModal({ open, setOpen }: IModal) {
 
   const handleOk = () => {
     deleteDiagnose.mutate();
-    deleteDiagnoseHistories.mutate();
+    // deleteDiagnoseHistories.mutate();
   };
 
   const handleCancel = () => {

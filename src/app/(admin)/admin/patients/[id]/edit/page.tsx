@@ -57,6 +57,10 @@ function PatientEditPage({ params }: { params: any }) {
   const updatePatient = useUpdatePatient({
     id,
     callback: () => router.push("/admin/patients/" + id),
+    msg: {
+      successMsg: "Үйлчлүүлэгчийн мэдээлэл засагдсан",
+      type: "success",
+    },
   });
 
   const [form] = Form.useForm();

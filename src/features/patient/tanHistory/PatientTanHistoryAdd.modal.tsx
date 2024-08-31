@@ -82,7 +82,7 @@ function PatientTanHistoryAddModal({ open, setOpen }: IModal) {
           <Flex gap={40}>
             <span>Тангийн түүх нэмэх</span>
             <Button
-              type="primary"
+              type="default"
               size="small"
               onClick={() => setShowCreateTanModal(true)}
             >
