@@ -19,6 +19,7 @@ import PatientTanHistories from "./tanHistory/PatientTanHistories";
 import PatientTanHistoryAddModal from "./tanHistory/PatientTanHistoryAdd.modal";
 import PatientDiagnoseHistory from "./diagnoseHistory/PatientDiagnoseHistory";
 import PatientDiagnoseHistoryAddModal from "./diagnoseHistory/PatientDiagnoseHistoryAdd.modal";
+import PatientTanHistoriesAddModal from "./tanHistory/PatientTanHistoriesAdd.modal";
 
 const { Title } = Typography;
 function PatientDetail({
@@ -39,6 +40,7 @@ function PatientDetail({
   const [open, setOpen] = useState(false);
   const [openExaminiationCreate, setOpenExaminationCreate] = useState(false);
   const [openTanHistoryCreate, setOpenTanHistoryCreate] = useState(false);
+  const [openTanHistoriesCreate, setOpenTanHistoriesCreate] = useState(false);
   const [openDiagnoseHistoryCreate, setOpenDiagnoseHistoryCreate] =
     useState(false);
 
@@ -211,7 +213,7 @@ function PatientDetail({
             <Button
               type="primary"
               size="small"
-              onClick={() => setOpenTanHistoryCreate(true)}
+              onClick={() => setOpenTanHistoriesCreate(true)}
             >
               Тангийн түүх нэмэх
             </Button>
@@ -254,9 +256,13 @@ function PatientDetail({
         chosenPatient={patient!}
         fromPatientDetail
       />
-      <PatientTanHistoryAddModal
+      {/* <PatientTanHistoryAddModal
         open={openTanHistoryCreate}
         setOpen={setOpenTanHistoryCreate}
+      /> */}
+      <PatientTanHistoriesAddModal
+        open={openTanHistoriesCreate}
+        setOpen={setOpenTanHistoriesCreate}
       />
       <PatientDiagnoseHistoryAddModal
         open={openDiagnoseHistoryCreate}

@@ -59,17 +59,11 @@ export const useCreateDiagnose = ({ callback }: { callback?: () => void }) => {
   });
 };
 
-export const useUpdateDiagnose = ({
-  id,
-  data,
-}: {
-  id: number;
-  data: Partial<IDiagnose>;
-}) => {
+export const useUpdateDiagnose = ({ id }: { id: number }) => {
   const router = useRouter();
   return useMutation({
-    mutationFn: () => {
-      return diagnoseService.editDiagnose({ id, data });
+    mutationFn: (updatedData: Partial<IDiagnose>) => {
+      return diagnoseService.editDiagnose({ id, data: updatedData });
     },
     onSuccess: () => {
       message.success("Онош амжилттай шинэчлэгдлээ!");

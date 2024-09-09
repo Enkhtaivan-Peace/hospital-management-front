@@ -63,6 +63,10 @@ export interface IPatientTanHistory {
   };
 }
 
+export interface IPatientTanHistoryGrouped {
+  [date: string]: IPatientTanHistory[];
+}
+
 export interface ICreatePatientTanHistory {
   tanId: number;
   patientId: number;

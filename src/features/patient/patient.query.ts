@@ -265,6 +265,23 @@ export const useCreatePatientTanHistory = ({
     },
   });
 };
+export const useUpdatePatientTanHistory = ({ id }: { id: number }) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (updatedData: Partial<ICreatePatientTanHistory>) => {
+      return patientService.updatePatientTanHistory(id, updatedData);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [PATIENT_TAN_HISTORIES_CACHE],
+      });
+      message.success("Тангийн түүх засварлагдлаа!");
+    },
+    onError: (error: any) => {
+      message.error(error.message || "Тангийн түүх засварлахад алдаа гарлаа!");
+    },
+  });
+};
 
 export const usePatientDiagnoseHistories = (props: {
   urlParams?: IUrlParams;

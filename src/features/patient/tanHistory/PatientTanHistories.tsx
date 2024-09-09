@@ -15,18 +15,23 @@ import {
   Flex,
   Pagination,
   Alert,
+  Collapse,
 } from "antd";
-import { EyeOutlined } from "@ant-design/icons";
+import { EyeOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import { useRouter } from "next/navigation";
 import { IPatient, IPatientTanHistory } from "../_types";
 import PatientTanHistoryDetailModal from "./PatientTanHistoryDetail.modal";
+const { Panel } = Collapse;
+import { displayJson } from "@/common/utils";
+import PatientTanHistoryAddDescModal from "./PatientTanHistoryAddDesc.modal";
 
 function PatientTanHistories() {
   const [showPatientTanHistoryDetail, setShowPatientTanHistoryDetail] =
     useState(false);
   const [selectedTanHistory, setSelectedTanHistory] =
     useState<IPatientTanHistory>();
+  const [showAddTanDescModal, setShowAddTanDescModal] = useState(false);
 
   const { id } = useParams();
   const router = useRouter();
@@ -60,7 +65,6 @@ function PatientTanHistories() {
     setCurrentPage(page);
     setPageSize(pageSize);
   }
-
   const {
     data: patientTanHistoriesRes,
     isLoading,
@@ -72,11 +76,16 @@ function PatientTanHistories() {
     limit: pageSize,
     items: { doSearch: false, searchText: "", searchedColumn: "" },
   });
+
   if (patientTanHistoriesRes?.data) {
-    const modifiedData = patientTanHistoriesRes.data.map((item, index) => ({
-      ...item,
-      rowId: index + 1 + (Number(urlParams.page) - 1) * Number(urlParams.limit),
-    }));
+    const modifiedData = Object.entries(patientTanHistoriesRes.data).flatMap(
+      ([date, records]) =>
+        records.map((record, index) => ({
+          ...record,
+          rowId: index + 1 + (currentPage - 1) * pageSize,
+          createdAt: dayjs(record.createdAt).format("YYYY-MM-DD"),
+        }))
+    );
     const columns: TableColumnsType<any> = [
       {
         title: "№",
@@ -150,9 +159,80 @@ function PatientTanHistories() {
             }}
           />
         )}
-        {patientTanHistoriesRes?.data.length > 0 && (
-          <Flex vertical>
-            <Table
+
+        {Object.keys(patientTanHistoriesRes?.data!).length > 0 && (
+          <Flex vertical style={{ width: "100%" }}>
+            <Collapse accordion>
+              {Object.entries(patientTanHistoriesRes.data).map(
+                ([date, records]) => (
+                  <Panel header={dayjs(date).format("YYYY-MM-DD")} key={date}>
+                    <Table
+                      dataSource={records}
+                      pagination={false}
+                      rowKey="id"
+                      locale={{
+                        emptyText: "Өгөгдөл байхгүй!",
+                      }}
+                    >
+                      <Table.Column
+                        title="Тангийн нэр"
+                        dataIndex={["tan", "name"]}
+                        key="tanId"
+                        render={(text: any) => <span>{text}</span>} // Adjust rendering as necessary
+                      />
+                      <Table.Column
+                        title="Тайлбар"
+                        dataIndex="desc"
+                        key="desc"
+                        render={(text: string, record: IPatientTanHistory) =>
+                          text ? (
+                            <div dangerouslySetInnerHTML={{ __html: text }} />
+                          ) : (
+                            <span>
+                              Мэдээлэл байхгүй{" "}
+                              <Button
+                                type="text"
+                                icon={<PlusCircleOutlined />}
+                                onClick={() => {
+                                  setSelectedTanHistory(record);
+                                  setShowAddTanDescModal(true);
+                                }}
+                              />{" "}
+                            </span>
+                          )
+                        }
+                      />
+                      <Table.Column
+                        title="Тан авсан огноо"
+                        dataIndex="createdAt"
+                        key="createdAt"
+                        render={(text: string) =>
+                          dayjs(text).format("YYYY-MM-DD")
+                        }
+                      />
+                      <Table.Column
+                        title="Үйлдэлүүд"
+                        key="actions"
+                        render={(_text: any, record: IPatientTanHistory) => (
+                          <Space>
+                            <Button
+                              type="link"
+                              onClick={() => {
+                                setSelectedTanHistory(record);
+                                setShowPatientTanHistoryDetail(true);
+                              }}
+                            >
+                              <EyeOutlined /> Дэлгэрэнгүй
+                            </Button>
+                          </Space>
+                        )}
+                      />
+                    </Table>
+                  </Panel>
+                )
+              )}
+            </Collapse>
+            {/* <Table
               columns={columns}
               dataSource={modifiedData}
               rowKey="rowId"
@@ -161,8 +241,8 @@ function PatientTanHistories() {
                 emptyText: "Өгөгдөл байхгүй!",
               }}
               scroll={{ x: "fit-content" }}
-            />
-            <Flex
+            /> */}
+            {/* <Flex
               justify="flex-end"
               align="center"
               style={{ paddingTop: "20px" }}
@@ -175,17 +255,23 @@ function PatientTanHistories() {
                 // showSizeChanger
                 pageSizeOptions={["10", "100"]}
               />
-            </Flex>
+            </Flex> */}
             <PatientTanHistoryDetailModal
               open={showPatientTanHistoryDetail}
               setOpen={setShowPatientTanHistoryDetail}
               tan={selectedTanHistory!}
+            />
+            <PatientTanHistoryAddDescModal
+              open={showAddTanDescModal}
+              setOpen={setShowAddTanDescModal}
+              tanHistory={selectedTanHistory!}
             />
           </Flex>
         )}
       </HandleQueryState>
     );
   }
+  // return <div>{displayJson(patientTanHistoriesRes)}</div>;
   return <Alert message="Өгөгдөл байхгүй!" type="info" />;
 }
 

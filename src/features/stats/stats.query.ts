@@ -26,7 +26,6 @@ export const usePatientByMonth = ({ year, month }: IYearMonth) => {
       return res;
     },
     enabled: !!year && !!month,
-    staleTime: 60000,
   });
 };
 
@@ -37,6 +36,5 @@ export const usePatientLastWeek = () => {
       const res = statsService.getPatientLastWeek();
       return res;
     },
-    staleTime: 60000,
   });
 };

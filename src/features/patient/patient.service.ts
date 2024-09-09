@@ -6,6 +6,7 @@ import {
   IPatient,
   IPatientDiagnosesResponse,
   IPatientTanHistory,
+  IPatientTanHistoryGrouped,
 } from "./_types";
 import { fetchApi } from "@/common/fetch/fetchCrud";
 import { generateQuery } from "@/common/fetch/queryGenerator";
@@ -109,7 +110,7 @@ export const patientService = {
   ) => {
     const queryParams = generateQuery(payload);
 
-    const res = await fetchApi.get<IPatientTanHistory[]>({
+    const res = await fetchApi.get<IPatientTanHistoryGrouped>({
       url: `/tanHistory/patient/${payload?.id}` + queryParams,
     });
     if ("paginate" in res) return res;
@@ -126,6 +127,17 @@ export const patientService = {
     });
     return res;
   },
+  updatePatientTanHistory: async (
+    id: number,
+    data: Partial<ICreatePatientTanHistory>
+  ) => {
+    const res = await fetchApi.put<IPatient>({
+      url: `/tanHistory/${id}`,
+      data: data as IPatient,
+    });
+    return res;
+  },
+
   getPatientDiagnoseHistories: async (
     payload: TListReq & { id: number; filter?: IFilter }
   ) => {
