@@ -2,13 +2,13 @@
 import { NextPage } from "next";
 import React from "react";
 import PatientDetail from "@/features/patient/Patient.detail";
-
-const PatientDetailPage: NextPage = ({ params }: any) => {
-  const { id } = params;
-
+import { useParams } from "next/navigation";
+const PatientDetailPage: NextPage = () => {
+  const params = useParams();
+  const id = params?.id;
   return (
     <div>
-      <PatientDetail id={id} />
+      <PatientDetail id={+id!} />
     </div>
   );
 };
