@@ -77,6 +77,10 @@ function PatientTanHistories() {
     items: { doSearch: false, searchText: "", searchedColumn: "" },
   });
 
+  if (typeof window === "undefined") {
+    return null;
+  }
+
   if (patientTanHistoriesRes?.data) {
     const modifiedData = Object.entries(patientTanHistoriesRes.data).flatMap(
       ([date, records]) =>
@@ -86,6 +90,7 @@ function PatientTanHistories() {
           createdAt: dayjs(record.createdAt).format("YYYY-MM-DD"),
         }))
     );
+
     const columns: TableColumnsType<any> = [
       {
         title: "№",

@@ -6,9 +6,14 @@ import { useParams } from "next/navigation";
 const PatientDetailPage: NextPage = () => {
   const params = useParams();
   const id = params?.id;
+
+  if (!id) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <div>
-      <PatientDetail id={+id!} />
+      <PatientDetail id={+id} />
     </div>
   );
 };
