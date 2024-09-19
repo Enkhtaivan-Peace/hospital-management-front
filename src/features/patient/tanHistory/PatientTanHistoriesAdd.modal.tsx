@@ -7,12 +7,18 @@ import { useTans } from "@/features/tan/tan.query";
 import { usePagination } from "@/common/pagination/usePaginate";
 import useSearch from "@/common/search/useSearch";
 import HandleQueryState from "@/common/cache/HandleQueryState";
-import { useCreatePatientTanHistory } from "../patient.query";
+import { useCreatePatientTanHistory, useUpdatePatient } from "../patient.query";
 import dynamic from "next/dynamic";
 import TanCreateModal from "@/features/tan/TanCreate.modal";
+import { IPatient } from "../_types";
+import dayjs from "dayjs";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 
-function PatientTanHistoryAddModal({ open, setOpen }: IModal) {
+function PatientTanHistoryAddModal({
+  open,
+  setOpen,
+  patient,
+}: IModal & { patient?: IPatient }) {
   const params = useParams();
   const patientId = +params.id;
   const [showCreateTanModal, setShowCreateTanModal] = useState(false);
@@ -39,6 +45,19 @@ function PatientTanHistoryAddModal({ open, setOpen }: IModal) {
   }
 
   const createTanHistory = useCreatePatientTanHistory({});
+  const updatePatient = useUpdatePatient({
+    id: patientId,
+    hideMsg: true,
+  });
+
+  const visitedDates = patient?.visitedDates
+    ? patient?.visitedDates?.split(",")
+    : [];
+  const date = new Date();
+  const dayJsDate = dayjs(date);
+  const todayDate = dayJsDate.format("YYYY-MM-DD");
+  const addedVDates = Array.from(new Set([...visitedDates, todayDate]));
+  const datesString = addedVDates.join(",");
 
   const handleOk = () => {
     setOpen(false);
@@ -49,6 +68,9 @@ function PatientTanHistoryAddModal({ open, setOpen }: IModal) {
         patientId,
         desc: convertedText,
       });
+    });
+    updatePatient.mutate({
+      visitedDates: datesString,
     });
   };
 

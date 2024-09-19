@@ -29,7 +29,6 @@ function PatientEditPage({ params }: { params: any }) {
 
   const cachedData: IRes<IPatient> | undefined = queryClient.getQueryData([
     "patient-detail-" + id,
-    { id },
   ]);
 
   if (!cachedData) {

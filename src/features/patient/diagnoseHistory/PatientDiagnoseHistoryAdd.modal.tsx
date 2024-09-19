@@ -21,14 +21,21 @@ import {
   useAddPatientEuropeDiagnose,
   useCreatePatientDiagnoseHistory,
   useCreatePatientTanHistory,
+  useUpdatePatient,
 } from "../patient.query";
 import dynamic from "next/dynamic";
 import { useDiagnoses } from "@/features/diagnose/diagnose.query";
 import DiagnoseEuropeCreateModal from "@/features/diagnoseEurope/DiagnoseEuropeCreate.modal";
 import EuroDiagnoseSelector from "./EuroDiagnoseSelector";
+import { IPatient } from "../_types";
+import dayjs from "dayjs";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 
-function PatientDiagnoseHistoryAddModal({ open, setOpen }: IModal) {
+function PatientDiagnoseHistoryAddModal({
+  open,
+  setOpen,
+  patient,
+}: IModal & { patient?: IPatient }) {
   const params = useParams();
   const patientId = +params.id;
   const [euroSelector, setEuroSelector] = useState(false);
@@ -73,6 +80,21 @@ function PatientDiagnoseHistoryAddModal({ open, setOpen }: IModal) {
   const createPatientEuropeDiagnose = useAddPatientEuropeDiagnose({
     hideMsg: true,
   });
+
+  const updatePatient = useUpdatePatient({
+    id: patientId,
+    hideMsg: true,
+  });
+
+  const visitedDates = patient?.visitedDates
+    ? patient?.visitedDates?.split(",")
+    : [];
+  const date = new Date();
+  const dayJsDate = dayjs(date);
+  const todayDate = dayJsDate.format("YYYY-MM-DD");
+  const addedVDates = Array.from(new Set([...visitedDates, todayDate]));
+  const datesString = addedVDates.join(",");
+
   const handleOk = () => {
     setOpen(false);
     createPatientDiagnoseHistory.mutate({
@@ -84,6 +106,10 @@ function PatientDiagnoseHistoryAddModal({ open, setOpen }: IModal) {
     createPatientDiagnose.mutate({
       patientId,
       diagnoseId: selectedDiagnoseId,
+    });
+
+    updatePatient.mutate({
+      visitedDates: datesString,
     });
 
     if (selectedDiagnoseEuroId) {

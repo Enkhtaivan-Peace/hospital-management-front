@@ -88,9 +88,16 @@ const PatientsTable = ({
         title: "Овог нэр",
         dataIndex: "name",
         key: "name",
-        width: 200,
+        width: 250,
 
         ...getColumnSearchProps("name"),
+        render: (text: string, record: IPatient) => {
+          return (
+            <span className={record.visitedDates == null ? "success-row" : ""}>
+              {text}
+            </span>
+          );
+        },
       },
       {
         title: "Регистрийн дугаар",
@@ -103,7 +110,7 @@ const PatientsTable = ({
         title: "Утас",
         dataIndex: "phone",
         key: "phone",
-        width: 180,
+        width: 120,
         ...getColumnSearchProps("phone"),
         render: (text: string) => {
           return text ?? "-";
@@ -178,6 +185,9 @@ const PatientsTable = ({
       },
     ];
 
+    const rowClassName = (record: IPatient) => {
+      return record.visitedDates == null ? "success-row" : "";
+    };
     return (
       <HandleQueryState
         data={patientsRes?.data}

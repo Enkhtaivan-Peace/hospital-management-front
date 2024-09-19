@@ -10,7 +10,6 @@ import {
 } from "./_types";
 import { useRouter } from "next/navigation";
 import { IUrlParams } from "@/common/pagination/usePaginate";
-import { useEffect, useRef } from "react";
 import useSaveScroll from "@/common/scroll/useSaveScroll";
 
 export const PATIENT_TAN_HISTORIES_CACHE = "patient-tan-histories";
@@ -40,7 +39,7 @@ export const usePatients = (props: {
 
 export const usePatientById = (id: number) => {
   return useQuery({
-    queryKey: [`patient-detail-${id}`, { id }],
+    queryKey: [`patient-detail-${id}`],
     queryFn: async () => {
       const res = await patientService.fetchPatientById(id);
       return res;
@@ -74,6 +73,7 @@ export const useUpdatePatient = ({
   isListFetch,
   callback,
   msg,
+  hideMsg,
 }: {
   id: number;
   isReFetch?: boolean;
@@ -82,6 +82,7 @@ export const useUpdatePatient = ({
     successMsg?: string;
     type?: "warning" | "success" | "error" | "info";
   };
+  hideMsg?: boolean;
   callback?: () => void;
 }) => {
   const queryClient = useQueryClient();
@@ -92,14 +93,17 @@ export const useUpdatePatient = ({
     onSuccess: () => {
       const messageText =
         msg?.successMsg ?? "Үйлчлүүлэгч амжилттай шинэчлэгдлээ!";
-      if (msg?.type === "success") {
-        message.success(messageText);
-      } else if (msg?.type === "warning") {
-        message.warning(messageText);
+
+      if (!hideMsg) {
+        if (msg?.type === "success") {
+          message.success(messageText);
+        } else if (msg?.type === "warning") {
+          message.warning(messageText);
+        }
       }
       isReFetch &&
         queryClient.invalidateQueries({
-          queryKey: [`patient-detail-${id}`, { id }],
+          queryKey: [`patient-detail-${id}`],
         });
 
       isListFetch &&

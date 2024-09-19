@@ -263,10 +263,12 @@ function PatientDetail({
       <PatientTanHistoriesAddModal
         open={openTanHistoriesCreate}
         setOpen={setOpenTanHistoriesCreate}
+        patient={patient}
       />
       <PatientDiagnoseHistoryAddModal
         open={openDiagnoseHistoryCreate}
         setOpen={setOpenDiagnoseHistoryCreate}
+        patient={patient}
       />
     </HandleQueryState>
   );
