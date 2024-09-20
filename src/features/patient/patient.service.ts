@@ -160,4 +160,19 @@ export const patientService = {
     });
     return res;
   },
+
+  getPatientsMonthByMonth: async (payload: { min: string; max: string }) => {
+    const { min, max } = payload;
+    const res = await fetchApi.get<any>({
+      url: PATIENTS_URL + `/byMonth?min=${min}&max=${max}`,
+    });
+    return res;
+  },
+  getPatientsMonthByDay: async (payload: { date: string }) => {
+    const { date } = payload;
+    const res = await fetchApi.get<any>({
+      url: PATIENTS_URL + `/byMonthByDay?date=${date}`,
+    });
+    return res;
+  },
 };

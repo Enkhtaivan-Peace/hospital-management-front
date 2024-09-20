@@ -21,9 +21,9 @@ function Aside() {
           <Menu.Item key="1">
             <Link href="/admin/patients">Жагсаалт</Link>
           </Menu.Item>
-          {/* <Menu.Item key="2">
-            <Link href="/admin/patients/history">Түүх</Link>
-          </Menu.Item> */}
+          <Menu.Item key="2">
+            <Link href="/admin/patients/report">Тайлан</Link>
+          </Menu.Item>
         </Menu.SubMenu>
         <Menu.SubMenu key="sub3" icon={<MedicineBoxOutlined />} title="Онош">
           <Menu.Item key="3">

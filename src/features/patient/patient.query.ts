@@ -333,3 +333,14 @@ export const useCreatePatientDiagnoseHistory = ({
     },
   });
 };
+
+export const usePatientsMonthByDays = (payload: { date: string }) => {
+  const { date } = payload;
+  return useQuery({
+    queryKey: ["patients-month-by-days", date],
+    queryFn: async () => {
+      const res = patientService.getPatientsMonthByDay({ date });
+      return res;
+    },
+  });
+};
