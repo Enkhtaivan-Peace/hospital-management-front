@@ -1,12 +1,12 @@
 "use client";
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import Chart from "react-apexcharts";
+import dynamic from "next/dynamic";
+const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 import { patientService } from "@/features/patient/patient.service";
 import { DatePicker, DatePickerProps, Flex } from "antd";
 import { Typography } from "antd";
 import dayjs from "dayjs";
-import { IPatientReportChart } from "./MonthByDay";
 
 const { Text, Title } = Typography;
 interface IPatientsMonthByMonth {
@@ -28,7 +28,7 @@ const MonthByMonth: React.FC = () => {
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["patientsByMonth", dateRange],
+    queryKey: ["total-patients-by-Month", dateRange],
     queryFn: () =>
       patientService.getPatientsMonthByMonth({
         min: dateRange.minDate || "2023-01-01",
@@ -72,7 +72,7 @@ const MonthByMonth: React.FC = () => {
 
   const series = [
     {
-      name: "шинээр бүртгүүлсэн үйлчлүүлэгч",
+      name: "нийт бүртгүүлсэн үйлчлүүлэгч",
       data: counts,
     },
   ];
@@ -97,7 +97,9 @@ const MonthByMonth: React.FC = () => {
 
   return (
     <Flex gap={10} vertical>
-      <Title level={5}>Тухайн огноо хоорондох сар бүрийн график:</Title>
+      <Title level={5}>
+        Тухайн огноо хоорондох сар бүрийн график: ( нийт үйлчлүүлсэн )
+      </Title>
       <Flex gap={10}>
         <Flex align="center" gap={10}>
           Эхлэх огноо: <DatePicker onChange={onChangeMinDate} />

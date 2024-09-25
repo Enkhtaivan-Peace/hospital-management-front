@@ -1,11 +1,11 @@
 "use client";
 import React, { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import Chart from "react-apexcharts";
-import { patientService } from "@/features/patient/patient.service";
+import dynamic from "next/dynamic";
+const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 import { DatePicker, DatePickerProps, Flex } from "antd";
 import { Typography } from "antd";
 import dayjs from "dayjs";
+import { useServicesMonthByMonth } from "@/features/hospitalService/hospitalService.query";
 
 const { Text, Title } = Typography;
 interface IPatientsMonthByMonth {
@@ -13,11 +13,13 @@ interface IPatientsMonthByMonth {
   count: number;
 }
 
+export interface IDateRange {
+  minDate: string | null;
+  maxDate: string | null;
+}
+
 const MonthByMonth: React.FC = () => {
-  const [dateRange, setDateRange] = useState<{
-    minDate: string | null;
-    maxDate: string | null;
-  }>({
+  const [dateRange, setDateRange] = useState<IDateRange>({
     minDate: null,
     maxDate: null,
   });
@@ -26,15 +28,10 @@ const MonthByMonth: React.FC = () => {
     data: patientsData,
     isLoading,
     error,
-  } = useQuery({
-    queryKey: ["patientsByMonth-firstTime", dateRange],
-    queryFn: () =>
-      patientService.getPatientsMonthByMonth({
-        min: dateRange.minDate || "2023-01-01",
-        max: dateRange.maxDate || "2024-10-01",
-        firstTime: true,
-      }),
-    enabled: !!dateRange.minDate && !!dateRange.maxDate,
+  } = useServicesMonthByMonth({
+    dateRange,
+    cacheName: "new-patients-by-Month",
+    type: "firstTime",
   });
 
   const months = patientsData?.data?.map(
@@ -96,7 +93,9 @@ const MonthByMonth: React.FC = () => {
 
   return (
     <Flex gap={10} vertical>
-      <Title level={5}>Тухайн огноо хоорондох сар бүрийн график:</Title>
+      <Title level={5}>
+        Тухайн огноо хоорондох сар бүрийн график: ( шинээр үйлчлүүлсэн )
+      </Title>
       <Flex gap={10}>
         <Flex align="center" gap={10}>
           Эхлэх огноо: <DatePicker onChange={onChangeMinDate} />

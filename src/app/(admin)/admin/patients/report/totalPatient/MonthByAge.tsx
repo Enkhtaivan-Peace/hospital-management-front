@@ -42,7 +42,7 @@ const PatientsByMonthCategorizedByAge = () => {
     min: dateRange.minDate!,
     max: dateRange.maxDate!,
     firstTime: false,
-    cacheName: "patients-monthBy-age",
+    cacheName: "total-patients-month-by-age",
   });
 
   useEffect(() => {
@@ -125,7 +125,9 @@ const PatientsByMonthCategorizedByAge = () => {
 
   return (
     <div className="chart-container">
-      <Title level={5}>Тухайн огноо хооронд насны хувьд ангилсан график:</Title>
+      <Title level={5}>
+        Тухайн огноо хооронд насны хувьд ангилсан график: ( нийт үйлчлүүлсэн )
+      </Title>
       <Flex gap={10}>
         <Flex align="center" gap={10}>
           Эхлэх огноо: <DatePicker onChange={onChangeMinDate} />

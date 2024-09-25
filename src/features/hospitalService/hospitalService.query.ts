@@ -2,9 +2,10 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { hService_Service } from "./hospitalService.service";
 import { message } from "antd";
-import { IHSERVICES } from "./_types";
+import { IHSERVICES, TSERVICE_TYPE } from "./_types";
 import { useRouter } from "next/navigation";
 import { IUrlParams } from "@/common/pagination/usePaginate";
+import { IDateRange } from "@/app/(admin)/admin/patients/report/newPatient/MonthByMonth";
 
 export const H_SERVICES_CACHE_NAME = "h_services";
 export const H_SERVICES_DETAIL_CACHE_NAME = "h_service_detail";
@@ -130,5 +131,59 @@ export const useDeleteHospitalService = (id: number) => {
     onError: (err: any) => {
       message.error(err.message || "Шинжилгээ устгахад алдаа гарлаа!");
     },
+  });
+};
+
+export const useServicesMonthByDays = (payload: {
+  date: string;
+  type?: TSERVICE_TYPE;
+  cacheName: string;
+}) => {
+  const { date, type, cacheName } = payload;
+  return useQuery({
+    queryKey: [cacheName, date],
+    queryFn: async () => {
+      const res = hService_Service.get_H_Services_MonthByDay({ date, type });
+      return res;
+    },
+  });
+};
+
+export const useServicesMonthByAge = (payload: {
+  min: string;
+  max: string;
+  type: TSERVICE_TYPE;
+  cacheName: string;
+}) => {
+  const { min, max, type, cacheName } = payload;
+  return useQuery({
+    queryKey: [cacheName, min, max],
+    queryFn: async () => {
+      const res = hService_Service.getH_Services_MonthByAge({
+        min,
+        max,
+        type,
+      });
+      return res;
+    },
+    enabled: !!min && !!max,
+  });
+};
+
+export const useServicesMonthByMonth = (payload: {
+  type: TSERVICE_TYPE;
+  cacheName: string;
+  dateRange: IDateRange;
+}) => {
+  const { type, cacheName, dateRange } = payload;
+  return useQuery({
+    queryKey: [cacheName, dateRange],
+    queryFn: () =>
+      hService_Service.getServicesMonthByMonth({
+        min: dateRange.minDate || "2023-01-01",
+        max: dateRange.maxDate || "2024-10-01",
+        type,
+      }),
+    enabled: !!dateRange.minDate && !!dateRange.maxDate,
   });
 };

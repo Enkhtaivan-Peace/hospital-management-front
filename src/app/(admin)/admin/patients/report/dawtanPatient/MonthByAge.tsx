@@ -6,6 +6,7 @@ import { usePatientsMonthByAge } from "@/features/patient/patient.query";
 import { ApexOptions } from "apexcharts"; // Import ApexOptions for typing
 import dayjs from "dayjs";
 import { IPatientReportChart } from "./MonthByDay";
+import { useServicesMonthByAge } from "@/features/hospitalService/hospitalService.query";
 
 const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 const { Text, Title } = Typography;
@@ -36,14 +37,26 @@ const PatientsByMonthCategorizedByAge = ({
     maxDate: null,
   });
 
+  // const {
+  //   data: patientsData,
+  //   isLoading,
+  //   error,
+  // } = usePatientsMonthByAge({
+  //   min: dateRange.minDate!,
+  //   max: dateRange.maxDate!,
+  //   firstTime: firstTime ?? false,
+  //   cacheName: "patients-by-month-by-age",
+  // });
+
   const {
     data: patientsData,
     isLoading,
     error,
-  } = usePatientsMonthByAge({
+  } = useServicesMonthByAge({
     min: dateRange.minDate!,
     max: dateRange.maxDate!,
-    firstTime: firstTime ?? false,
+    type: "reTime",
+    cacheName: "dawtan-patient-month-by-age",
   });
 
   useEffect(() => {
@@ -126,7 +139,9 @@ const PatientsByMonthCategorizedByAge = ({
 
   return (
     <div className="chart-container">
-      <Title level={5}>Тухайн огноо хооронд насны хувьд ангилсан график:</Title>
+      <Title level={5}>
+        Тухайн огноо хооронд насны хувьд ангилсан график: ( давтан үйлчлүүлсэн )
+      </Title>
       <Flex gap={10}>
         <Flex align="center" gap={10}>
           Эхлэх огноо: <DatePicker onChange={onChangeMinDate} />

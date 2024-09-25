@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { usePatientsMonthByDays } from "@/features/patient/patient.query";
 const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 import dayjs from "dayjs";
+import { useServicesMonthByDays } from "@/features/hospitalService/hospitalService.query";
 const { Title } = Typography;
 
 interface PatientData {
@@ -16,12 +17,14 @@ export interface IPatientReportChart {
   firstTime?: boolean;
 }
 
-const PatientsMonthByDay = ({ firstTime }: IPatientReportChart) => {
+const PatientsMonthByDay = () => {
   const [date, setDate] = useState(dayjs(new Date()).format("YYYY-MM-DD"));
-  const { data, isError } = usePatientsMonthByDays({
+  const { data, isError } = useServicesMonthByDays({
     date,
-    firstTime: firstTime ?? false,
+    type: "reTime",
+    cacheName: "dawtan-patients-by-month-by-day",
   });
+
   const dates = data?.data?.map((entry: PatientData) => entry.date);
   const counts = data?.data?.map((entry: PatientData) => entry.count);
 
@@ -54,7 +57,7 @@ const PatientsMonthByDay = ({ firstTime }: IPatientReportChart) => {
   // Series data for the chart
   const series = [
     {
-      name: "шинээр бүртгүүлсэн үйлчлүүлэгч",
+      name: "давтан үйлчлүүлсэн",
       data: counts,
     },
   ];
@@ -65,7 +68,9 @@ const PatientsMonthByDay = ({ firstTime }: IPatientReportChart) => {
   };
   return (
     <div className="chart-container">
-      <Title level={5}>Тухайн сарын өдөр бүрийн график:</Title>
+      <Title level={5}>
+        Тухайн сарын өдөр бүрийн график: ( давтан үйлчлүүлсэн )
+      </Title>
       <DatePicker
         picker="month" // Month picker
         onChange={onMonthChange} // Handle month change

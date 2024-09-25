@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import MonthByMonth from "./newPatient/MonthByMonth";
 import PatientsMonthByDay from "./newPatient/MonthByDay";

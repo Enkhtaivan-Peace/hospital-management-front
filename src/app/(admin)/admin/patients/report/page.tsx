@@ -1,37 +1,51 @@
 "use client";
-import React, { useState } from "react";
-import MonthByMonth from "./newPatient/MonthByMonth";
-import PatientsMonthByDay from "./newPatient/MonthByDay";
-import { ConfigProviderProps, Radio, RadioChangeEvent, Tabs } from "antd";
+import React, { useEffect, useState } from "react";
+import { Tabs } from "antd";
 import PReportNewPatients from "./PReport.newPatients";
 import PReportTotalPatients from "./PReport.totalPatients";
-import PReportDetailPatients from "./PReport.detailPatients";
+import PReportDetailPatients from "./PReport.dawtanPatients";
+import PReportUzleg from "./PReportUzleg";
 
 interface TabItem {
   label: string;
-  key: string; // Use string type for keys
-  children: React.ReactNode; // Children can be React nodes
+  key: string;
+  children: React.ReactNode;
 }
 
-const tabItems: TabItem[] = [
-  {
-    label: `Шинээр үйлчлүүлсэн`,
-    key: `a-${Math.floor(Math.random() * 101)}`,
-    children: <PReportNewPatients />,
-  },
-  {
-    label: `Давтан үйлчлүүлсэн`,
-    key: `b-${Math.floor(Math.random() * 101)}`,
-    children: <PReportDetailPatients />,
-  },
-  {
-    label: `Нийт үйлчлүүлэгч`,
-    key: `c-${Math.floor(Math.random() * 101)}`,
-    children: <PReportTotalPatients />,
-  },
-];
-
 function PatientsReportsPage() {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    // Ensures the component renders only on the client side
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return null; // Avoid rendering on the server
+  }
+
+  const tabItems: TabItem[] = [
+    {
+      label: `Үзлэгийн тайлан`,
+      key: `tailan-1}`,
+      children: <PReportUzleg />,
+    },
+    {
+      label: `Шинээр үйлчлүүлсэн`,
+      key: `tailan-2`,
+      children: <PReportNewPatients />,
+    },
+    {
+      label: `Давтан үйлчлүүлсэн`,
+      key: `tailan-3`,
+      children: <PReportDetailPatients />,
+    },
+    {
+      label: `Нийт үйлчлүүлэгч`,
+      key: `tailan-4`,
+      children: <PReportTotalPatients />,
+    },
+  ];
   return (
     <div>
       <Tabs defaultActiveKey="1" type="card" size={"small"} items={tabItems} />

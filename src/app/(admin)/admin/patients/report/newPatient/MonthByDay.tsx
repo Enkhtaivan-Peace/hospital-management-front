@@ -2,9 +2,9 @@
 import { DatePicker, DatePickerProps, Typography } from "antd";
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
-import { usePatientsMonthByDays } from "@/features/patient/patient.query";
 const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 import dayjs from "dayjs";
+import { useServicesMonthByDays } from "@/features/hospitalService/hospitalService.query";
 const { Title } = Typography;
 
 interface PatientData {
@@ -14,10 +14,10 @@ interface PatientData {
 
 const PatientsMonthByDay = () => {
   const [date, setDate] = useState(dayjs(new Date()).format("YYYY-MM-DD"));
-  const { data, isError } = usePatientsMonthByDays({
+  const { data, isError } = useServicesMonthByDays({
     date,
-    firstTime: true,
-    cacheName: "patients-month-by-days-firstTime",
+    type: "firstTime",
+    cacheName: "patients-monthBy-days",
   });
   const dates = data?.data?.map((entry: PatientData) => entry.date);
   const counts = data?.data?.map((entry: PatientData) => entry.count);
@@ -62,7 +62,9 @@ const PatientsMonthByDay = () => {
   };
   return (
     <div className="chart-container">
-      <Title level={5}>Тухайн сарын өдөр бүрийн график:</Title>
+      <Title level={5}>
+        Тухайн сарын өдөр бүрийн график: ( шинээр үйлчлүүлсэн )
+      </Title>
       <DatePicker
         picker="month" // Month picker
         onChange={onMonthChange} // Handle month change

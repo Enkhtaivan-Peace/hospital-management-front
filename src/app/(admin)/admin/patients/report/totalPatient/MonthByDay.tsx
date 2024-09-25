@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { usePatientsMonthByDays } from "@/features/patient/patient.query";
 const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 import dayjs from "dayjs";
+
 const { Title } = Typography;
 
 interface PatientData {
@@ -21,8 +22,9 @@ const PatientsMonthByDay = () => {
   const { data, isError } = usePatientsMonthByDays({
     date,
     firstTime: false,
-    cacheName: "patients-monthBy-days",
+    cacheName: "total-patients-month-by-days",
   });
+
   const dates = data?.data?.map((entry: PatientData) => entry.date);
   const counts = data?.data?.map((entry: PatientData) => entry.count);
 
@@ -55,7 +57,7 @@ const PatientsMonthByDay = () => {
   // Series data for the chart
   const series = [
     {
-      name: "шинээр бүртгүүлсэн үйлчлүүлэгч",
+      name: "нийт бүртгүүлсэн",
       data: counts,
     },
   ];
@@ -66,7 +68,9 @@ const PatientsMonthByDay = () => {
   };
   return (
     <div className="chart-container">
-      <Title level={5}>Тухайн сарын өдөр бүрийн график:</Title>
+      <Title level={5}>
+        Тухайн сарын өдөр бүрийн график: ( нийт үйлчлүүлсэн )
+      </Title>
       <DatePicker
         picker="month" // Month picker
         onChange={onMonthChange} // Handle month change

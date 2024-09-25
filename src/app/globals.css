@@ -65,3 +65,11 @@ body {
 .success-row {
   background-color: rgba(22, 117, 25, 0.473); /* Light green background */
 }
+
+.table-bordered .ant-table-cell {
+  border: 1px solid #d9d9d9; /* Change the color as needed */
+}
+
+.table-bordered .ant-table-header .ant-table-cell {
+  border-bottom: 2px solid #d9d9d9; /* Thicker border for header */
+}

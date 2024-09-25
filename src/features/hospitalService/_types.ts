@@ -1,7 +1,9 @@
 export interface IHSERVICES {
   id?: number;
   patientId: number;
-  type: "firstTime" | "reTime";
+  type: TSERVICE_TYPE;
   createdAt?: string;
   updatedAt?: string;
 }
+
+export type TSERVICE_TYPE = "firstTime" | "reTime";
