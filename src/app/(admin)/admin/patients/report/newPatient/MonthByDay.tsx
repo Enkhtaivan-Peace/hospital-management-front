@@ -14,7 +14,11 @@ interface PatientData {
 
 const PatientsMonthByDay = () => {
   const [date, setDate] = useState(dayjs(new Date()).format("YYYY-MM-DD"));
-  const { data, isError } = usePatientsMonthByDays({ date });
+  const { data, isError } = usePatientsMonthByDays({
+    date,
+    firstTime: true,
+    cacheName: "patients-month-by-days-firstTime",
+  });
   const dates = data?.data?.map((entry: PatientData) => entry.date);
   const counts = data?.data?.map((entry: PatientData) => entry.count);
 

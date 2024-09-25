@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { usePatientById } from "@/features/patient/patient.query";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button, Card, Divider, Flex, Table, Typography } from "antd";
@@ -20,6 +20,7 @@ import PatientTanHistoryAddModal from "./tanHistory/PatientTanHistoryAdd.modal";
 import PatientDiagnoseHistory from "./diagnoseHistory/PatientDiagnoseHistory";
 import PatientDiagnoseHistoryAddModal from "./diagnoseHistory/PatientDiagnoseHistoryAdd.modal";
 import PatientTanHistoriesAddModal from "./tanHistory/PatientTanHistoriesAdd.modal";
+import { useQueryClient } from "@tanstack/react-query";
 
 const { Title } = Typography;
 function PatientDetail({
@@ -34,6 +35,11 @@ function PatientDetail({
   const router = useRouter();
   const searchParams = useSearchParams();
   const from = searchParams.get("from");
+  // const queryClient = useQueryClient();
+  // const patientDetailCache: any = queryClient.getQueryData([
+  //   `patient-detail-${id}`,
+  // ]);
+  // const [cacheData, setCacheData] = useState(patientDetailCache);
 
   const { data, error, isLoading, isError } = usePatientById(id);
   const patient = data?.data;

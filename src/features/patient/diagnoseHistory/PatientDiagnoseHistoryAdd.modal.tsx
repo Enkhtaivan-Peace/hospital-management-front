@@ -8,7 +8,7 @@ import {
   MenuProps,
   Dropdown,
 } from "antd";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import DiagnoseCreateModal, {
   IModal,
 } from "../../diagnose/DiagnoseCreate.modal";
@@ -21,6 +21,7 @@ import {
   useAddPatientEuropeDiagnose,
   useCreatePatientDiagnoseHistory,
   useCreatePatientTanHistory,
+  usePatientById,
   useUpdatePatient,
 } from "../patient.query";
 import dynamic from "next/dynamic";
@@ -29,7 +30,9 @@ import DiagnoseEuropeCreateModal from "@/features/diagnoseEurope/DiagnoseEuropeC
 import EuroDiagnoseSelector from "./EuroDiagnoseSelector";
 import { IPatient } from "../_types";
 import dayjs from "dayjs";
+import { useCreateHospitalService } from "@/features/hospitalService/hospitalService.query";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
+import { useQueryClient } from "@tanstack/react-query";
 
 function PatientDiagnoseHistoryAddModal({
   open,
@@ -38,6 +41,7 @@ function PatientDiagnoseHistoryAddModal({
 }: IModal & { patient?: IPatient }) {
   const params = useParams();
   const patientId = +params.id;
+
   const [euroSelector, setEuroSelector] = useState(false);
   const [showCreateDiagnoseModal, setShowCreateDiagnoseModal] = useState(false);
   const [showCreateEuroDiagnoseModal, setShowCreateEuroDiagnoseModal] =
@@ -84,7 +88,10 @@ function PatientDiagnoseHistoryAddModal({
   const updatePatient = useUpdatePatient({
     id: patientId,
     hideMsg: true,
+    isReFetch: true,
   });
+
+  const createHospitalService = useCreateHospitalService();
 
   const visitedDates = patient?.visitedDates
     ? patient?.visitedDates?.split(",")
@@ -96,7 +103,7 @@ function PatientDiagnoseHistoryAddModal({
   const datesString = addedVDates.join(",");
 
   const handleOk = () => {
-    setOpen(false);
+    const isTodayIncluded = visitedDates.includes(todayDate);
     createPatientDiagnoseHistory.mutate({
       diagnoseId: selectedDiagnoseId,
       diagnoseEuropeId: selectedDiagnoseEuroId!,
@@ -118,6 +125,14 @@ function PatientDiagnoseHistoryAddModal({
         diagnoseEuropeId: +selectedDiagnoseEuroId!,
       });
     }
+    //үйлчлүүлэгч нь өдөрт 1 удаа л үйлчилгээ авдаг
+    if (!isTodayIncluded) {
+      createHospitalService.mutate({
+        patientId,
+        type: "reTime",
+      });
+    }
+    setOpen(false);
   };
 
   const handleCancel = () => {

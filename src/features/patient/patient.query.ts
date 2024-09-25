@@ -334,13 +334,34 @@ export const useCreatePatientDiagnoseHistory = ({
   });
 };
 
-export const usePatientsMonthByDays = (payload: { date: string }) => {
-  const { date } = payload;
+export const usePatientsMonthByDays = (payload: {
+  date: string;
+  firstTime: boolean;
+  cacheName: string;
+}) => {
+  const { date, firstTime, cacheName } = payload;
   return useQuery({
-    queryKey: ["patients-month-by-days", date],
+    queryKey: [cacheName, date],
     queryFn: async () => {
-      const res = patientService.getPatientsMonthByDay({ date });
+      const res = patientService.getPatientsMonthByDay({ date, firstTime });
       return res;
     },
+  });
+};
+
+export const usePatientsMonthByAge = (payload: {
+  min: string;
+  max: string;
+  firstTime: boolean;
+  cacheName: string;
+}) => {
+  const { min, max, firstTime, cacheName } = payload;
+  return useQuery({
+    queryKey: [cacheName, min, max],
+    queryFn: async () => {
+      const res = patientService.getPatientsMonthByAge({ min, max, firstTime });
+      return res;
+    },
+    enabled: !!min && !!max,
   });
 };

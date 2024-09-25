@@ -12,6 +12,7 @@ import dynamic from "next/dynamic";
 import TanCreateModal from "@/features/tan/TanCreate.modal";
 import { IPatient } from "../_types";
 import dayjs from "dayjs";
+import { useCreateHospitalService } from "@/features/hospitalService/hospitalService.query";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 
 function PatientTanHistoryAddModal({
@@ -48,7 +49,9 @@ function PatientTanHistoryAddModal({
   const updatePatient = useUpdatePatient({
     id: patientId,
     hideMsg: true,
+    isReFetch: true,
   });
+  const createHospitalService = useCreateHospitalService();
 
   const visitedDates = patient?.visitedDates
     ? patient?.visitedDates?.split(",")
@@ -60,7 +63,6 @@ function PatientTanHistoryAddModal({
   const datesString = addedVDates.join(",");
 
   const handleOk = () => {
-    setOpen(false);
     // Send multiple tan IDs to the mutation
     selectedTanIds.forEach((tanId) => {
       createTanHistory.mutate({
@@ -72,6 +74,14 @@ function PatientTanHistoryAddModal({
     updatePatient.mutate({
       visitedDates: datesString,
     });
+    const isTodayIncluded = visitedDates.includes(todayDate);
+    if (!isTodayIncluded) {
+      createHospitalService.mutate({
+        patientId,
+        type: "reTime",
+      });
+    }
+    setOpen(false);
   };
 
   const handleCancel = () => {

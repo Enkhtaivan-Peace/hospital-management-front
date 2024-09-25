@@ -6,6 +6,7 @@ import { patientService } from "@/features/patient/patient.service";
 import { DatePicker, DatePickerProps, Flex } from "antd";
 import { Typography } from "antd";
 import dayjs from "dayjs";
+import { IPatientReportChart } from "./MonthByDay";
 
 const { Text, Title } = Typography;
 interface IPatientsMonthByMonth {
@@ -13,7 +14,7 @@ interface IPatientsMonthByMonth {
   count: number;
 }
 
-const MonthByMonth: React.FC = () => {
+const MonthByMonth: React.FC = ({ firstTime }: IPatientReportChart) => {
   const [dateRange, setDateRange] = useState<{
     minDate: string | null;
     maxDate: string | null;
@@ -32,6 +33,7 @@ const MonthByMonth: React.FC = () => {
       patientService.getPatientsMonthByMonth({
         min: dateRange.minDate || "2023-01-01",
         max: dateRange.maxDate || "2024-10-01",
+        firstTime: firstTime ?? false,
       }),
     enabled: !!dateRange.minDate && !!dateRange.maxDate,
   });
@@ -104,8 +106,8 @@ const MonthByMonth: React.FC = () => {
           Дуусах огноо: <DatePicker onChange={onChangeMaxDate} />
         </Flex>
         {dateRange.minDate && dateRange.maxDate && (
-          <Text type="danger" className=" underline underline-offset-4">
-            {dateRange.minDate} - {dateRange.maxDate} хоорондох мэдээ
+          <Text type="danger" className=" ml-5 underline underline-offset-4">
+            {dateRange.minDate} - {dateRange.maxDate} хүртэл
           </Text>
         )}
       </Flex>

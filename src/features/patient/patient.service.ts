@@ -161,17 +161,38 @@ export const patientService = {
     return res;
   },
 
-  getPatientsMonthByMonth: async (payload: { min: string; max: string }) => {
-    const { min, max } = payload;
+  getPatientsMonthByMonth: async (payload: {
+    min: string;
+    max: string;
+    firstTime: boolean;
+  }) => {
+    const { min, max, firstTime } = payload;
     const res = await fetchApi.get<any>({
-      url: PATIENTS_URL + `/byMonth?min=${min}&max=${max}`,
+      url:
+        PATIENTS_URL + `/byMonth?min=${min}&max=${max}&firstTime=${firstTime}`,
     });
     return res;
   },
-  getPatientsMonthByDay: async (payload: { date: string }) => {
-    const { date } = payload;
+  getPatientsMonthByAge: async (payload: {
+    min: string;
+    max: string;
+    firstTime: boolean;
+  }) => {
+    const { min, max, firstTime } = payload;
     const res = await fetchApi.get<any>({
-      url: PATIENTS_URL + `/byMonthByDay?date=${date}`,
+      url:
+        PATIENTS_URL +
+        `/byMonth/categorizedByAge?min=${min}&max=${max}&firstTime=${firstTime}`,
+    });
+    return res;
+  },
+  getPatientsMonthByDay: async (payload: {
+    date: string;
+    firstTime: boolean;
+  }) => {
+    const { date, firstTime } = payload;
+    const res = await fetchApi.get<any>({
+      url: PATIENTS_URL + `/byMonthByDay?date=${date}&firstTime=${firstTime}`,
     });
     return res;
   },
