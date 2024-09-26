@@ -352,27 +352,27 @@ function PReportUzleg() {
 
     // Prepare dynamic age category labels and keys
     const ageCategories = [
-      { label: "1 нас", key: "age_1" },
-      { label: "1-4 нас", key: "age_1_4" },
-      { label: "5-9 нас", key: "age_5_9" },
-      { label: "10-14 нас", key: "age_10_14" },
-      { label: "15-19 нас", key: "age_15_19" },
-      { label: "20-24 нас", key: "age_20_24" },
-      { label: "25-29 нас", key: "age_25_29" },
-      { label: "30-34 нас", key: "age_30_34" },
-      { label: "35-39 нас", key: "age_35_39" },
-      { label: "40-44 нас", key: "age_40_44" },
-      { label: "45-49 нас", key: "age_45_49" },
-      { label: "50-54 нас", key: "age_50_54" },
-      { label: "55-59 нас", key: "age_55_59" },
-      { label: "60-64 нас", key: "age_60_64" },
-      { label: "65+ нас", key: "age_65_plus" },
+      { label: "1 нас", key: "0_1" },
+      { label: "1-4 нас", key: "1_4" },
+      { label: "5-9 нас", key: "5_9" },
+      { label: "10-14 нас", key: "10_14" },
+      { label: "15-19 нас", key: "15_19" },
+      { label: "20-24 нас", key: "20_24" },
+      { label: "25-29 нас", key: "25_29" },
+      { label: "30-34 нас", key: "30_34" },
+      { label: "35-39 нас", key: "35_39" },
+      { label: "40-44 нас", key: "40_44" },
+      { label: "45-49 нас", key: "45_49" },
+      { label: "50-54 нас", key: "50_54" },
+      { label: "55-59 нас", key: "55_59" },
+      { label: "60-64 нас", key: "60_64" },
+      { label: "65+ нас", key: "65_plus" },
     ];
 
     // Create age columns with male and female counts
     const ageColumns = ageCategories.flatMap(({ label, key }) => [
-      { label: `${label} Эр`, key: `male_${key}` }, // Male column
-      { label: `${label} Эм`, key: `female_${key}` }, // Female column
+      { label: `${label} Эр`, key: `male_age_${key}` }, // Male column
+      { label: `${label} Эм`, key: `female_age_${key}` }, // Female column
     ]);
 
     // Combine static and dynamic columns
@@ -384,13 +384,8 @@ function PReportUzleg() {
 
       // Fill age category data
       ageCategories.forEach(({ key }) => {
-        if (key === "age_1") {
-          ageData[`male_${key}`] = item[`male_age_0_1`] || 0;
-          ageData[`female_${key}`] = item[`female_age_0_1`] || 0;
-        }
-
-        ageData[`male_${key}`] = item[`male_${key}`] || 0; // Male count for the age group
-        ageData[`female_${key}`] = item[`female_${key}`] || 0; // Female count for the age group
+        ageData[`male_age_${key}`] = item[`male_age_${key}`] || 0; // Male count for the age group
+        ageData[`female_age_${key}`] = item[`female_age_${key}`] || 0; // Female count for the age group
       });
 
       return {
@@ -449,13 +444,13 @@ function PReportUzleg() {
           {date.split("-")[0]} оны {date.split("-")[1]} сарын үзлэгийн тайлан
           мэдээ
         </Title>
-        {/* <Button
+        <Button
           onClick={handleExport}
           type="primary"
           style={{ marginBottom: "20px" }}
         >
           Excel файл татаж авах
-        </Button> */}
+        </Button>
         <Table
           dataSource={data?.data}
           columns={columns}
