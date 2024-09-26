@@ -1,5 +1,14 @@
 "use client";
-import { Card, Flex, InputNumber, Select, Space, FormProps } from "antd";
+import {
+  Card,
+  Flex,
+  InputNumber,
+  Select,
+  Space,
+  FormProps,
+  DatePicker,
+  DatePickerProps,
+} from "antd";
 import { NextPage } from "next";
 import React, { useState } from "react";
 import { Form, Input, Button, Switch } from "antd";
@@ -9,6 +18,9 @@ import { SaveOutlined, UndoOutlined } from "@ant-design/icons";
 import dynamic from "next/dynamic";
 import { useCreatePatient } from "@/features/patient/patient.query";
 import { capitalize } from "@/common/string/string";
+import dayjs, { Dayjs } from "dayjs";
+import { displayJson } from "@/common/utils";
+import { IPatient } from "@/features/patient/_types";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 type FieldType = {
   firstName: string;
@@ -19,6 +31,7 @@ type FieldType = {
   phone: string;
   address: string;
   desc?: string;
+  createdAt?: Dayjs;
 };
 const PatientAdd: NextPage = () => {
   const router = useRouter();
@@ -28,10 +41,12 @@ const PatientAdd: NextPage = () => {
   const [firstSelectValue, setFirstSelectValue] = useState("А");
   const [secondSelectValue, setSecondSelectValue] = useState("А");
   const [registrationNumberInput, setRegistrationNumberInput] = useState("");
+  const [date, setDate] = useState<Dayjs>();
 
   const createPatientMutation = useCreatePatient({});
 
   const onFinish: FormProps<FieldType>["onFinish"] = async (values: any) => {
+    console.log("values", values);
     const registerNumber =
       firstSelectValue + secondSelectValue + registrationNumberInput;
 
@@ -46,11 +61,12 @@ const PatientAdd: NextPage = () => {
       return;
     }
 
-    const payload = {
+    const payload: any = {
       ...values,
       name: `${capitalize(values.lastName)} ${capitalize(values.firstName)}`,
       registerNumber,
     };
+    if (date) payload["createdAt"] = date;
     createPatientMutation.mutate(payload);
   };
 
@@ -84,6 +100,11 @@ const PatientAdd: NextPage = () => {
       event.preventDefault(); // Prevent default behavior if a matching alphabet is found
       handleSelectChange(alphabetOption.value, selectNumber);
     }
+  };
+
+  const onChangeDate: DatePickerProps["onChange"] = (date, dateString) => {
+    // const formattedDate = date ? dayjs(date).format("YYYY-MM-DD") : "";
+    setDate(date);
   };
 
   return (
@@ -185,6 +206,9 @@ const PatientAdd: NextPage = () => {
             value={convertedText}
             onChange={setConvertedText}
           />
+        </Form.Item>
+        <Form.Item<FieldType> label="Бүртгэсэн огноо" name="createdAt">
+          <DatePicker onChange={onChangeDate} />
         </Form.Item>
 
         <Flex gap={"small"} justify="end">

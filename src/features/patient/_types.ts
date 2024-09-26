@@ -11,7 +11,7 @@ export interface IPatient {
   gender: boolean;
   desc: string;
   isInControl: boolean;
-  visitedDates:string;
+  visitedDates: string;
   createdAt: string;
   updatedAt: string;
   deletionDate: string | null;

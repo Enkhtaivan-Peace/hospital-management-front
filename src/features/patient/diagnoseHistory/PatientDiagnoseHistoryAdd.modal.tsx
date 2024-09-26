@@ -7,6 +7,8 @@ import {
   Flex,
   MenuProps,
   Dropdown,
+  DatePickerProps,
+  DatePicker,
 } from "antd";
 import React, { useEffect, useState } from "react";
 import DiagnoseCreateModal, {
@@ -29,7 +31,7 @@ import { useDiagnoses } from "@/features/diagnose/diagnose.query";
 import DiagnoseEuropeCreateModal from "@/features/diagnoseEurope/DiagnoseEuropeCreate.modal";
 import EuroDiagnoseSelector from "./EuroDiagnoseSelector";
 import { IPatient } from "../_types";
-import dayjs from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 import { useCreateHospitalService } from "@/features/hospitalService/hospitalService.query";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 import { useQueryClient } from "@tanstack/react-query";
@@ -46,11 +48,14 @@ function PatientDiagnoseHistoryAddModal({
   const [showCreateDiagnoseModal, setShowCreateDiagnoseModal] = useState(false);
   const [showCreateEuroDiagnoseModal, setShowCreateEuroDiagnoseModal] =
     useState(false);
-  const [selectedDiagnoseId, setSelectedDiagnoseId] = useState<number>(0);
+  const [selectedDiagnoseId, setSelectedDiagnoseId] = useState<number | null>(
+    null
+  );
   const [selectedDiagnoseEuroId, setSelectedDiagnoseEuroId] = useState<
     number | undefined
   >(1);
   const [convertedText, setConvertedText] = useState("");
+  const [createdAt, setCreatedAt] = useState<Dayjs | null>(null);
 
   const { search, page, limit, urlParams, createPageURL } = usePagination();
   const {
@@ -93,26 +98,35 @@ function PatientDiagnoseHistoryAddModal({
 
   const createHospitalService = useCreateHospitalService();
 
+  const createdAtDate = createdAt?.format("YYYY-MM-DD");
   const visitedDates = patient?.visitedDates
     ? patient?.visitedDates?.split(",")
     : [];
   const date = new Date();
   const dayJsDate = dayjs(date);
   const todayDate = dayJsDate.format("YYYY-MM-DD");
-  const addedVDates = Array.from(new Set([...visitedDates, todayDate]));
+  const addedVDates = Array.from(
+    new Set([...visitedDates, createdAtDate || todayDate])
+  );
   const datesString = addedVDates.join(",");
 
   const handleOk = () => {
-    const isTodayIncluded = visitedDates.includes(todayDate);
+    if (!selectedDiagnoseId) return;
+
+    const isTodayIncluded = visitedDates.includes(createdAtDate || todayDate);
+
     createPatientDiagnoseHistory.mutate({
-      diagnoseId: selectedDiagnoseId,
+      diagnoseId: selectedDiagnoseId!,
       diagnoseEuropeId: selectedDiagnoseEuroId!,
       patientId,
       desc: convertedText,
+      ...(createdAt && { createdAt }),
     });
+
     createPatientDiagnose.mutate({
       patientId,
-      diagnoseId: selectedDiagnoseId,
+      diagnoseId: selectedDiagnoseId!,
+      ...(createdAt && { createdAt }),
     });
 
     updatePatient.mutate({
@@ -123,6 +137,7 @@ function PatientDiagnoseHistoryAddModal({
       createPatientEuropeDiagnose.mutate({
         patientId,
         diagnoseEuropeId: +selectedDiagnoseEuroId!,
+        ...(createdAt && { createdAt }),
       });
     }
     //үйлчлүүлэгч нь өдөрт 1 удаа л үйлчилгээ авдаг
@@ -130,12 +145,15 @@ function PatientDiagnoseHistoryAddModal({
       createHospitalService.mutate({
         patientId,
         type: "reTime",
+        ...(createdAt && { createdAt }),
       });
     }
+    clearStates();
     setOpen(false);
   };
 
   const handleCancel = () => {
+    clearStates();
     setOpen(false);
   };
 
@@ -145,6 +163,16 @@ function PatientDiagnoseHistoryAddModal({
 
   const onSearch = (value: string) => {
     console.log("search:", value);
+  };
+
+  const onChangeDate: DatePickerProps["onChange"] = (date, dateString) => {
+    // const formattedDate = date ? dayjs(date).format("YYYY-MM-DD") : "";
+    setCreatedAt(date);
+  };
+
+  const clearStates = () => {
+    setCreatedAt(null);
+    setConvertedText("");
   };
 
   const items: MenuProps["items"] = [
@@ -220,6 +248,9 @@ function PatientDiagnoseHistoryAddModal({
             value={convertedText}
             onChange={setConvertedText}
           />
+          <div>
+            <DatePicker value={createdAt} onChange={onChangeDate} />
+          </div>
         </Flex>
         <DiagnoseCreateModal
           open={showCreateDiagnoseModal}
