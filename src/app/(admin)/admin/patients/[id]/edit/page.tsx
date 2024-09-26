@@ -11,6 +11,7 @@ import {
   Typography,
   Flex,
   InputNumber,
+  Switch,
 } from "antd";
 import { useQueryClient } from "@tanstack/react-query";
 import { IPatient } from "@/features/patient/_types";
@@ -126,6 +127,13 @@ function PatientEditPage({ params }: { params: any }) {
           rules={[{ required: true, message: "Нас оруулна уу!" }]}
         >
           <InputNumber maxLength={3} placeholder="123" />
+        </Form.Item>
+        <Form.Item label="Хүйс" name="gender" valuePropName="checked">
+          <Switch
+            checkedChildren="Эр"
+            unCheckedChildren="Эм"
+            defaultChecked={initialValues.gender} // Assuming 'true' is for male
+          />
         </Form.Item>
         <Form.Item
           label="Регистрийн дугаар"

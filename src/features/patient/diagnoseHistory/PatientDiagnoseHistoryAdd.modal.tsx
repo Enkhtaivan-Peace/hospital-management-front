@@ -113,20 +113,25 @@ function PatientDiagnoseHistoryAddModal({
   const handleOk = () => {
     if (!selectedDiagnoseId) return;
 
-    const isTodayIncluded = visitedDates.includes(createdAtDate || todayDate);
+    const patientCreatedAt = dayjs(patient?.createdAt).format("YYYY-MM-DD");
+    const chosenDate = createdAtDate || todayDate;
+    const theDate = patientCreatedAt === chosenDate ? chosenDate : "1800-01-01";
+
+    // const isAccept = addedVDates.includes(theDate);
+    const isTodayIncluded = visitedDates.includes(chosenDate);
 
     createPatientDiagnoseHistory.mutate({
       diagnoseId: selectedDiagnoseId!,
       diagnoseEuropeId: selectedDiagnoseEuroId!,
       patientId,
       desc: convertedText,
-      ...(createdAt && { createdAt }),
+      ...(createdAt && { createdAt: createdAtDate }),
     });
 
     createPatientDiagnose.mutate({
       patientId,
       diagnoseId: selectedDiagnoseId!,
-      ...(createdAt && { createdAt }),
+      ...(createdAt && { createdAt: createdAtDate }),
     });
 
     updatePatient.mutate({
@@ -137,16 +142,19 @@ function PatientDiagnoseHistoryAddModal({
       createPatientEuropeDiagnose.mutate({
         patientId,
         diagnoseEuropeId: +selectedDiagnoseEuroId!,
-        ...(createdAt && { createdAt }),
+        ...(createdAt && { createdAt: createdAtDate }),
       });
     }
     //үйлчлүүлэгч нь өдөрт 1 удаа л үйлчилгээ авдаг
-    if (!isTodayIncluded) {
-      createHospitalService.mutate({
-        patientId,
-        type: "reTime",
-        ...(createdAt && { createdAt }),
-      });
+    // үйлчлүүлэгчийг бүртгэсэн өдөр онош оруулсан бол давтан үйлчилгээ авсанаар бүртгэхгүй
+    if (patientCreatedAt !== chosenDate) {
+      if (!isTodayIncluded) {
+        createHospitalService.mutate({
+          patientId,
+          type: "reTime",
+          ...(createdAt && { createdAt: createdAtDate }),
+        });
+      }
     }
     clearStates();
     setOpen(false);

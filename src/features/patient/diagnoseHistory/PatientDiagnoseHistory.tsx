@@ -46,8 +46,8 @@ function PatientDiagnoseHistory() {
 
   const { id } = useParams();
 
-  const { search, page, limit, urlParams, createPageURL, setUrl } =
-    usePagination();
+  // const { search, page, limit, urlParams, createPageURL, setUrl } =
+  //   usePagination();
   const {
     searchTerm,
     doSearch,
@@ -68,6 +68,10 @@ function PatientDiagnoseHistory() {
   } = useTable({
     callback: (val) => setSearchResultText(val),
   });
+
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+
   const {
     data: patientTanHistoriesRes,
     isLoading,
@@ -79,10 +83,11 @@ function PatientDiagnoseHistory() {
     limit,
     items: { doSearch, searchText, searchedColumn },
   });
+
   if (patientTanHistoriesRes?.data) {
     const modifiedData = patientTanHistoriesRes.data.map((item, index) => ({
       ...item,
-      rowId: index + 1 + (Number(urlParams.page) - 1) * Number(urlParams.limit),
+      rowId: index + 1 + (page - 1) * limit,
     }));
     const columns: TableColumnsType<any> = [
       {
@@ -220,7 +225,10 @@ function PatientDiagnoseHistory() {
                 current={page}
                 pageSize={limit}
                 total={patientTanHistoriesRes?.paginate?.total || 0}
-                onChange={createPageURL}
+                onChange={(page, pageSize) => {
+                  setPage(page);
+                  setLimit(pageSize);
+                }}
                 // showSizeChanger
                 pageSizeOptions={["10", "100"]}
               />

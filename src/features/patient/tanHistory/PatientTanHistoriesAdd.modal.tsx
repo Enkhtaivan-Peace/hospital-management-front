@@ -21,8 +21,10 @@ import { useCreatePatientTanHistory, useUpdatePatient } from "../patient.query";
 import dynamic from "next/dynamic";
 import TanCreateModal from "@/features/tan/TanCreate.modal";
 import { IPatient } from "../_types";
-import dayjs, { Dayjs } from "dayjs";
+import { Dayjs } from "dayjs";
+import dayjs from "@/common/date/dayjs";
 import { useCreateHospitalService } from "@/features/hospitalService/hospitalService.query";
+import { displayJson } from "@/common/utils";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 
 function PatientTanHistoryAddModal({
@@ -77,6 +79,7 @@ function PatientTanHistoryAddModal({
   const datesString = addedVDates.join(",");
 
   const handleOk = () => {
+    debugger;
     if (selectedTanIds.length === 0) return;
     // Send multiple tan IDs to the mutation
     selectedTanIds.forEach((tanId) => {
@@ -84,20 +87,27 @@ function PatientTanHistoryAddModal({
         tanId,
         patientId,
         desc: convertedText,
-        ...(createdAt && { createdAt }),
+        ...(createdAt && { createdAt: createdAtDate }),
       });
     });
     updatePatient.mutate({
       visitedDates: datesString,
     });
-    const isTodayIncluded = visitedDates.includes(createdAtDate || todayDate);
+
+    const patientCreatedAt = dayjs(patient?.createdAt).format("YYYY-MM-DD");
+    const chosenDate = createdAtDate || todayDate;
+    const isTodayIncluded = visitedDates.includes(chosenDate);
+
     //үйлчлүүлэгч нь өдөрт 1 удаа л үйлчилгээ авдаг
-    if (!isTodayIncluded) {
-      createHospitalService.mutate({
-        patientId,
-        type: "reTime",
-        ...(createdAt && { createdAt }),
-      });
+    // үйлчлүүлэгчийг бүртгэсэн өдөр тангийн түүх оруулсан бол давтан үйлчилгээ авсанаар бүртгэхгүй
+    if (patientCreatedAt !== chosenDate) {
+      if (!isTodayIncluded) {
+        createHospitalService.mutate({
+          patientId,
+          type: "reTime",
+          ...(createdAt && { createdAt: createdAtDate }),
+        });
+      }
     }
     clearStates();
     setOpen(false);
@@ -117,6 +127,7 @@ function PatientTanHistoryAddModal({
   };
   const onChangeDate: DatePickerProps["onChange"] = (date, dateString) => {
     // const formattedDate = date ? dayjs(date).format("YYYY-MM-DD") : "";
+    console.log("Converted Date (Mongolia):", date.format());
     setCreatedAt(date);
   };
 

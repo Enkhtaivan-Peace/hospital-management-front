@@ -60,13 +60,13 @@ const PatientAdd: NextPage = () => {
       ]);
       return;
     }
-
+    const createdAtDate = date?.format("YYYY-MM-DD");
     const payload: any = {
       ...values,
       name: `${capitalize(values.lastName)} ${capitalize(values.firstName)}`,
       registerNumber,
+      ...(date && { createdAt: createdAtDate }),
     };
-    if (date) payload["createdAt"] = date;
     createPatientMutation.mutate(payload);
   };
 
