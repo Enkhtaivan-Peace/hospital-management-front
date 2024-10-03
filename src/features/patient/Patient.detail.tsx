@@ -19,7 +19,7 @@ import PatientTanHistories from "./tanHistory/PatientTanHistories";
 import PatientTanHistoryAddModal from "./tanHistory/PatientTanHistoryAdd.modal";
 import PatientDiagnoseHistory from "./diagnoseHistory/PatientDiagnoseHistory";
 import PatientDiagnoseHistoryAddModal from "./diagnoseHistory/PatientDiagnoseHistoryAdd.modal";
-import PatientTanHistoriesAddModal from "./tanHistory/PatientTanHistoriesAdd.modal";
+import PatientTanHistoriesAddModal from "./tanHistory/patientTanHistoriesAddModal/PatientTanHistoriesAdd.modal";
 import { useQueryClient } from "@tanstack/react-query";
 
 const { Title } = Typography;

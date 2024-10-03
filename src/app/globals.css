@@ -73,3 +73,41 @@ body {
 .table-bordered .ant-table-header .ant-table-cell {
   border-bottom: 2px solid #d9d9d9; /* Thicker border for header */
 }
+
+.simple-table {
+  width: 100%; 
+  border-collapse: collapse; /* Merge borders */
+}
+
+/* Table header */
+.simple-table th {
+  background-color: #007bff;
+  color: #fff; 
+  padding: 12px;
+  text-align: left;
+  border-right: 2px solid #fff;
+}
+
+/* Table data cells */
+.simple-table td {
+  border: 1px solid #ddd; /* Light gray border */
+  padding: 10px; /* Padding */
+}
+
+/* Row hover effect */
+.simple-table tr:hover {
+  background-color: #f1f1f1; /* Light gray background on hover */
+}
+
+/* Table header font size */
+.simple-table th {
+  font-size: 1.1em; /* Slightly larger font */
+}
+
+/* Responsive table */
+@media screen and (max-width: 768px) {
+  th, td {
+      font-size: 0.9em; /* Smaller font on small screens */
+      padding: 8px; /* Adjust padding */
+  }
+}

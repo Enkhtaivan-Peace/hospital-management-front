@@ -9,23 +9,44 @@ import {
   Flex,
   DatePickerProps,
   DatePicker,
+  Card,
+  Space,
+  Typography,
+  Tabs,
 } from "antd";
 import React, { useEffect, useState } from "react";
-import { IModal } from "../../diagnose/DiagnoseCreate.modal";
+import { IModal } from "../../../diagnose/DiagnoseCreate.modal";
 import { useParams } from "next/navigation";
 import { useTans } from "@/features/tan/tan.query";
 import { usePagination } from "@/common/pagination/usePaginate";
 import useSearch from "@/common/search/useSearch";
 import HandleQueryState from "@/common/cache/HandleQueryState";
-import { useCreatePatientTanHistory, useUpdatePatient } from "../patient.query";
+import {
+  useCreatePatientTanHistory,
+  useUpdatePatient,
+} from "../../patient.query";
 import dynamic from "next/dynamic";
 import TanCreateModal from "@/features/tan/TanCreate.modal";
-import { IPatient } from "../_types";
+import { IPatient } from "../../_types";
 import { Dayjs } from "dayjs";
 import dayjs from "@/common/date/dayjs";
 import { useCreateHospitalService } from "@/features/hospitalService/hospitalService.query";
 import { displayJson } from "@/common/utils";
+import FirstHalfForm from "./FirstHalf.form";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
+
+const tabItems = [
+  {
+    label: "1-р 15 хоногт",
+    key: "1",
+    children: <FirstHalfForm />,
+  },
+  {
+    label: "2-р 15 хоногт",
+    key: "2",
+    children: `Content of Tab Pane`,
+  },
+];
 
 function PatientTanHistoryAddModal({
   open,
@@ -46,17 +67,6 @@ function PatientTanHistoryAddModal({
     items: { searchText: urlParams.search },
     doSearch: false,
   });
-
-  const options: SelectProps["options"] = [];
-
-  if (data?.data) {
-    for (const tan of data?.data!) {
-      options.push({
-        label: tan.name,
-        value: tan.id,
-      });
-    }
-  }
 
   const createTanHistory = useCreatePatientTanHistory({});
   const updatePatient = useUpdatePatient({
@@ -118,23 +128,23 @@ function PatientTanHistoryAddModal({
     setOpen(false);
   };
 
-  const handleChange = (tanIds: number[]) => {
-    setSelectedTanIds(tanIds);
-  };
-
-  const onSearch = (value: string) => {
-    console.log("search:", value);
-  };
-  const onChangeDate: DatePickerProps["onChange"] = (date, dateString) => {
-    // const formattedDate = date ? dayjs(date).format("YYYY-MM-DD") : "";
-    console.log("Converted Date (Mongolia):", date.format());
-    setCreatedAt(date);
-  };
-
   const clearStates = () => {
     setCreatedAt(null);
     setSelectedTanIds([]);
     setConvertedText("");
+  };
+
+  const onChangeTab = (key: string) => {
+    console.log(key);
+  };
+
+  const onChangeDate: DatePickerProps["onChange"] = (date) => {
+    if (date) {
+      console.log("Converted Date (Mongolia):", date.format());
+      setCreatedAt(date);
+    } else {
+      setCreatedAt(null);
+    }
   };
   return (
     <HandleQueryState
@@ -163,29 +173,10 @@ function PatientTanHistoryAddModal({
         okText="Тийм"
         cancelText="Үгүй"
         centered
+        width={"100%"}
       >
-        <Flex vertical gap={10}>
-          <Select
-            mode="multiple" // Enable multiple selection
-            showSearch
-            placeholder="Тан сонгоно уу"
-            optionFilterProp="label"
-            onChange={handleChange}
-            onSearch={onSearch}
-            options={options}
-            style={{ width: "100%" }}
-          />
-          <div>
-            <DatePicker value={createdAt} onChange={onChangeDate} />
-          </div>
-        </Flex>
-        {/* <div style={{ marginTop: "20px" }}>
-          <ReactQuill
-            theme="snow"
-            value={convertedText}
-            onChange={setConvertedText}
-          />
-        </div> */}
+        <Tabs onChange={onChangeTab} type="card" items={tabItems} />
+        <DatePicker value={createdAt} onChange={onChangeDate} />
         <TanCreateModal
           open={showCreateTanModal}
           setOpen={setShowCreateTanModal}
