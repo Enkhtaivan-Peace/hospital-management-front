@@ -10,4 +10,5 @@ dayjs.extend(timezone);
 // Set the default timezone to Mongolia (Ulaanbaatar)
 dayjs.tz.setDefault("Asia/Ulaanbaatar");
 // Set global current time to now in Mongolia timezone
+
 export default dayjs;

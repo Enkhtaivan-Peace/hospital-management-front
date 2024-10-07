@@ -17,6 +17,7 @@ import { IPatient } from "../patient/_types";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 const { Title, Text } = Typography;
 import { message } from "antd";
+import dayjs from "@/common/date/dayjs";
 
 function ExaminationCreateModal({
   open,

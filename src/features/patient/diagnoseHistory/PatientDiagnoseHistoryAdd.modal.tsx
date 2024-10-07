@@ -201,6 +201,13 @@ function PatientDiagnoseHistoryAddModal({
       ),
     },
   ];
+
+  const disableBeforeDate = (current: any) => {
+    const patientCreatedAt = dayjs(patient?.createdAt);
+    const disableDate = patientCreatedAt.format("YYYY-MM-DD");
+    return current && current < dayjs(disableDate);
+  };
+
   return (
     <HandleQueryState
       data={data?.data}
@@ -257,7 +264,11 @@ function PatientDiagnoseHistoryAddModal({
             onChange={setConvertedText}
           />
           <div>
-            <DatePicker value={createdAt} onChange={onChangeDate} />
+            <DatePicker
+              value={createdAt}
+              onChange={onChangeDate}
+              disabledDate={disableBeforeDate}
+            />
           </div>
         </Flex>
         <DiagnoseCreateModal

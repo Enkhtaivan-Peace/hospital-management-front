@@ -233,7 +233,7 @@ export const usePatientTanHistories = (props: {
   const { items, page, limit, patientId } = props;
   const scrollPositionRef = useSaveScroll();
   return useQuery({
-    queryKey: [PATIENT_TAN_HISTORIES_CACHE, { items, page, limit }],
+    queryKey: [PATIENT_TAN_HISTORIES_CACHE],
     queryFn: async () => {
       const res = patientService.getPatientTanHistories({
         id: patientId,
@@ -250,15 +250,17 @@ export const usePatientTanHistories = (props: {
 
 export const useCreatePatientTanHistory = ({
   callback,
+  msg,
 }: {
   callback?: () => void;
+  msg?: string;
 }) => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (data: ICreatePatientTanHistory) =>
       patientService.addPatientTanHistory(data),
     onSuccess: (data) => {
-      message.success("Тан уусан түүх нэмэгдлээ!");
+      message.success(msg || "Тан уусан түүх нэмэгдлээ!");
       queryClient.invalidateQueries({
         queryKey: [PATIENT_TAN_HISTORIES_CACHE],
       });

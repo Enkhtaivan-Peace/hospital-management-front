@@ -33,20 +33,9 @@ import dayjs from "@/common/date/dayjs";
 import { useCreateHospitalService } from "@/features/hospitalService/hospitalService.query";
 import { displayJson } from "@/common/utils";
 import FirstHalfForm from "./FirstHalf.form";
+import { usePatientCtx } from "../../patient.context";
+import SecondHalfForm from "./SecondHalf.form";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
-
-const tabItems = [
-  {
-    label: "1-р 15 хоногт",
-    key: "1",
-    children: <FirstHalfForm />,
-  },
-  {
-    label: "2-р 15 хоногт",
-    key: "2",
-    children: `Content of Tab Pane`,
-  },
-];
 
 function PatientTanHistoryAddModal({
   open,
@@ -58,8 +47,8 @@ function PatientTanHistoryAddModal({
   const [showCreateTanModal, setShowCreateTanModal] = useState(false);
   const [selectedTanIds, setSelectedTanIds] = useState<number[]>([]);
   const [convertedText, setConvertedText] = useState("");
-  const [createdAt, setCreatedAt] = useState<Dayjs | null>(null);
-
+  // const [createdAt, setCreatedAt] = useState<Dayjs | null>(null);
+  const { createdAt, setCreatedAt } = usePatientCtx();
   const { urlParams } = usePagination();
   const { data, isError, error, isLoading } = useTans({
     page: 1,
@@ -89,17 +78,16 @@ function PatientTanHistoryAddModal({
   const datesString = addedVDates.join(",");
 
   const handleOk = () => {
-    debugger;
     if (selectedTanIds.length === 0) return;
     // Send multiple tan IDs to the mutation
-    selectedTanIds.forEach((tanId) => {
-      createTanHistory.mutate({
-        tanId,
-        patientId,
-        desc: convertedText,
-        ...(createdAt && { createdAt: createdAtDate }),
-      });
-    });
+    // selectedTanIds.forEach((tanId) => {
+    //   createTanHistory.mutate({
+    //     tanId,
+    //     patientId,
+    //     desc: convertedText,
+    //     ...(createdAt && { createdAt: createdAtDate }),
+    //   });
+    // });
     updatePatient.mutate({
       visitedDates: datesString,
     });
@@ -140,12 +128,31 @@ function PatientTanHistoryAddModal({
 
   const onChangeDate: DatePickerProps["onChange"] = (date) => {
     if (date) {
-      console.log("Converted Date (Mongolia):", date.format());
       setCreatedAt(date);
     } else {
       setCreatedAt(null);
     }
   };
+
+  const tabItems = [
+    {
+      label: "1-р 15 хоногт",
+      key: "1",
+      children: <FirstHalfForm datesString={datesString} patient={patient!} />,
+    },
+    {
+      label: "2-р 15 хоногт",
+      key: "2",
+      children: <SecondHalfForm datesString={datesString} patient={patient!} />,
+    },
+  ];
+
+  const disableBeforeDate = (current: any) => {
+    const patientCreatedAt = dayjs(patient?.createdAt);
+    const disableDate = patientCreatedAt.format("YYYY-MM-DD");
+    return current && current < dayjs(disableDate);
+  };
+
   return (
     <HandleQueryState
       data={data?.data}
@@ -174,9 +181,14 @@ function PatientTanHistoryAddModal({
         cancelText="Үгүй"
         centered
         width={"100%"}
+        footer={null}
       >
         <Tabs onChange={onChangeTab} type="card" items={tabItems} />
-        <DatePicker value={createdAt} onChange={onChangeDate} />
+        <DatePicker
+          value={createdAt}
+          onChange={onChangeDate}
+          disabledDate={disableBeforeDate}
+        />
         <TanCreateModal
           open={showCreateTanModal}
           setOpen={setShowCreateTanModal}

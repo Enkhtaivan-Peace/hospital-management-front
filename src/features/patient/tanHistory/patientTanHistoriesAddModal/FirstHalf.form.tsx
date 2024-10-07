@@ -13,16 +13,33 @@ import {
 } from "antd";
 import { useQueryClient } from "@tanstack/react-query";
 import { TAN_LIST_CACHE } from "@/features/tan/tan.query";
+import {
+  useCreatePatientTanHistory,
+  useUpdatePatient,
+} from "../../patient.query";
+import { useParams } from "next/navigation";
+import dayjs from "@/common/date/dayjs";
+import { IPatient } from "../../_types";
+import { useCreateHospitalService } from "@/features/hospitalService/hospitalService.query";
+import { usePatientCtx } from "../../patient.context";
 
 const { Title, Text } = Typography;
 
 export type TDaruulga = "ус" | "шөл" | "зөгийн бал" | "хярам" | "цай" | "бурам";
 
-function FirstHalfForm() {
+function FirstHalfForm({
+  patient,
+}: {
+  datesString: string;
+  patient: IPatient;
+}) {
+  const params = useParams();
+  const patientId = +params.id;
   const [form] = Form.useForm();
   const queryClient = useQueryClient();
   const formData = form.getFieldsValue(); // Retrieve the form data
   console.log("Form Data:", formData); // Log the form data to the console
+  const { createdAt } = usePatientCtx();
 
   // Fetch cached data
   const cachedData: any = queryClient.getQueryData([
@@ -48,6 +65,29 @@ function FirstHalfForm() {
     { label: "цай", value: "цай" },
     { label: "бурам", value: "бурам" },
   ];
+
+  const createPatientTanHistory = useCreatePatientTanHistory({
+    msg: "1-р 15 хоногийн тан нэмэгдлээ",
+  });
+  const updatePatient = useUpdatePatient({
+    id: patientId,
+    hideMsg: true,
+    isReFetch: true,
+  });
+
+  const createHospitalService = useCreateHospitalService();
+
+  const createdAtDate = createdAt?.format("YYYY-MM-DD");
+  const visitedDates = patient?.visitedDates
+    ? patient?.visitedDates?.split(",")
+    : [];
+  const date = new Date();
+  const dayJsDate = dayjs(date);
+  const todayDate = dayJsDate.format("YYYY-MM-DD");
+  const addedVDates = Array.from(
+    new Set([...visitedDates, createdAtDate || todayDate])
+  );
+  const datesString = addedVDates.join(",");
 
   // Handle select change and update Form.List items
   const handleChange = (
@@ -107,8 +147,71 @@ function FirstHalfForm() {
   const onFinish = () => {
     const formData = form.getFieldsValue(); // Retrieve the form data
     console.log("Form Data:", formData); // Log the form data to the console
-    // You can send formData to your API or perform any other actions here
+
+    if (!formData?.items[0]) return;
+
+    formData?.items[0]?.morningList?.forEach((item: any, idx: number) => {
+      if (!item?.first) return;
+      return createPatientTanHistory.mutate({
+        tanId: item.first,
+        patientId,
+        rangeType: "1",
+        tanTime: "morning",
+        daruulga: item.second,
+        beforeFood: item?.switch ?? false,
+        desc: "",
+        ...(createdAt && { createdAt: createdAtDate }),
+      });
+    });
+
+    // formData?.items[0]?.afternoonList?.forEach((item: any, idx: number) => {
+    //   if (!item.first) return;
+    //   return createPatientTanHistory.mutate({
+    //     tanId: item.first,
+    //     patientId,
+    //     rangeType: "1",
+    //     tanTime: "afternoon",
+    //     daruulga: item.second,
+    //     desc: "",
+    //      beforeFood: item?.switch ?? false,
+    //     ...(createdAt && { createdAt: createdAtDate }),
+    //   });
+    // });
+
+    // formData?.items[0]?.eveningList?.forEach((item: any, idx: number) => {
+    //   if (!item.first) return;
+    //   return createPatientTanHistory.mutate({
+    //     tanId: item.first,
+    //     patientId,
+    //     rangeType: "1",
+    //     tanTime: "evening",
+    //     daruulga: item.second,
+    //     desc: "",
+    //     beforeFood: item?.switch ?? false,
+    //     ...(createdAt && { createdAt: createdAtDate }),
+    //   });
+    // });
+
+    // updatePatient.mutate({
+    //   visitedDates: datesString,
+    // });
+    // const patientCreatedAt = dayjs(patient?.createdAt).format("YYYY-MM-DD");
+    // const chosenDate = createdAtDate || todayDate;
+    // const isTodayIncluded = visitedDates.includes(chosenDate);
+
+    // //үйлчлүүлэгч нь өдөрт 1 удаа л үйлчилгээ авдаг
+    // // үйлчлүүлэгчийг бүртгэсэн өдөр тангийн түүх оруулсан бол давтан үйлчилгээ авсанаар бүртгэхгүй
+    // if (patientCreatedAt !== chosenDate) {
+    //   if (!isTodayIncluded) {
+    //     createHospitalService.mutate({
+    //       patientId,
+    //       type: "reTime",
+    //       ...(createdAt && { createdAt: createdAtDate }),
+    //     });
+    //   }
+    // }
   };
+
   return (
     <Form
       form={form}
@@ -135,7 +238,7 @@ function FirstHalfForm() {
                 <Row gutter={24}>
                   {/* Morning Section */}
                   <Col span={8} style={{ borderRight: "1px solid gray" }}>
-                    <Typography>Өглөө</Typography>
+                    <Title level={5}>Өглөө</Title>
                     <Form.List name={[field.name, "morningList"]}>
                       {(subFields, subOpt) => (
                         <div>
@@ -227,7 +330,7 @@ function FirstHalfForm() {
 
                   {/* Afternoon Section */}
                   <Col span={8} style={{ borderRight: "1px solid gray" }}>
-                    <Typography>Өдөр</Typography>
+                    <Title level={5}>Өдөр</Title>
                     <Form.List name={[field.name, "afternoonList"]}>
                       {(subFields, subOpt) => (
                         <div>
@@ -319,7 +422,7 @@ function FirstHalfForm() {
 
                   {/* Evening Section */}
                   <Col span={8}>
-                    <Typography>Орой</Typography>
+                    <Title level={5}>Орой</Title>
                     <Form.List name={[field.name, "eveningList"]}>
                       {(subFields, subOpt) => (
                         <div>
@@ -427,8 +530,8 @@ function FirstHalfForm() {
               </Button>
             </Form.Item> */}
             <Form.Item>
-              <Button type="dashed" block onClick={onFinish}>
-                болсон
+              <Button type="primary" block onClick={onFinish}>
+                1- р 15 хонгийн тангуудыг нэмэх
               </Button>
             </Form.Item>
           </div>
