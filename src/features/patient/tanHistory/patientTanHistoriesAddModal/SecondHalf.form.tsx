@@ -532,7 +532,7 @@ function SecondHalfForm({
             <Form.Item>
               <Button type="primary" block onClick={onFinish}>
                 2- р 15 хонгийн тангуудыг нэмэх
-                {displayJson(createdAt)}
+                {/* {displayJson(createdAt)} */}
               </Button>
             </Form.Item>
           </div>
