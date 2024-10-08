@@ -51,11 +51,11 @@ function PatientTanHistoryAddModal({ open, setOpen }: IModal) {
 
   const handleOk = () => {
     setOpen(false);
-    createTanHistory.mutate({
-      tanId: selectedTanId,
-      patientId,
-      desc: convertedText,
-    });
+    // createTanHistory.mutate({
+    //   tanId: selectedTanId,
+    //   patientId,
+    //   desc: convertedText,
+    // });
   };
 
   const handleCancel = () => {
