@@ -51,11 +51,17 @@ export interface IAddPatientEuropeDiagnose {
   diagnoseEuropeId: number;
 }
 
+export type TTanTime = "morning" | "afternoon" | "evening";
+export type TDaruulga = "ус" | "шөл" | "зөгийн бал" | "хярам" | "цай" | "бурам";
 export interface IPatientTanHistory {
   id: number;
   desc: string;
   tanId: number;
   patientId: number;
+  rangeType: "1" | "2";
+  tanTime: TTanTime;
+  daruulga: TDaruulga;
+  beforeFood: boolean;
   createdAt: string;
   updatedAt: string;
   tan: {
@@ -72,6 +78,10 @@ export interface ICreatePatientTanHistory {
   tanId: number;
   patientId: number;
   desc: string;
+  rangeType: "1" | "2";
+  tanTime: TTanTime;
+  daruulga: TDaruulga;
+  beforeFood: boolean;
 }
 export interface IPatientDiagnoseHistory {
   id: number;

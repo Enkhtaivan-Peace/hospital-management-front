@@ -108,10 +108,10 @@ export const patientService = {
   getPatientTanHistories: async (
     payload: TListReq & { id: number; filter?: IFilter }
   ) => {
-    const queryParams = generateQuery(payload);
+    // const queryParams = generateQuery(payload);
 
     const res = await fetchApi.get<IPatientTanHistoryGrouped>({
-      url: `/tanHistory/patient/${payload?.id}` + queryParams,
+      url: `/tanHistory/patient/${payload?.id}`,
     });
     if ("paginate" in res) return res;
     else

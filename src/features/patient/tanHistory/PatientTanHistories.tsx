@@ -20,7 +20,7 @@ import {
 import { EyeOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import { useRouter } from "next/navigation";
-import { IPatient, IPatientTanHistory } from "../_types";
+import { IPatient, IPatientTanHistory, TDaruulga, TTanTime } from "../_types";
 import PatientTanHistoryDetailModal from "./PatientTanHistoryDetail.modal";
 const { Panel } = Collapse;
 import { displayJson } from "@/common/utils";
@@ -208,14 +208,63 @@ function PatientTanHistories() {
                         }
                       />
                       <Table.Column
+                        title="15 хоног"
+                        dataIndex="rangeType"
+                        key="rangeType"
+                        render={(rangeType: string) => {
+                          return rangeType === "1"
+                            ? "1-р 15 хоног"
+                            : "2-р 15 хоног";
+                        }}
+                      />
+                      <Table.Column
+                        title="цаг"
+                        dataIndex="tanTime"
+                        key="tanTime"
+                        render={(tanTime: TTanTime) => {
+                          let time = "";
+                          switch (tanTime) {
+                            case "morning":
+                              time = "өглөө";
+                              break;
+                            case "afternoon":
+                              time = "өдөр";
+                              break;
+                            case "evening":
+                              time = "орой";
+                              break;
+                            default:
+                              break;
+                          }
+                          return time;
+                        }}
+                      />
+                      <Table.Column
+                        title="даруулга"
+                        dataIndex="daruulga"
+                        key="daruulga"
+                        render={(daruulga: TDaruulga) => {
+                          return daruulga;
+                        }}
+                      />
+                      <Table.Column
+                        title="хоолны өмнө/хойно"
+                        dataIndex="beforeFood"
+                        key="beforeFood"
+                        render={(beforeFood: boolean) => {
+                          console.log("beforeFood", beforeFood);
+                          return beforeFood ? "хойно" : "өмнө";
+                        }}
+                      />
+                      {/* <Table.Column
                         title="Тан авсан огноо"
                         dataIndex="createdAt"
                         key="createdAt"
                         render={(text: string) =>
                           dayjs(text).format("YYYY-MM-DD")
                         }
-                      />
-                      <Table.Column
+                      /> */}
+                      {/* <Table.Column
                         title="Үйлдэлүүд"
                         key="actions"
                         render={(_text: any, record: IPatientTanHistory) => (
@@ -231,7 +280,7 @@ function PatientTanHistories() {
                             </Button>
                           </Space>
                         )}
-                      />
+                      /> */}
                     </Table>
                   </Panel>
                 )
