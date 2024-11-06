@@ -15,6 +15,10 @@ const { Header, Sider, Content } = Layout;
 import React, { useEffect, useState } from "react";
 import Aside from "./admin/layouts/Aside";
 import DynamicBreadCrumb from "@/common/breadcrumb/DynamicBreadCrumb";
+import { MANAGE_CACHE, ManageQuery } from "@/features/manage/manage.query";
+import { useQueryClient } from "@tanstack/react-query";
+import PurchaseInfo from "@/features/admin/screen/PurchaseInfo";
+import PurchaseInfoModal from "@/features/admin/screen/PurchaseInfo.modal";
 
 const siderStyle: React.CSSProperties = {
   overflow: "auto",
@@ -35,11 +39,32 @@ export default function AdminLayout({
   const router = useRouter();
   const { isLg, browserWindow } = useWindow();
   const [collapsed, setCollapsed] = useState(false);
-  const { status: sessionStatus } = useSession();
-
+  const { data: session, status: sessionStatus } = useSession();
+  ManageQuery.useDetail(1);
+  const queryClient = useQueryClient();
+  const cachedManageData: any = queryClient.getQueryData([MANAGE_CACHE]);
   const {
     token: { colorBgContainer, borderRadiusLG },
   } = theme.useToken();
+
+  const [open, setOpen] = useState(cachedManageData?.data?.isWarning);
+
+  useEffect(() => {
+    if (
+      session?.user?.role !== "super-admin" &&
+      cachedManageData?.data?.isAccept &&
+      cachedManageData?.data?.isWarning &&
+      !open
+    ) {
+      const interval = setInterval(() => {
+        setOpen(true);
+      }, 10 * 1000); // 10 минут тутамд төлбөр төлөх тухай модаль нээгдэнэ
+
+      return () => {
+        clearInterval(interval);
+      };
+    }
+  }, [cachedManageData]);
 
   useEffect(() => {
     setCollapsed(!isLg);
@@ -69,6 +94,24 @@ export default function AdminLayout({
       ),
     },
   ];
+
+  const renderChildren = (): React.ReactNode => {
+    if (session?.user?.role === "super-admin") return children;
+
+    if (cachedManageData?.data?.isAccept) {
+      if (cachedManageData?.data?.isWarning) {
+        return (
+          <>
+            <PurchaseInfoModal open={open} setOpen={setOpen} />
+            {children}
+          </>
+        );
+      }
+      return children;
+    } else {
+      return <PurchaseInfo />;
+    }
+  };
   return (
     <ProtectedRoute>
       <Layout>
@@ -132,7 +175,7 @@ export default function AdminLayout({
               borderRadius: borderRadiusLG,
             }}
           >
-            {children}
+            {renderChildren()}
           </Content>
           <Footer style={{ textAlign: "center" }}>
             Оточ одь эмнэлэг © {new Date().getFullYear()} <br />

@@ -23,6 +23,7 @@
     "clsx": "^2.1.1",
     "dayjs": "^1.11.12",
     "framer-motion": "^11.3.21",
+    "hospital-management-system-front": "file:",
     "html-react-parser": "^5.1.12",
     "imagemin": "^9.0.0",
     "imagemin-jpegtran": "^7.0.0",

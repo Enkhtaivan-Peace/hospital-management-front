@@ -78,7 +78,7 @@ export const authOptions: any = {
 
     async session(context: any) {
       const { session, token } = context;
-      session.user = token?.user;
+      session.user = token?.user as any;
       return session;
     },
   },
