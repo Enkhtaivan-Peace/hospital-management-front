@@ -252,7 +252,6 @@ function PatientTanHistories() {
                         dataIndex="beforeFood"
                         key="beforeFood"
                         render={(beforeFood: boolean) => {
-                          console.log("beforeFood", beforeFood);
                           return beforeFood ? "хойно" : "өмнө";
                         }}
                       />

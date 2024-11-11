@@ -41,7 +41,7 @@ function PatientTanHistoryAddDescModal({
     <Modal
       title={
         <Flex gap={40}>
-          <span>Тангийн түүхийн тайлбар нэмэх</span>
+          <span>Тухайн танг уусантай холбоотой тайлбар нэмэх</span>
         </Flex>
       }
       open={open}

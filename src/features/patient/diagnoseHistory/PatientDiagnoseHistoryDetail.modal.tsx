@@ -1,8 +1,16 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Button, Modal, Spin, Alert, Card, Table } from "antd";
 import dayjs from "dayjs";
 import { IModal } from "../../diagnose/DiagnoseCreate.modal";
-import { IPatientDiagnoseHistory, IPatientTanHistory } from "../_types";
+import {
+  IPatientDiagnoseHistory,
+  IPatientTanHistory,
+  IPatientTanHistoryGrouped,
+  TDaruulga,
+  TTanTime,
+} from "../_types";
+import { useQueryClient } from "@tanstack/react-query";
+import { PATIENT_TAN_HISTORIES_CACHE } from "../patient.query";
 
 function PatientDiagnoseHistoryDetailModal({
   open,
@@ -16,6 +24,38 @@ function PatientDiagnoseHistoryDetailModal({
     setOpen(false);
   };
 
+  const queryClient = useQueryClient();
+  const cachedPatientTanHistories: TRes<IPatientTanHistoryGrouped> | undefined =
+    queryClient.getQueryData([PATIENT_TAN_HISTORIES_CACHE]);
+
+  // const columns = [
+  //   {
+  //     title: "Талбар",
+  //     dataIndex: "label",
+  //     key: "label",
+  //     width: "28%",
+  //   },
+  //   {
+  //     title: "Мэдээлэл",
+  //     dataIndex: "value",
+  //     key: "value",
+  //     render: (text: string) => (
+  //       <div dangerouslySetInnerHTML={{ __html: text }} />
+  //     ),
+  //   },
+  // ];
+
+  useEffect(() => {
+    function renderObj() {
+      const formattedDate = dayjs(diagnoseHistory?.createdAt).format(
+        "YYYY-MM-DD"
+      );
+      const thisDayTanHistories =
+        cachedPatientTanHistories?.data?.[`${formattedDate}`];
+      console.log("thisDayTanHistories", thisDayTanHistories);
+    }
+    renderObj();
+  }, [cachedPatientTanHistories]);
   const columns = [
     {
       title: "Талбар",
@@ -27,9 +67,82 @@ function PatientDiagnoseHistoryDetailModal({
       title: "Мэдээлэл",
       dataIndex: "value",
       key: "value",
-      render: (text: string) => (
-        <div dangerouslySetInnerHTML={{ __html: text }} />
-      ),
+      render: (text: string, record: any) => {
+        if (record.key === "4") {
+          const formattedDate = dayjs(diagnoseHistory?.createdAt).format(
+            "YYYY-MM-DD"
+          );
+          const thisDayTanHistories =
+            cachedPatientTanHistories?.data?.[`${formattedDate}`];
+          return (
+            <div>
+              <Table
+                dataSource={thisDayTanHistories}
+                pagination={false}
+                rowKey="id"
+                locale={{
+                  emptyText: "Өгөгдөл байхгүй!",
+                }}
+              >
+                <Table.Column
+                  title="Тангийн нэр"
+                  dataIndex={["tan", "name"]}
+                  key="tanId"
+                  render={(text: any) => <span>{text}</span>} // Adjust rendering as necessary
+                />
+                <Table.Column
+                  title="15 хоног"
+                  dataIndex="rangeType"
+                  key="rangeType"
+                  render={(rangeType: string) => {
+                    return rangeType === "1" ? "1-р 15 хоног" : "2-р 15 хоног";
+                  }}
+                />
+                <Table.Column
+                  title="цаг"
+                  dataIndex="tanTime"
+                  key="tanTime"
+                  render={(tanTime: TTanTime) => {
+                    let time = "";
+                    switch (tanTime) {
+                      case "morning":
+                        time = "өглөө";
+                        break;
+                      case "afternoon":
+                        time = "өдөр";
+                        break;
+                      case "evening":
+                        time = "орой";
+                        break;
+                      default:
+                        break;
+                    }
+                    return time;
+                  }}
+                />
+                <Table.Column
+                  title="даруулга"
+                  dataIndex="daruulga"
+                  key="daruulga"
+                  render={(daruulga: TDaruulga) => {
+                    return daruulga;
+                  }}
+                />
+                <Table.Column
+                  title="хоолны өмнө/хойно"
+                  dataIndex="beforeFood"
+                  key="beforeFood"
+                  width={120}
+                  render={(beforeFood: boolean) => {
+                    return beforeFood ? "хойно" : "өмнө";
+                  }}
+                />
+              </Table>
+            </div>
+          );
+        }
+        return <div dangerouslySetInnerHTML={{ __html: text }} />;
+      },
     },
   ];
 
@@ -51,11 +164,16 @@ function PatientDiagnoseHistoryDetailModal({
     },
     {
       key: "4",
+      label: "Уусан тангууд",
+      // value: cachedPatientTanHistories?.data,
+    },
+    {
+      key: "5",
       label: "Үүсгэсэн огноо",
       value: dayjs(diagnoseHistory?.createdAt).format("YYYY-MM-DD"),
     },
     {
-      key: "5",
+      key: "6",
       label: "Өөрчлөлт хийсэн огноо",
       value: dayjs(diagnoseHistory?.updatedAt).format("YYYY-MM-DD"),
     },
@@ -71,7 +189,7 @@ function PatientDiagnoseHistoryDetailModal({
           Хаах
         </Button>,
       ]}
-      width={800}
+      width={1180}
     >
       <Card>
         <Table

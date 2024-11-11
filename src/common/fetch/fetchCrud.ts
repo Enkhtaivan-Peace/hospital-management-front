@@ -20,11 +20,15 @@ type TFetchAction<T> = {
 
 export type TError<T> = Partial<T> & ApiError<T>;
 
+const BACKEND_URL =
+  process.env.NODE_ENV === "development"
+    ? process.env.NEXT_BACKEND_URL
+    : process.env.NEXT_BACKEND_PROD_URL;
 const { signal } = new AbortController();
 class Fetch {
   private readonly BASE_URL: string;
   constructor(baseUrl?: string) {
-    this.BASE_URL = baseUrl ?? process.env.NEXT_BACKEND_URL!;
+    this.BASE_URL = baseUrl ?? BACKEND_URL!;
   }
 
   private async handleResponse<T>(
