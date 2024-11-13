@@ -146,7 +146,7 @@ function FirstHalfForm({
   };
   const onFinish = () => {
     const formData = form.getFieldsValue(); // Retrieve the form data
-    console.log("Form Data:", formData); // Log the form data to the console
+    // console.log("Form Data:", formData); // Log the form data to the console
 
     if (!formData?.items[0]) return;
 
@@ -238,7 +238,7 @@ function FirstHalfForm({
                 <Row gutter={24}>
                   {/* Morning Section */}
                   <Col span={8} style={{ borderRight: "1px solid gray" }}>
-                    <Title level={5}>Өглөө</Title>
+                    <Title level={5}>Өглөө / 1 - р 15 хоног /</Title>
                     <Form.List name={[field.name, "morningList"]}>
                       {(subFields, subOpt) => (
                         <div>
@@ -330,7 +330,7 @@ function FirstHalfForm({
 
                   {/* Afternoon Section */}
                   <Col span={8} style={{ borderRight: "1px solid gray" }}>
-                    <Title level={5}>Өдөр</Title>
+                    <Title level={5}>Өдөр / 1 - р 15 хоног /</Title>
                     <Form.List name={[field.name, "afternoonList"]}>
                       {(subFields, subOpt) => (
                         <div>
@@ -422,7 +422,7 @@ function FirstHalfForm({
 
                   {/* Evening Section */}
                   <Col span={8}>
-                    <Title level={5}>Орой</Title>
+                    <Title level={5}>Орой / 1 - р 15 хоног /</Title>
                     <Form.List name={[field.name, "eveningList"]}>
                       {(subFields, subOpt) => (
                         <div>
@@ -531,7 +531,7 @@ function FirstHalfForm({
             </Form.Item> */}
             <Form.Item>
               <Button type="primary" block onClick={onFinish}>
-                1- р 15 хонгийн тангуудыг нэмэх
+                1- р 15 хоногийн тангуудыг нэмэх
               </Button>
             </Form.Item>
           </div>
