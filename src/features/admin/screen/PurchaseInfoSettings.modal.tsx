@@ -81,6 +81,10 @@ const PurchaseInfoSettingsModal = ({
           <Input placeholder="Account Holder" type="number" />
         </Form.Item>
 
+        <Form.Item label="Төлбөр / доллар /" name="paymentAmount">
+          <Input placeholder="доллар" type="number" />
+        </Form.Item>
+
         <Form.Item label="Delay time / секунд /" name="delayTime">
           <Input placeholder="Account Holder" type="number" />
         </Form.Item>
