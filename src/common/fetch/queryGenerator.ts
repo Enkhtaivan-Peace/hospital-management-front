@@ -7,7 +7,13 @@ export function generateQuery(payload: any) {
           return `search=${value}&searchField=${payload.fieldName}`;
         }
 
-        if (key === "page" || key === "limit" || key === "diagnoseId") {
+        if (
+          key === "page" ||
+          key === "limit" ||
+          key === "diagnoseId" ||
+          key === "diagnoseEuropeId" ||
+          key === "withExtra"
+        ) {
           return `${key}=${value}`;
         }
 

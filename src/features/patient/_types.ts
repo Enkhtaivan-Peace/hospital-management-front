@@ -88,6 +88,7 @@ export interface IPatientDiagnoseHistory {
   desc: string;
   diagnoseId?: number;
   diagnoseEuropeId?: number;
+  patientId: number;
   createdAt?: string;
   updatedAt?: string;
   diagnose: {

@@ -56,9 +56,10 @@ export default function AdminLayout({
       cachedManageData?.data?.isWarning &&
       !open
     ) {
+      const delayTime = cachedManageData?.data?.delayTime || 10;
       const interval = setInterval(() => {
         setOpen(true);
-      }, 10 * 1000); // 10 минут тутамд төлбөр төлөх тухай модаль нээгдэнэ
+      }, delayTime * 1000); // тухайн хугацаа тутамд төлбөр төлөх тухай модаль нээгдэнэ
 
       return () => {
         clearInterval(interval);

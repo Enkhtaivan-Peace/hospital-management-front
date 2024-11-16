@@ -5,6 +5,7 @@ export interface IManage {
   bankAccount: string;
   paymentAmount: number;
   paymentMonth: number;
+  delayTime: number;
   desc: string;
   createdAt?: string;
   updatedAt?: string;

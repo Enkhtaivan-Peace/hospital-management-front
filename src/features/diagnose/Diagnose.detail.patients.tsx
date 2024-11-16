@@ -1,3 +1,4 @@
+"use client";
 import { useQuery } from "@tanstack/react-query";
 import React, { useRef, useState } from "react";
 import { diagnoseService } from "./diagnose.service";
@@ -137,7 +138,7 @@ function DiagnoseDetailPatients({ id }: { id: number }) {
         dataIndex: "desc",
         key: "desc",
         render: (text: string) =>
-          text.length > 20 ? `${text.substring(0, 20)}...` : text,
+          text?.length > 20 ? `${text.substring(0, 20)}...` : text,
       },
       {
         title: "Үүсгэсэн огноо",

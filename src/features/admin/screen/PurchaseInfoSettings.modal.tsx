@@ -16,12 +16,9 @@ const PurchaseInfoSettingsModal = ({
   const [form] = Form.useForm();
   const editMutation = ManageQuery.useEdit(1);
   useEffect(() => {
-    // Set initial values into form if initialValues are provided
     if (initialValues) {
       const bankAccount = initialValues.bankAccount || "";
-      // Split the bank account into parts (bank name, account number, account holder)
       const parts = bankAccount.split(",").map((part) => part.trim());
-      // If parts are less than 3, set the remaining fields to empty
       form.setFieldsValue({
         bankName: parts[0] || "",
         accountNumber: parts[1] || "",
@@ -40,13 +37,10 @@ const PurchaseInfoSettingsModal = ({
   };
 
   const onFinish = (values: any) => {
-    // Join the parts back together to store in a single field (bankAccount)
     const { bankName, accountNumber, accountHolder, ...otherData } = values;
     const bankAccount = `${bankName}, ${accountNumber}, ${accountHolder}`;
-    console.log("Form values:", values);
-    console.log("Bank Account:", bankAccount);
     const payload = { bankAccount, ...otherData };
-    console.log("payload", payload);
+
     editMutation.mutate(payload, {
       onSuccess: () => {
         setOpen(false);
@@ -84,6 +78,10 @@ const PurchaseInfoSettingsModal = ({
         </Form.Item>
 
         <Form.Item label="Хэдэн сарын төлбөр болох эсэх" name="paymentMonth">
+          <Input placeholder="Account Holder" type="number" />
+        </Form.Item>
+
+        <Form.Item label="Delay time / секунд /" name="delayTime">
           <Input placeholder="Account Holder" type="number" />
         </Form.Item>
 

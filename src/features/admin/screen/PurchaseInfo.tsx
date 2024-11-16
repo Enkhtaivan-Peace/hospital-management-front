@@ -13,6 +13,10 @@ function PurchaseInfo() {
     MANAGE_CACHE,
   ]);
 
+  if (!cachedManageData?.data?.isWarning) {
+    return null;
+  }
+
   const bankAccount = cachedManageData?.data?.bankAccount.split(",");
   return (
     <Card
@@ -34,7 +38,8 @@ function PurchaseInfo() {
         <Text type="danger" strong>
           {bankAccount?.[1]}
         </Text>{" "}
-        /{bankAccount?.[2]}/ данс руу {cachedManageData?.data?.paymentMonth} дугаар сарын зардал болох{" "}
+        /{bankAccount?.[2]}/ данс руу {cachedManageData?.data?.paymentMonth}{" "}
+        дугаар сарын зардал болох{" "}
         <Text type="danger" strong>
           {cachedManageData?.data?.paymentAmount}$
         </Text>{" "}
