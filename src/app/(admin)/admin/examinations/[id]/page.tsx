@@ -12,6 +12,7 @@ import { EditOutlined, DeleteOutlined, UndoOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 import { useRouter } from "next/navigation";
 import PatientDetail from "@/features/patient/Patient.detail";
+import { PatientProvider } from "@/features/patient/patient.context";
 
 const ExaminationDetailPage: NextPage = ({ params }: any) => {
   const { id } = params;
@@ -68,64 +69,66 @@ const ExaminationDetailPage: NextPage = ({ params }: any) => {
   };
 
   return (
-    <HandleQueryState
-      data={data?.data}
-      isLoading={isLoading}
-      isError={isError}
-      error={error}
-    >
-      <Flex gap={10} style={{ flexDirection: "column" }}>
-        <Card
-          title={`Шинжилгээний дэлгэрэнгүй`}
-          extra={
-            <Flex gap={"small"}>
-              <Popconfirm
-                title="Энэ шинжилгээг устгахдаа итгэлтэй байна уу?"
-                onConfirm={handleDeleteExamination}
-                okText="тийм"
-                cancelText="үгүй"
-              >
-                <Button danger type="primary" icon={<DeleteOutlined />}>
-                  Шинжилгээ устгах
-                </Button>
-              </Popconfirm>
+    <PatientProvider>
+      <HandleQueryState
+        data={data?.data}
+        isLoading={isLoading}
+        isError={isError}
+        error={error}
+      >
+        <Flex gap={10} style={{ flexDirection: "column" }}>
+          <Card
+            title={`Шинжилгээний дэлгэрэнгүй`}
+            extra={
+              <Flex gap={"small"}>
+                <Popconfirm
+                  title="Энэ шинжилгээг устгахдаа итгэлтэй байна уу?"
+                  onConfirm={handleDeleteExamination}
+                  okText="тийм"
+                  cancelText="үгүй"
+                >
+                  <Button danger type="primary" icon={<DeleteOutlined />}>
+                    Шинжилгээ устгах
+                  </Button>
+                </Popconfirm>
 
-              <Button
-                type="primary"
-                onClick={() => router.push(`/admin/examinations/${id}/edit`)}
-                icon={<EditOutlined />}
-              >
-                Шинжилгээ засах
-              </Button>
-              <Button
-                type="default"
-                onClick={() => router.back()}
-                icon={<UndoOutlined />}
-              >
-                буцах
-              </Button>
-            </Flex>
-          }
-        >
-          <Table
-            columns={columns}
-            dataSource={dataSource}
-            pagination={false}
-            showHeader={false}
-            bordered
-            locale={{
-              emptyText: "Өгөгдөл байхгүй!",
-            }}
-            scroll={{ x: "fit-content" }}
+                <Button
+                  type="primary"
+                  onClick={() => router.push(`/admin/examinations/${id}/edit`)}
+                  icon={<EditOutlined />}
+                >
+                  Шинжилгээ засах
+                </Button>
+                <Button
+                  type="default"
+                  onClick={() => router.back()}
+                  icon={<UndoOutlined />}
+                >
+                  буцах
+                </Button>
+              </Flex>
+            }
+          >
+            <Table
+              columns={columns}
+              dataSource={dataSource}
+              pagination={false}
+              showHeader={false}
+              bordered
+              locale={{
+                emptyText: "Өгөгдөл байхгүй!",
+              }}
+              scroll={{ x: "fit-content" }}
+            />
+          </Card>
+          <PatientDetail
+            id={data?.data?.patientId!}
+            title="Энэ шинжилгээнд хамаарах үйлчлүүлэгчийн дэлгэрэнгүй"
+            isHideControls
           />
-        </Card>
-        <PatientDetail
-          id={data?.data?.patientId!}
-          title="Энэ шинжилгээнд хамаарах үйлчлүүлэгчийн дэлгэрэнгүй"
-          isHideControls
-        />
-      </Flex>
-    </HandleQueryState>
+        </Flex>
+      </HandleQueryState>
+    </PatientProvider>
   );
 };
 

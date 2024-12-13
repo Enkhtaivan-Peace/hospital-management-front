@@ -2,7 +2,7 @@
 import { Button, Flex, Switch } from "antd";
 import React from "react";
 import { useUpdatePatient } from "./patient.query";
-
+import { useSession } from "next-auth/react";
 function PatientInControl({
   id,
   isInControl,
@@ -12,6 +12,7 @@ function PatientInControl({
   isInControl: boolean;
   isListFetch?: boolean;
 }) {
+  const { data: session, status } = useSession();
   const updatePatient = useUpdatePatient({
     id,
     isReFetch: true,
@@ -48,6 +49,7 @@ function PatientInControl({
         onChange={handleSwitchChange}
         checkedChildren="тийм"
         unCheckedChildren="үгүй"
+        disabled={session?.user.role === "writer"}
       />
     </Flex>
   );
