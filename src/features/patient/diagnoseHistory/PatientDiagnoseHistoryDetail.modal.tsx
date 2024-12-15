@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Button, Modal, Spin, Alert, Card, Table } from "antd";
+import { Button, Modal, Spin, Alert, Card, Table, Tabs } from "antd";
 import dayjs from "dayjs";
 import { IModal } from "../../diagnose/DiagnoseCreate.modal";
 import {
@@ -11,6 +11,7 @@ import {
 } from "../_types";
 import { useQueryClient } from "@tanstack/react-query";
 import { PATIENT_TAN_HISTORIES_CACHE } from "../patient.query";
+import PTanHistoryTabPane from "../tanHistory/PTanHistoryTabPane";
 
 function PatientDiagnoseHistoryDetailModal({
   open,
@@ -74,9 +75,31 @@ function PatientDiagnoseHistoryDetailModal({
           );
           const thisDayTanHistories =
             cachedPatientTanHistories?.data?.[`${formattedDate}`];
+            
           return (
             <div>
-              <Table
+              <Tabs type="card" items={[
+                          {
+                            label: "1-р 15 хоногт",
+                            key: "1",
+                            children: (
+                              <PTanHistoryTabPane
+                                records={thisDayTanHistories?.filter((record) => record.rangeType === "1")}
+                              />
+                            ),
+                          },
+                          {
+                            label: "2-р 15 хоногт",
+                            key: "2",
+                            children: (
+                              <PTanHistoryTabPane
+                                records={thisDayTanHistories?.filter((record) => record.rangeType === "2")}
+                              />
+                            ),
+                          },
+                        ]}            
+                    />
+              {/* <Table
                 dataSource={thisDayTanHistories}
                 pagination={false}
                 rowKey="id"
@@ -137,7 +160,7 @@ function PatientDiagnoseHistoryDetailModal({
                     return beforeFood ? "хойно" : "өмнө";
                   }}
                 />
-              </Table>
+              </Table> */}
             </div>
           );
         }
@@ -164,7 +187,7 @@ function PatientDiagnoseHistoryDetailModal({
     },
     {
       key: "4",
-      label: "Уусан тангууд",
+      label: "Авсан тангууд",
       // value: cachedPatientTanHistories?.data,
     },
     {

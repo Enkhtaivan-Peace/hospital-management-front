@@ -22,6 +22,7 @@ import dayjs from "@/common/date/dayjs";
 import { IPatient } from "../../_types";
 import { useCreateHospitalService } from "@/features/hospitalService/hospitalService.query";
 import { usePatientCtx } from "../../patient.context";
+import { isEmpty } from "./PatientTanHistoriesAdd.modal";
 
 const { Title, Text } = Typography;
 
@@ -29,16 +30,18 @@ export type TDaruulga = "ус" | "шөл" | "зөгийн бал" | "хярам"
 
 function FirstHalfForm({
   patient,
+  setActiveTabKey
 }: {
   datesString: string;
   patient: IPatient;
+  setActiveTabKey: React.Dispatch<React.SetStateAction<string>>
 }) {
   const params = useParams();
   const patientId = +params.id;
   const [form] = Form.useForm();
   const queryClient = useQueryClient();
   const formData = form.getFieldsValue(); // Retrieve the form data
-  console.log("Form Data:", formData); // Log the form data to the console
+  // console.log("Form Data:", formData); // Log the form data to the console
   const { createdAt } = usePatientCtx();
 
   // Fetch cached data
@@ -145,10 +148,11 @@ function FirstHalfForm({
     console.log("search:", value);
   };
   const onFinish = () => {
-    const formData = form.getFieldsValue(); // Retrieve the form data
-    // console.log("Form Data:", formData); // Log the form data to the console
-
+    const formData = form.getFieldsValue(); 
+    console.log("Form Data:", Object.keys(formData.items[0])); 
+    
     if (!formData?.items[0]) return;
+    if(isEmpty(formData?.items[0])) return; 
 
     formData?.items[0]?.morningList?.forEach((item: any, idx: number) => {
       if (!item?.first) return;
@@ -164,52 +168,53 @@ function FirstHalfForm({
       });
     });
 
-    // formData?.items[0]?.afternoonList?.forEach((item: any, idx: number) => {
-    //   if (!item.first) return;
-    //   return createPatientTanHistory.mutate({
-    //     tanId: item.first,
-    //     patientId,
-    //     rangeType: "1",
-    //     tanTime: "afternoon",
-    //     daruulga: item.second,
-    //     desc: "",
-    //      beforeFood: item?.switch ?? false,
-    //     ...(createdAt && { createdAt: createdAtDate }),
-    //   });
-    // });
+    formData?.items[0]?.afternoonList?.forEach((item: any, idx: number) => {
+      if (!item.first) return;
+      return createPatientTanHistory.mutate({
+        tanId: item.first,
+        patientId,
+        rangeType: "1",
+        tanTime: "afternoon",
+        daruulga: item.second,
+        desc: "",
+         beforeFood: item?.switch ?? false,
+        ...(createdAt && { createdAt: createdAtDate }),
+      });
+    });
 
-    // formData?.items[0]?.eveningList?.forEach((item: any, idx: number) => {
-    //   if (!item.first) return;
-    //   return createPatientTanHistory.mutate({
-    //     tanId: item.first,
-    //     patientId,
-    //     rangeType: "1",
-    //     tanTime: "evening",
-    //     daruulga: item.second,
-    //     desc: "",
-    //     beforeFood: item?.switch ?? false,
-    //     ...(createdAt && { createdAt: createdAtDate }),
-    //   });
-    // });
+    formData?.items[0]?.eveningList?.forEach((item: any, idx: number) => {
+      if (!item.first) return;
+      return createPatientTanHistory.mutate({
+        tanId: item.first,
+        patientId,
+        rangeType: "1",
+        tanTime: "evening",
+        daruulga: item.second,
+        desc: "",
+        beforeFood: item?.switch ?? false,
+        ...(createdAt && { createdAt: createdAtDate }),
+      });
+    });
 
-    // updatePatient.mutate({
-    //   visitedDates: datesString,
-    // });
-    // const patientCreatedAt = dayjs(patient?.createdAt).format("YYYY-MM-DD");
-    // const chosenDate = createdAtDate || todayDate;
-    // const isTodayIncluded = visitedDates.includes(chosenDate);
+    updatePatient.mutate({
+      visitedDates: datesString,
+    });
+    const patientCreatedAt = dayjs(patient?.createdAt).format("YYYY-MM-DD");
+    const chosenDate = createdAtDate || todayDate;
+    const isTodayIncluded = visitedDates.includes(chosenDate);
 
-    // //үйлчлүүлэгч нь өдөрт 1 удаа л үйлчилгээ авдаг
-    // // үйлчлүүлэгчийг бүртгэсэн өдөр тангийн түүх оруулсан бол давтан үйлчилгээ авсанаар бүртгэхгүй
-    // if (patientCreatedAt !== chosenDate) {
-    //   if (!isTodayIncluded) {
-    //     createHospitalService.mutate({
-    //       patientId,
-    //       type: "reTime",
-    //       ...(createdAt && { createdAt: createdAtDate }),
-    //     });
-    //   }
-    // }
+    //үйлчлүүлэгч нь өдөрт 1 удаа л үйлчилгээ авдаг
+    // үйлчлүүлэгчийг бүртгэсэн өдөр тангийн түүх оруулсан бол давтан үйлчилгээ авсанаар бүртгэхгүй
+    if (patientCreatedAt !== chosenDate) {
+      if (!isTodayIncluded) {
+        createHospitalService.mutate({
+          patientId,
+          type: "reTime",
+          ...(createdAt && { createdAt: createdAtDate }),
+        });
+      }
+    }
+    setActiveTabKey('2')
   };
 
   return (

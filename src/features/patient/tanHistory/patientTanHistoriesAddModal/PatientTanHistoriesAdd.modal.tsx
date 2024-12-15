@@ -37,6 +37,17 @@ import { usePatientCtx } from "../../patient.context";
 import SecondHalfForm from "./SecondHalf.form";
 const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 
+export function isEmpty(data:any) {
+  // Check if the object has no keys or its arrays are all empty
+  return (
+      !data || // Check if data is null or undefined
+      Object.keys(data).length === 0 || // Check if the object has no keys
+      Object.values(data).every(
+          (list) => Array.isArray(list) && list.length === 0 // Check if all lists are empty arrays
+      )
+  );
+};
+
 function PatientTanHistoryAddModal({
   open,
   setOpen,
@@ -48,6 +59,7 @@ function PatientTanHistoryAddModal({
   const [selectedTanIds, setSelectedTanIds] = useState<number[]>([]);
   const [convertedText, setConvertedText] = useState("");
   // const [createdAt, setCreatedAt] = useState<Dayjs | null>(null);
+
   const { createdAt, setCreatedAt } = usePatientCtx();
   const { urlParams } = usePagination();
   const { data, isError, error, isLoading } = useTans({
@@ -76,6 +88,8 @@ function PatientTanHistoryAddModal({
     new Set([...visitedDates, createdAtDate || todayDate])
   );
   const datesString = addedVDates.join(",");
+
+  const [activeTabKey, setActiveTabKey] = useState<string>("1")
 
   const handleOk = () => {
     if (selectedTanIds.length === 0) return;
@@ -123,7 +137,7 @@ function PatientTanHistoryAddModal({
   };
 
   const onChangeTab = (key: string) => {
-    console.log(key);
+    setActiveTabKey(key);// Таб солигдсон үед төлөв шинэчлэх
   };
 
   const onChangeDate: DatePickerProps["onChange"] = (date) => {
@@ -138,12 +152,12 @@ function PatientTanHistoryAddModal({
     {
       label: "1-р 15 хоногт",
       key: "1",
-      children: <FirstHalfForm datesString={datesString} patient={patient!} />,
+      children: <FirstHalfForm datesString={datesString} patient={patient!} setActiveTabKey={setActiveTabKey} />,
     },
     {
       label: "2-р 15 хоногт",
       key: "2",
-      children: <SecondHalfForm datesString={datesString} patient={patient!} />,
+      children: <SecondHalfForm datesString={datesString} patient={patient!} setOpen={setOpen} />,
     },
   ];
 
@@ -183,7 +197,7 @@ function PatientTanHistoryAddModal({
         width={"100%"}
         footer={null}
       >
-        <Tabs onChange={onChangeTab} type="card" items={tabItems} />
+        <Tabs activeKey={activeTabKey} onChange={onChangeTab} type="card" items={tabItems} />
         <DatePicker
           value={createdAt}
           onChange={onChangeDate}

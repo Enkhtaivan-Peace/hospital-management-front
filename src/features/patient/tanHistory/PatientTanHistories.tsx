@@ -16,6 +16,7 @@ import {
   Pagination,
   Alert,
   Collapse,
+  Tabs,
 } from "antd";
 import { EyeOutlined, PlusCircleOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
@@ -25,6 +26,7 @@ import PatientTanHistoryDetailModal from "./PatientTanHistoryDetail.modal";
 const { Panel } = Collapse;
 import { displayJson } from "@/common/utils";
 import PatientTanHistoryAddDescModal from "./PatientTanHistoryAddDesc.modal";
+import PTanHistoryTabPane from "./PTanHistoryTabPane";
 
 function PatientTanHistories() {
   const [showPatientTanHistoryDetail, setShowPatientTanHistoryDetail] =
@@ -145,6 +147,8 @@ function PatientTanHistories() {
       },
     ];
 
+  
+
     return (
       <HandleQueryState
         data={patientTanHistoriesRes?.data}
@@ -171,7 +175,28 @@ function PatientTanHistories() {
               {Object.entries(patientTanHistoriesRes.data).map(
                 ([date, records]) => (
                   <Panel header={dayjs(date).format("YYYY-MM-DD")} key={date}>
-                    <Table
+                    <Tabs type="card" items={[
+                          {
+                            label: "1-р 15 хоногт",
+                            key: "1",
+                            children: (
+                              <PTanHistoryTabPane
+                                records={records.filter((record) => record.rangeType === "1")}
+                              />
+                            ),
+                          },
+                          {
+                            label: "2-р 15 хоногт",
+                            key: "2",
+                            children: (
+                              <PTanHistoryTabPane
+                                records={records.filter((record) => record.rangeType === "2")}
+                              />
+                            ),
+                          },
+                        ]}            
+                    />
+                    {/* <Table
                       dataSource={records}
                       pagination={false}
                       rowKey="id"
@@ -254,7 +279,9 @@ function PatientTanHistories() {
                         render={(beforeFood: boolean) => {
                           return beforeFood ? "хойно" : "өмнө";
                         }}
-                      />
+                      /> */}
+
+
                       {/* <Table.Column
                         title="Тан авсан огноо"
                         dataIndex="createdAt"
@@ -280,7 +307,7 @@ function PatientTanHistories() {
                           </Space>
                         )}
                       /> */}
-                    </Table>
+                    {/* </Table> */}
                   </Panel>
                 )
               )}

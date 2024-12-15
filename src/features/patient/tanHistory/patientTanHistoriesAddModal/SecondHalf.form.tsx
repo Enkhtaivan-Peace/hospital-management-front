@@ -23,6 +23,7 @@ import { IPatient } from "../../_types";
 import { useCreateHospitalService } from "@/features/hospitalService/hospitalService.query";
 import { usePatientCtx } from "../../patient.context";
 import { displayJson } from "@/common/utils";
+import { isEmpty } from "./PatientTanHistoriesAdd.modal";
 
 const { Title, Text } = Typography;
 
@@ -30,9 +31,11 @@ export type TDaruulga = "ус" | "шөл" | "зөгийн бал" | "хярам"
 
 function SecondHalfForm({
   patient,
+  setOpen
 }: {
   datesString: string;
   patient: IPatient;
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
   const params = useParams();
   const patientId = +params.id;
@@ -146,10 +149,11 @@ function SecondHalfForm({
     console.log("search:", value);
   };
   const onFinish = () => {
-    const formData = form.getFieldsValue(); // Retrieve the form data
-    console.log("Form Data:", formData); // Log the form data to the console
+    const formData = form.getFieldsValue(); 
+    console.log("Form Data:", formData); 
 
     if (!formData?.items[0]) return;
+    if(isEmpty(formData?.items[0])) return; 
 
     formData?.items[0]?.morningList?.forEach((item: any, idx: number) => {
       if (!item.first) return;
@@ -211,6 +215,7 @@ function SecondHalfForm({
         });
       }
     }
+    setOpen(false);
   };
   return (
     <Form
@@ -238,7 +243,7 @@ function SecondHalfForm({
                 <Row gutter={24}>
                   {/* Morning Section */}
                   <Col span={8} style={{ borderRight: "1px solid gray" }}>
-                    <Title level={5}>Өглөө / 1 - р 15 хоног /</Title>
+                    <Title level={5}>Өглөө / 2 - р 15 хоног /</Title>
                     <Form.List name={[field.name, "morningList"]}>
                       {(subFields, subOpt) => (
                         <div>
@@ -330,7 +335,7 @@ function SecondHalfForm({
 
                   {/* Afternoon Section */}
                   <Col span={8} style={{ borderRight: "1px solid gray" }}>
-                    <Title level={5}>Өдөр / 1 - р 15 хоног /</Title>
+                    <Title level={5}>Өдөр / 2 - р 15 хоног /</Title>
                     <Form.List name={[field.name, "afternoonList"]}>
                       {(subFields, subOpt) => (
                         <div>
@@ -422,7 +427,7 @@ function SecondHalfForm({
 
                   {/* Evening Section */}
                   <Col span={8}>
-                    <Title level={5}>Орой / 1 - р 15 хоног /</Title>
+                    <Title level={5}>Орой / 2 - р 15 хоног /</Title>
                     <Form.List name={[field.name, "eveningList"]}>
                       {(subFields, subOpt) => (
                         <div>
