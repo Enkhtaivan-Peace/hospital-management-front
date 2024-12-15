@@ -2,27 +2,26 @@
 import React from 'react';
 import { Tree } from 'antd';
 import { FileOutlined } from '@ant-design/icons';
-import dayjs from 'dayjs';
 import { Typography } from 'antd';
 
 const { Text } = Typography;
 const { DirectoryTree } = Tree;
 function PTanHistoryTabPane({ records }: any) {
   // Group records by tanTime (morning, afternoon, evening)
-  const groupedRecords = records.reduce((acc: any, record: any) => {
+  const groupedRecords = records?.reduce((acc: any, record: any) => {
     if (!acc[record.tanTime]) {
       acc[record.tanTime] = [];
     }
     acc[record.tanTime].push(record);
     return acc;
   }, {});
-
+  if(!groupedRecords) return <Text type='danger'>Тан аваагүй</Text>
   // Prepare tree data structure
   const treeData = [
     {
       title: "Өглөө",
       key: "morning",
-      children: groupedRecords.morning?.map((record: any) => ({
+      children: groupedRecords?.morning?.map((record: any) => ({
         // title: `${record?.tan?.name} - ${record.daruulga}`,
         title: <TanHistoryItem {...record} />,
         key: `morning-${record.id}`,
@@ -51,7 +50,7 @@ function PTanHistoryTabPane({ records }: any) {
     {
       title: "Өдөр",
       key: "afternoon",
-      children: groupedRecords.afternoon?.map((record: any) => ({
+      children: groupedRecords?.afternoon?.map((record: any) => ({
         title: <TanHistoryItem {...record} />,
         key: `afternoon-${record.id}`,
         icon: <FileOutlined />,
@@ -60,7 +59,7 @@ function PTanHistoryTabPane({ records }: any) {
     {
       title: "Орой",
       key: "evening",
-      children: groupedRecords.evening?.map((record: any) => ({
+      children: groupedRecords?.evening?.map((record: any) => ({
         title: <TanHistoryItem {...record} />,
         key: `evening-${record.id}`,
         icon: <FileOutlined />,
@@ -80,7 +79,6 @@ function PTanHistoryTabPane({ records }: any) {
 
 function TanHistoryItem(props:any) {
     const { id, tan, daruulga, beforeFood } = props
-    console.log(props)
     return (
         <div key={id} style={{ display: 'inline-block', marginBottom: 8 }}>
             <Typography>
