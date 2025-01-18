@@ -5,8 +5,8 @@ import { IFilter } from "../diagnoseEurope/diagnoseEurope.service";
 
 const NOTIFICATION_URL = "/notifications";
 
-export const notificationService = {
-  list: async (payload: TListReq & { filter?: IFilter }) => {
+export const NotificationService = {
+  getList: async (payload: TListReq & { filter?: IFilter }) => {
     const queryParams = generateQuery(payload);
     const res = await fetchApi.get<INotification[]>({
       url: NOTIFICATION_URL + queryParams,

@@ -21,23 +21,23 @@ function BellBadge({ overflowCount }: { overflowCount: number }) {
     items: {},
   });
 
-  const editNotification = NotificationQuery.useEdit();
+  const editNotification = NotificationQuery.useEdit({ isShowMsg: false });
 
   const handleMarkAsRead = (id: number) => {
+    const notificationToMark = notifications?.data?.find(
+      (notification) => notification.id === id
+    );
     // Локал төлвийг шинэчлэх
     const updatedNotifications = notifications?.data?.map((notification) =>
       notification.id === id ? { ...notification, isRead: true } : notification
     );
 
     // Локал төлвийг шинэчилсэн дараа сервер рүү шинэчлэх
-    if (updatedNotifications) {
-      // `editNotification` ашиглан нотификацийг уншсан гэж засах
-      editNotification.mutate(
-        { id, isRead: true } // Засах өгөгдөл
-      );
-      setOpen(true);
-      setSelectedNotificationID(id);
+    if (notificationToMark?.isRead === false && updatedNotifications) {
+      editNotification.mutate({ id, isRead: true });
     }
+    setOpen(true);
+    setSelectedNotificationID(id);
   };
 
   const menu = (

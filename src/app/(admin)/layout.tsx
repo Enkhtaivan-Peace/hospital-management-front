@@ -157,7 +157,7 @@ export default function AdminLayout({
               </div>
               {sessionStatus === "authenticated" && (
                 <Flex gap={30} align="center" justify="center">
-                  <BellBadge overflowCount={1} />
+                  <BellBadge overflowCount={8} />
                   <Dropdown
                     menu={{ items: dropDownItems }}
                     placement="bottomRight"

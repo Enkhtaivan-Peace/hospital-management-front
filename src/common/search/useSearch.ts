@@ -34,6 +34,11 @@ function useSearch() {
     setSearchResultText(searchTerm ?? "");
   };
 
+  const resetQueryParams = () => {
+    const newUrl = `${pathname}`; // No query parameters at all
+    replace(newUrl); // Update URL with reset parameters
+  };
+
   return {
     handleSearch,
     searchTerm,
@@ -43,6 +48,7 @@ function useSearch() {
     searchResultText,
     setSearchResultText,
     doSearchFunc,
+    resetQueryParams,
   };
 }
 
