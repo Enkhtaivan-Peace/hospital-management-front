@@ -6,7 +6,7 @@ import {
   MenuFoldOutlined,
   UserOutlined,
 } from "@ant-design/icons";
-import { Button, Layout, MenuProps, theme, Avatar, Dropdown } from "antd";
+import { Button, Layout, MenuProps, theme, Avatar, Dropdown, Flex } from "antd";
 import { Footer } from "antd/es/layout/layout";
 import { signOut, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -19,6 +19,7 @@ import { MANAGE_CACHE, ManageQuery } from "@/features/manage/manage.query";
 import { useQueryClient } from "@tanstack/react-query";
 import PurchaseInfo from "@/features/admin/screen/PurchaseInfo";
 import PurchaseInfoModal from "@/features/admin/screen/PurchaseInfo.modal";
+import BellBadge from "@/ui/BellBadge";
 
 const siderStyle: React.CSSProperties = {
   overflow: "auto",
@@ -155,15 +156,18 @@ export default function AdminLayout({
                 <DynamicBreadCrumb />
               </div>
               {sessionStatus === "authenticated" && (
-                <Dropdown
-                  menu={{ items: dropDownItems }}
-                  placement="bottomRight"
-                  arrow={{ pointAtCenter: true }}
-                >
-                  <Avatar className=" cursor-pointer">
-                    <UserOutlined />
-                  </Avatar>
-                </Dropdown>
+                <Flex gap={30} align="center" justify="center">
+                  <BellBadge overflowCount={1} />
+                  <Dropdown
+                    menu={{ items: dropDownItems }}
+                    placement="bottomRight"
+                    arrow={{ pointAtCenter: true }}
+                  >
+                    <Avatar className=" cursor-pointer">
+                      <UserOutlined />
+                    </Avatar>
+                  </Dropdown>
+                </Flex>
               )}
             </div>
           </Header>
